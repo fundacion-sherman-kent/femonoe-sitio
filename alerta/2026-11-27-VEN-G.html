@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Medicion. Es la MISMA etiqueta de la Fundacion que ya usa SIWA: una sola
+     propiedad y un solo flujo para las tres plataformas, que se separan despues
+     por nombre de host. Si la propiedad cambia, se cambia SOLO esta linea.
+     * anonymize_ip: la IP del visitante se recorta antes de guardarse.
+     * linker.domains nombra los CUATRO dominios de la casa. Sin eso, un salto
+       entre plataformas crea un usuario nuevo y una sesion nueva, y el dato de
+       que las plataformas se alimentan entre si no se podria demostrar.
+     * El evento de entrada NO se dispara aca. La casa lo crea del lado de
+       Analytics, como `siwa_entrada`, a partir de page_view y la direccion.
+     * PENDIENTE DE LA DIRECCION: esto instala cookies de medicion; corresponde
+       el aviso de privacidad y el consentimiento (Ley 25.326). -->
+<script>
+  window.FEMONOE_GA = "G-L9ZDDH81GB";
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L9ZDDH81GB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', window.FEMONOE_GA, {
+    anonymize_ip: true,
+    linker: { domains: ['fundacionkent.org', 'siwa.fundacionkent.org',
+                        'femonoe.fundacionkent.org', 'ysyry.fundacionkent.org'] }
+  });
+  // LIMPIA LA DIRECCION DESPUES DE QUE ANALYTICS LA LEYO.
+  //
+  // El enlace de la casa es `https://femonoe.fundacionkent.org/` y nada mas.
+  // Lo largo lo agrega Google: cuando alguien llega desde otro dominio de la
+  // Fundacion, el *linker* de Analytics pega un parametro `_gl` de unos cien
+  // caracteres. Quien copia la direccion de la barra comparte ESO, y un enlace
+  // asi parece roto o rastreador y se comparte menos.
+  //
+  // `gtag('config')` ya consumio el parametro arriba, de forma sincronica, asi
+  // que sacarlo de la barra no rompe la medicion entre dominios: la sesion ya
+  // quedo unida. Se saca SOLO `_gl`; los `utm_` se dejan, porque son la unica
+  // manera de saber que campana trajo a alguien.
+  try {
+    var u = new URL(window.location.href);
+    if (u.searchParams.has('_gl')) {
+      u.searchParams.delete('_gl');
+      history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+    }
+  } catch (e) { /* una barra rara no justifica romper la pagina */ }
+</script>
+<title>Venezuela · gobernabilidad · FEMÓNOE</title>
+<meta name="description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<!-- Cómo se ve el enlace al compartirse. La tarjeta la genera
+     `herramientas/tarjeta_redes.py` con la paleta del manual: no es un PNG
+     suelto que alguien dibujó una vez. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FEMÓNOE · Fundación Sherman Kent">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Venezuela · gobernabilidad · FEMÓNOE">
+<meta property="og:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<link rel="canonical" href="https://femonoe.fundacionkent.org/alerta/2026-11-27-VEN-G.html">
+<meta property="og:url" content="https://femonoe.fundacionkent.org/alerta/2026-11-27-VEN-G.html">
+<meta property="og:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png?v=b9ab0bce">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FEMÓNOE · alerta temprana para América Latina y el Caribe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Venezuela · gobernabilidad · FEMÓNOE">
+<meta name="twitter:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<meta name="twitter:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png?v=b9ab0bce">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../estilos.css?v=735108b5">
+</head>
+<body>
+
+<div class="franja">
+  <div class="marca">
+    <a href="https://fundacionkent.org/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=tablero" target="_blank" rel="noopener"
+       title="Ir a la web de la Fundación Sherman Kent">
+      <img class="logo claro" src="../marca/fusk-lockup-color.svg" alt="Fundación Sherman Kent">
+      <img class="logo oscuro" src="../marca/fusk-lockup-blanco.svg" alt="Fundación Sherman Kent"></a>
+    <div class="sep"></div>
+    <a class="nombre" href="../index.html" title="Volver a la portada de FEMÓNOE">
+      <img class="icono" src="../marca/femonoe-marca.svg" alt="">
+      <div><h1>FEMÓNOE</h1><small>Alerta temprana · América Latina y el Caribe</small></div>
+    </a>
+  </div>
+  <nav class="franja-nav"><a href="../index.html">Los 33 Estados</a>
+    <a href="../horizonte.html">El horizonte</a>
+    <a href="../metodo.html">Método</a>
+    <a href="https://fundacionkent.org/articulos/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=franja" target="_blank" rel="noopener">Análisis de la región ↗</a></nav>
+  <div class="franja-derecha">
+    <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
+  </div>
+</div>
+
+<main class="dictamen">
+  <a class="volver" href="../index.html">&larr; Los 33 Estados</a>
+  <div class="sello"><span>Venezuela</span> · <span>gobernabilidad</span> ·
+    <b>publicada</b> · <span>2026-11-28</span></div>
+  
+  <h2>La Asamblea Nacional de Venezuela sancionaría —aprobación en segunda discusión— el instrumento que deroga expresamente la Ley Orgánica Libertador Simón Bolívar contra el Bloqueo Imperialista y en Defensa de la República Bolivariana de Venezuela, entre el 28 de noviembre y el 19 de diciembre de 2026 inclusive.</h2>
+  <div class="kent" role="img" aria-label="Probabilidad: probable"><small>menos probable</small><span class="paso" title="casi con certeza no"></span><span class="paso" title="muy improbable"></span><span class="paso" title="improbable"></span><span class="paso" title="posibilidades parejas"></span><span class="paso aqui" title="probable">probable</span><span class="paso" title="muy probable"></span><span class="paso" title="casi con certeza"></span><small>más probable</small></div>
+  <p class="resumen">Confianza media · plazo 21 días · vence el 2026-12-19</p>
+
+  
+
+  <div class="cuerpo">
+    <div><p>ACTOR Y PROCESO. La señal del 27/11 la produce un conflicto laboral del sector público, no la agenda legislativa: la Red Sindical Venezolana contabilizó más de 1.100 protestas del sector público en 2026 [eldiario.com, 5/11/2026] y el Observatorio Venezolano de Conflictividad Social registró 54 protestas simultáneas en 22 entidades durante el paro de 12 horas del 16/11/2026, con una nueva jornada nacional el 24/11 [eldiario.com, 16 y 24/11/2026]. QUÉ VENCE. El cuarto ciclo de conversaciones entre el Ejecutivo y la delegación de la Asamblea Nacional de 2015 cerró el 23/11/2026 con un entregable legislativo: la derogatoria de la Ley Orgánica Libertador Simón Bolívar, anunciada por la presidencia de la Asamblea Nacional el 26/11 y corrida ese mismo día al 1/12 [CNN en Español 26/11/2026; El Estímulo 27/11/2026; Correo del Caroní y Runrun, «posponen debate», 27/11/2026]. Al corte, el sitio de la propia Asamblea Nacional no registra primera discusión: la sesión del 1/12 fue especial y se destinó a la presentación del Programa Venezuela Renace ante el Parlamento y al anuncio de indultos para diciembre [asambleanacional.gob.ve, 1/12/2026; Infobae, 2/12/2026]. Dos corrimientos en cinco días es la razón por la que la banda no sube a muy probable. ANTECEDENTE. La misma ley recorrió en 2024 el trámite completo en once días —presentada el 21/11, discusión aplazada el 26/11, sancionada el 28/11, Gaceta Oficial 6.859 Extraordinario del 29/11, con pronunciamiento de organicidad de la Sala Constitucional por sentencia 1171 del 29/11— [Prensa Latina, 21 y 26/11/2024; Acceso a la Justicia], y el Parlamento sanciona en lote en sus últimas sesiones de diciembre: cerró el período 2025 con 100 leyes sancionadas [Prensa Latina, 23/12/2025]. Contra eso juega el antecedente inverso: la reforma de la Ley Constitucional contra el Odio se anuncia y no se sanciona, y la propia presidencia del Parlamento sostuvo el 26/11 que esa ley no será eliminada. LECTURA DE LA SEÑAL, declarada y no anunciada. La derogatoria es la concesión barata del diálogo —una ley que la primera vicepresidencia del Parlamento admitió que nunca se aplicó [AVN, 26/11/2026]—, mientras las caras siguen abiertas: el salario mínimo nacional continúa en 130 bolívares desde el Decreto 4.653 del 15/3/2022 y todo aumento posterior se instrumentó por fuera del salario —ingreso mínimo integral de 240 dólares desde el 30/4/2026, 200 de bono y 40 de cestaticket, sin tocar la base [Efecto Cocuyo, 30/4/2026; Bloomberg Línea, 2026]—, y la respuesta al paro de noviembre fue un bono de fin de año de 1.100 dólares en cinco cuotas hasta marzo de 2027. El acto legislativo que se anuncia no toca el generador de la protesta: por eso el hecho anunciado mide el cumplimiento institucional del diálogo y no la curva de conflictividad, que es la materia del otro analista del panel por diseño.</p></div>
+    <figure style="margin:0"><div class="serie"><div class="eje-y"><span>7</span><span class="unidad">hechos</span><span>0</span></div><div class="trama"><svg class="chispa" viewBox="0 0 250 48" role="img" preserveAspectRatio="none" aria-label="Los últimos 31 días de la serie"><line x1="5" y1="40.3" x2="245" y2="40.3" stroke="var(--acero)" stroke-width="1" stroke-dasharray="3 3"/><polyline class="trazo" points="5.0,37.6 13.0,32.1 21.0,43.0 29.0,43.0 37.0,43.0 45.0,43.0 53.0,37.6 61.0,43.0 69.0,32.1 77.0,43.0 85.0,32.1 93.0,43.0 101.0,43.0 109.0,43.0 117.0,21.3 125.0,32.1 133.0,21.3 141.0,26.7 149.0,32.1 157.0,26.7 165.0,43.0 173.0,37.6 181.0,15.9 189.0,26.7 197.0,43.0 205.0,43.0 213.0,43.0 221.0,43.0 229.0,37.6 237.0,5.0 245.0,15.9" fill="none" stroke="var(--violeta)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="379" style="--largo:379"/><circle class="punta late" cx="245.0" cy="15.9" r="3.2" fill="var(--violeta)"/></svg><span class="rot-mediana" style="--y:92.9%">mediana 0</span></div><div class="eje-x"><span>29 oct</span><span>27 nov</span></div></div><figcaption title="serie: eventos_protesta">hechos de protesta registrados, 30 días. La línea punteada es la mediana de Venezuela en ese tramo.</figcaption></figure>
+  </div>
+
+  <div class="plazo"><div class="riel"><span class="lleno avanza" style="--hasta:33%"></span></div><small>7 de 21 días · quedan 14 días</small></div>
+
+  <p class="criterio"><b>Criterio de resolución, fijado al nacer la alerta.</b>
+    VENTANA: del 28 de noviembre de 2026 a las 00.00 al 19 de diciembre de 2026 a las 23.59, hora de Caracas. El criterio queda fijado al nacer la alerta y no se corrige al vencer.
+
+SE TIENE POR OCURRIDO si consta, en cualquiera de los canales enumerados más abajo, uno de estos dos actos: (1) la aprobación en segunda discusión —sanción— por la Asamblea Nacional de un instrumento cuyo texto contenga la derogatoria expresa de la Ley Orgánica Libertador Simón Bolívar contra el Bloqueo Imperialista y en Defensa de la República Bolivariana de Venezuela, sancionada el 28 de noviembre de 2024 y publicada en Gaceta Oficial 6.859 Extraordinario; o (2) la publicación en Gaceta Oficial, ordinaria o extraordinaria, de la ley derogatoria de ese mismo instrumento, con o sin registro previo de la sesión. Cuenta igualmente como ocurrido si el texto sancionado deroga esa ley y a la vez dicta una norma sustitutiva o reformula su estructura sancionatoria —la discrepancia de alcance está declarada en los vacíos—, siempre que la derogatoria expresa de esa ley figure en el texto sancionado.
+
+NO CUENTA COMO OCURRIDO, y la enumeración es cerrada y no se amplía al vencer: (a) la aprobación en primera discusión por sí sola; (b) un acuerdo, pronunciamiento, agenda legislativa o declaración de la presidencia de la Asamblea Nacional, de la Presidencia de la República o de la mesa de diálogo; (c) la reforma o derogatoria de la Ley Constitucional contra el Odio o de cualquier otra norma punitiva; (d) indultos, excarcelaciones, amnistías o revisión de inhabilitaciones políticas; (e) una sentencia de la Sala Constitucional del Tribunal Supremo de Justicia sobre el carácter orgánico del proyecto, que es trámite y no sanción; (f) el anuncio de una fecha futura de sanción; (g) la sanción de cualquier otra ley, incluida la Ley Especial de Endeudamiento Complementaria 2026.
+
+CANALES QUE SE CONSULTAN, todos y en este orden, porque el hecho admite actos de más de un órgano: 1) Asamblea Nacional —asambleanacional.gob.ve, sección de noticias y agenda legislativa, y actas o Gaceta Legislativa si estuvieran disponibles—, órgano que sanciona; 2) Gaceta Oficial de la República Bolivariana de Venezuela, ordinaria y extraordinaria, órgano de publicación, y como repositorio supletorio el listado mensual de leyes de la Asamblea Nacional que publica Acceso a la Justicia —accesoalajusticia.org—; 3) Presidencia y Vicepresidencia de la República y Ministerio del Poder Popular para la Comunicación e Información, para la promulgación; 4) Sala Constitucional del Tribunal Supremo de Justicia —tsj.gob.ve—, que en 2024 se pronunció sobre la organicidad de esta misma ley por sentencia 1171 del 29 de noviembre de 2024: se consulta como rastro del trámite, nunca como el hecho; 5) agencias oficiales —Agencia Venezolana de Noticias, teleSUR, VTV—; 6) prensa nacional no oficial —Efecto Cocuyo, El Pitazo, El Estímulo, Correo del Caroní, Runrun, El Nacional, Tal Cual—; 7) terceros —CNN en Español, Infobae, EFE, Prensa Latina—; 8) organizaciones de verificación —Acceso a la Justicia, Transparencia Venezuela, Foro Penal—.
+
+CLÁUSULA DE SILENCIO, propia de este Estado y parte del criterio: la ausencia de publicación oficial no prueba la ausencia del hecho y no resuelve la alerta por sí sola. (i) Si al 19 de diciembre ni la Asamblea Nacional ni la Gaceta Oficial registran el acto, el hecho se tiene por NO OCURRIDO únicamente con corroboración activa en ese sentido: al menos dos fuentes independientes entre sí —una nacional no oficial y una tercera o de verificación— que informen, con fecha igual o posterior al 17 de diciembre de 2026, que la derogatoria sigue pendiente de sanción. (ii) Sin registro oficial y sin esa corroboración, la alerta cierra como NO EVALUABLE y así se asienta: no se cuenta como acierto ni como error. (iii) A la inversa, si dos de las fuentes enumeradas informan la sanción y la Gaceta Oficial no la publica dentro de la ventana, el hecho se tiene por OCURRIDO: la falta de Gaceta no lo anula. El silencio oficial venezolano no se lee como «no ocurrió» en ningún punto de este criterio.</p>
+
+  
+
+  <div class="dos-voces"><div><h3>El décimo hombre</h3><p>Sostiene que </p><p><b>vive con cambios</b></p></div><div><h3>La Oficina responde</h3><p>LA OFICINA RETIRA SU PROPUESTA DE DESCARTE. El decimo hombre la refuto con una medicion que la Oficina no habia hecho, y la Oficina la rehizo una por una antes de conceder. Dan exactas.</p></div></div>
+
+  <section class="vacios"><h2>Lo que no se pudo cerrar</h2><p>Ningún puesto declaró vacíos en esta alerta.</p><p class="corte">La información se cerró el <b>2026-12-01</b>. Es el corte más temprano de los tres puestos: el juicio descansa en los tres a la vez.</p></section>
+
+  <div class="tira" title="Los 33 Estados; en violeta, el de esta alerta"><img src="../banderas/ARG.png" alt="Argentina"><img src="../banderas/BRA.png" alt="Brasil"><img src="../banderas/CHL.png" alt="Chile"><img src="../banderas/PRY.png" alt="Paraguay"><img src="../banderas/URY.png" alt="Uruguay"><img src="../banderas/BOL.png" alt="Bolivia"><img src="../banderas/COL.png" alt="Colombia"><img src="../banderas/ECU.png" alt="Ecuador"><img src="../banderas/PER.png" alt="Perú"><img src="../banderas/VEN.png" alt="Venezuela" class="viva"><img src="../banderas/GUY.png" alt="Guyana"><img src="../banderas/SUR.png" alt="Surinam"><img src="../banderas/MEX.png" alt="México"><img src="../banderas/BLZ.png" alt="Belice"><img src="../banderas/CRI.png" alt="Costa Rica"><img src="../banderas/SLV.png" alt="El Salvador"><img src="../banderas/GTM.png" alt="Guatemala"><img src="../banderas/HND.png" alt="Honduras"><img src="../banderas/NIC.png" alt="Nicaragua"><img src="../banderas/PAN.png" alt="Panamá"><img src="../banderas/CUB.png" alt="Cuba"><img src="../banderas/DOM.png" alt="República Dominicana"><img src="../banderas/HTI.png" alt="Haití"><img src="../banderas/JAM.png" alt="Jamaica"><img src="../banderas/TTO.png" alt="Trinidad y Tobago"><img src="../banderas/BHS.png" alt="Bahamas"><img src="../banderas/BRB.png" alt="Barbados"><img src="../banderas/ATG.png" alt="Antigua y Barbuda"><img src="../banderas/DMA.png" alt="Dominica"><img src="../banderas/GRD.png" alt="Granada"><img src="../banderas/KNA.png" alt="San Cristóbal y Nieves"><img src="../banderas/LCA.png" alt="Santa Lucía"><img src="../banderas/VCT.png" alt="San Vicente y las Granadinas"></div>
+</main>
+
+<script>
+  (function () {
+    var raiz = document.documentElement, boton = document.getElementById("tema");
+    function poner(modo) {
+      raiz.setAttribute("data-tema", modo);
+      boton.textContent = modo === "oscuro" ? "Fondo claro" : "Fondo oscuro";
+      boton.setAttribute("aria-pressed", modo === "oscuro" ? "true" : "false");
+    }
+    var guardado = null;
+    try { guardado = localStorage.getItem("femonoe-tema"); } catch (e) { guardado = null; }
+    poner(guardado === "oscuro" ? "oscuro" : "claro");
+    boton.onclick = function () {
+      var nuevo = raiz.getAttribute("data-tema") === "oscuro" ? "claro" : "oscuro";
+      poner(nuevo);
+      try { localStorage.setItem("femonoe-tema", nuevo); } catch (e) { /* sin memoria */ }
+    };
+  })();</script>
+
+<footer>
+  <b>Equipo de Análisis · Fundación Sherman Kent.</b> Alerta 2026-11-27-VEN-G, página generada el 2026-12-05.
+
+  <p><b>El resto del trabajo de la Fundación.</b> FEMÓNOE anuncia
+  hechos con probabilidad y plazo; el análisis que los explica se publica aparte:
+  <a href="https://fundacionkent.org/articulos/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie" target="_blank" rel="noopener">los informes sobre América
+  Latina y el Caribe</a>. Quien quiera sostener este trabajo puede hacerse
+  <a href="https://fundacionkent.org/membresias/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie" target="_blank" rel="noopener">socio de la Fundación</a>
+  — <b>las alertas y los datos de esta plataforma son libres y gratuitos, hoy y
+  siempre</b>, y eso no depende de ninguna membresía.</p>
+
+  <p>Programa libre bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank"
+  rel="noopener">AGPL-3.0</a> · código en
+  <a href="https://github.com/fundacion-sherman-kent/femonoe" target="_blank"
+  rel="noopener">github.com/fundacion-sherman-kent/femonoe</a>.</p>
+</footer>
+<script>
+  // Lo que llega a la vista, entra.
+  //
+  // **Por qué no usa `IntersectionObserver`.** Es la herramienta correcta para
+  // esto, pero el 2/10/2026 no entregó una sola llamada en el entorno donde la
+  // Oficina verifica, ni siquiera creada a mano sobre un elemento a la vista.
+  // Puede ser una limitación de ese entorno y no del navegador del lector —
+  // pero **una función que no se puede comprobar no se publica**. Un recorrido
+  // sobre la posición de cada pieza es más tosco, se puede medir, y con unas
+  // decenas de piezas no cuesta nada.
+  //
+  // El estado por defecto del sitio es «todo a la vista»: si este programa no
+  // corre, no se pierde nada. La animación se agrega; nunca se resta.
+  (function () {
+    var piezas = [].slice.call(document.querySelectorAll(".revela"));
+    if (!piezas.length) { return; }
+    var pedido = false;
+    function mirar() {
+      pedido = false;
+      var alto = window.innerHeight || document.documentElement.clientHeight;
+      for (var i = piezas.length - 1; i >= 0; i--) {
+        var r = piezas[i].getBoundingClientRect();
+        // Entra cuando su borde superior cruza el 92 % de la pantalla: un poco
+        // antes de llegar abajo del todo, para que no aparezca de golpe.
+        //
+        // **Sin exigir que siga a la vista.** La primera versión pedía además
+        // `r.bottom > 0`, y entonces una pieza que se pasaba de largo sin haber
+        // sido mirada —por un salto de ancla, por una vuelta atrás, por rodar
+        // rápido— quedaba invisible para siempre. Una animación de entrada que
+        // puede dejar una sección en blanco no es una animación: es un defecto.
+        if (r.top < alto * 0.92) {
+          piezas[i].classList.add("visible");
+          piezas.splice(i, 1);          // entra una vez y se deja de mirar
+        }
+      }
+      if (!piezas.length) {
+        window.removeEventListener("scroll", pedir);
+        window.removeEventListener("resize", pedir);
+      }
+    }
+    // Sin `requestAnimationFrame`: el 2/10/2026 no se entregó de forma fiable
+    // en el entorno donde la Oficina verifica, y una entrada que a veces no
+    // ocurre deja secciones en blanco. El freno por tiempo es más tosco y se
+    // puede medir. Con unas decenas de piezas, el costo es imperceptible.
+    var ultimo = 0;
+    function pedir() {
+      var ahora = Date.now();
+      if (pedido || ahora - ultimo < 80) { return; }
+      ultimo = ahora;
+      pedido = true;
+      setTimeout(mirar, 0);
+    }
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    mirar();
+  })();
+</script>
+</body>
+</html>
