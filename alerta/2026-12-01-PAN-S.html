@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Medicion. Es la MISMA etiqueta de la Fundacion que ya usa SIWA: una sola
+     propiedad y un solo flujo para las tres plataformas, que se separan despues
+     por nombre de host. Si la propiedad cambia, se cambia SOLO esta linea.
+     * anonymize_ip: la IP del visitante se recorta antes de guardarse.
+     * linker.domains nombra los CUATRO dominios de la casa. Sin eso, un salto
+       entre plataformas crea un usuario nuevo y una sesion nueva, y el dato de
+       que las plataformas se alimentan entre si no se podria demostrar.
+     * El evento de entrada NO se dispara aca. La casa lo crea del lado de
+       Analytics, como `siwa_entrada`, a partir de page_view y la direccion.
+     * PENDIENTE DE LA DIRECCION: esto instala cookies de medicion; corresponde
+       el aviso de privacidad y el consentimiento (Ley 25.326). -->
+<script>
+  window.FEMONOE_GA = "G-L9ZDDH81GB";
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L9ZDDH81GB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', window.FEMONOE_GA, {
+    anonymize_ip: true,
+    linker: { domains: ['fundacionkent.org', 'siwa.fundacionkent.org',
+                        'femonoe.fundacionkent.org', 'ysyry.fundacionkent.org'] }
+  });
+  // LIMPIA LA DIRECCION DESPUES DE QUE ANALYTICS LA LEYO.
+  //
+  // El enlace de la casa es `https://femonoe.fundacionkent.org/` y nada mas.
+  // Lo largo lo agrega Google: cuando alguien llega desde otro dominio de la
+  // Fundacion, el *linker* de Analytics pega un parametro `_gl` de unos cien
+  // caracteres. Quien copia la direccion de la barra comparte ESO, y un enlace
+  // asi parece roto o rastreador y se comparte menos.
+  //
+  // `gtag('config')` ya consumio el parametro arriba, de forma sincronica, asi
+  // que sacarlo de la barra no rompe la medicion entre dominios: la sesion ya
+  // quedo unida. Se saca SOLO `_gl`; los `utm_` se dejan, porque son la unica
+  // manera de saber que campana trajo a alguien.
+  try {
+    var u = new URL(window.location.href);
+    if (u.searchParams.has('_gl')) {
+      u.searchParams.delete('_gl');
+      history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+    }
+  } catch (e) { /* una barra rara no justifica romper la pagina */ }
+</script>
+<title>Panamá · seguridad · FEMÓNOE</title>
+<meta name="description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<!-- Cómo se ve el enlace al compartirse. La tarjeta la genera
+     `herramientas/tarjeta_redes.py` con la paleta del manual: no es un PNG
+     suelto que alguien dibujó una vez. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FEMÓNOE · Fundación Sherman Kent">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Panamá · seguridad · FEMÓNOE">
+<meta property="og:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<link rel="canonical" href="https://femonoe.fundacionkent.org/alerta/2026-12-01-PAN-S.html">
+<meta property="og:url" content="https://femonoe.fundacionkent.org/alerta/2026-12-01-PAN-S.html">
+<meta property="og:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png?v=b9ab0bce">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FEMÓNOE · alerta temprana para América Latina y el Caribe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Panamá · seguridad · FEMÓNOE">
+<meta name="twitter:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<meta name="twitter:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png?v=b9ab0bce">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../estilos.css?v=735108b5">
+</head>
+<body>
+
+<div class="franja">
+  <div class="marca">
+    <a href="https://fundacionkent.org/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=tablero" target="_blank" rel="noopener"
+       title="Ir a la web de la Fundación Sherman Kent">
+      <img class="logo claro" src="../marca/fusk-lockup-color.svg" alt="Fundación Sherman Kent">
+      <img class="logo oscuro" src="../marca/fusk-lockup-blanco.svg" alt="Fundación Sherman Kent"></a>
+    <div class="sep"></div>
+    <a class="nombre" href="../index.html" title="Volver a la portada de FEMÓNOE">
+      <img class="icono" src="../marca/femonoe-marca.svg" alt="">
+      <div><h1>FEMÓNOE</h1><small>Alerta temprana · América Latina y el Caribe</small></div>
+    </a>
+  </div>
+  <nav class="franja-nav"><a href="../index.html">Los 33 Estados</a>
+    <a href="../horizonte.html">El horizonte</a>
+    <a href="../metodo.html">Método</a>
+    <a href="https://fundacionkent.org/articulos/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=franja" target="_blank" rel="noopener">Análisis de la región ↗</a></nav>
+  <div class="franja-derecha">
+    <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
+  </div>
+</div>
+
+<main class="dictamen">
+  <a class="volver" href="../index.html">&larr; Los 33 Estados</a>
+  <div class="sello"><span>Panamá</span> · <span>seguridad</span> ·
+    <b>publicada</b> · <span>2026-12-02</span></div>
+  
+  <h2>El Órgano Ejecutivo de Panamá dictaría, entre el 2 y el 23 de diciembre de 2026 inclusive, un acto escrito de excepción en materia de seguridad pública interna, publicado en la Gaceta Oficial: declaratoria de estado de urgencia o suspensión de garantías constitucionales del artículo 55 de la Constitución en todo o en parte del territorio, declaratoria de estado de emergencia por razones de seguridad pública, restricción de circulación o toque de queda sobre una provincia, un distrito o un corregimiento, o convocatoria por decreto a sesiones extraordinarias de la Asamblea Nacional con una pieza de seguridad pública o penal en el temario.</h2>
+  <div class="kent" role="img" aria-label="Probabilidad: improbable"><small>menos probable</small><span class="paso" title="casi con certeza no"></span><span class="paso" title="muy improbable"></span><span class="paso aqui" title="improbable">improbable</span><span class="paso" title="posibilidades parejas"></span><span class="paso" title="probable"></span><span class="paso" title="muy probable"></span><span class="paso" title="casi con certeza"></span><small>más probable</small></div>
+  <p class="resumen">Confianza media · plazo 21 días · vence el 2026-12-23</p>
+
+  
+
+  <div class="cuerpo">
+    <div><p>El actor es el Órgano Ejecutivo —Consejo de Gabinete y Ministerio de Seguridad Pública—, y lo que ordena la ventana no es la serie sino una vía que está cerrada: las sesiones ordinarias de la Asamblea Nacional terminaron el 30 de octubre de 2026, los diputados vuelven en enero de 2027, el 4 de noviembre de 2026 la Presidencia descartó convocarlas a sesiones extraordinarias porque a su juicio nada en la agenda lo amerita (Panamá América, 4/11/2026) y el sitio de la Asamblea no registra convocatoria alguna al 4 de diciembre de 2026 (asamblea.gob.pa, leído el 9/12/2026). Con el canal legislativo cerrado hasta la apertura del segundo período ordinario, en enero de 2027, todo acto institucional de diciembre tiene que pasar por decreto, y por eso el hecho anunciado es un acto del Ejecutivo y no una ley. La señal tampoco viene acompañada de un quiebre en la estadística oficial: el 2 de diciembre de 2026 el ministro de Seguridad Pública informó 536 víctimas de homicidio en el año y una tasa de 11 por cien mil, con 524 homicidios al 15 de noviembre de 2026 y la clasificación propia del SIEC "Violencia notable. Requiere atención", contra 593 víctimas en todo 2025 y 583 en 2024, y con la provincia de Panamá y Colón concentrando el 78,4 % del total (La Estrella de Panamá, 2/12/2026; Ministerio de Seguridad Pública, minseg.gob.pa, 2/12/2026); noviembre cerró con 43 homicidios, por debajo del promedio mensual de ese mismo año (La Estrella de Panamá, 1/12/2026). El antecedente del Estado tira en dos direcciones y por eso la banda queda al piso: este mismo Ejecutivo dictó el Decreto de Gabinete N.º 27 el 19 de junio de 2025 y suspendió garantías constitucionales en Bocas del Toro por cinco días, prorrogados otros cinco, de modo que tiene el instrumento, sabe usarlo y lo resolvió en una sola sesión de Consejo de Gabinete; pero el disparador fue una protesta con bloqueos, no una ola de homicidios, y frente a las alzas de homicidios de febrero y de mayo de 2026 en San Miguelito la respuesta fue el operativo —500 policías al distrito el 30 de mayo de 2026, La Prensa— y nunca el acto de excepción. Que un actor tenga el instrumento no dice que vaya a usarlo, y confundir capacidad con intención es el error caro de esta materia. De ahí que el criterio excluya por escrito el operativo anual de fin de año, que en su edición 2025 movilizó 12.341 agentes desde el 1 de diciembre (TVN, noviembre de 2025): es el oficio cotidiano de una policía y no un acto de excepción, que es exactamente la lección L-12 de la casa. El plazo no es más corto que el proceso que se mide: el acto madura en días, el Consejo de Gabinete sesiona cada semana y hay sesiones dentro de la ventana; y la vía no se cierra el 23 de diciembre de 2026, porque el Consejo sigue sesionando y las sesiones ordinarias de la Asamblea se reabren en enero de 2027, de manera que un acto fechado el 24 de diciembre de 2026 o más adelante se cuenta como no ocurrido: esa asimetría es una razón más para dejar la banda al piso y no un motivo para estirar el plazo. Lo que esta alerta advierte, entonces, no es un pico de homicidios sino lo contrario: que la respuesta panameña quedaría dentro del canal policial ordinario y que el umbral institucional —el decreto de excepción— queda fijado de antemano y nombrado, con dos indicadores que moverían la banda hacia arriba: un hecho de víctimas múltiples o un ataque contra una institución del Estado, y un estado de urgencia declarado por cualquier motivo, que abriría por sí mismo el examen de la Asamblea. La técnica es análisis de actores con indicadores y advertencia: se enumeró la cartera de instrumentos del Ejecutivo —acto de excepción, restricción de circulación, convocatoria a extraordinarias, operativo territorial y operación nominada—, se separó capacidad de intención en cada uno y se eligió como hecho anunciado el único que marca cambio de régimen en la respuesta, siguiendo la lección L-02, que prohíbe suponer que el instrumento observado es el único disponible. La confianza es media y no alta por dos motivos que se declaran: la estadística oficial llega de un solo organismo de origen, el SIEC, citado por dos emisores distintos, y no se abrieron las ediciones de diciembre de 2026 de la Gaceta Oficial, que es el canal que resuelve; la elevaría a alta la lectura directa de esas ediciones y del listado de decretos de la Presidencia. Sobre la banda, y se escribe acá porque el campo de probabilidad lleva el término del léxico y nada más: dentro de muy improbable (5-20 %) este juicio va cargado al piso de la banda. Lo cargan dos cosas ya expuestas: la aritmética de la prueba corrida hacia atrás, en la que la única ventana que habría dado por cumplido el criterio se resolvió por una protesta con bloqueos y no por una ola de homicidios; y el antecedente del propio Estado, que ante las alzas de homicidios respondió con el operativo y no con el acto de excepción. La banda no se movió al corregir el formato: es la misma que eligió este puesto. Fecha de corte: 9 de diciembre de 2026, hora de Panamá. Leídos en vivo ese día: minseg.gob.pa/category/noticias-2 (entradas del 2 y del 7 de diciembre de 2026), asamblea.gob.pa (noticias del 3 y del 4 de diciembre de 2026), la nota de La Estrella de Panamá del 2 de diciembre de 2026, la nota de Panamá América del 4 de noviembre de 2026 y los títulos fechados de La Prensa, TVN y Telemetro citados.</p></div>
+    <figure style="margin:0"><div class="serie"><div class="eje-y"><span>15</span><span class="unidad">hechos</span><span>0</span></div><div class="trama"><svg class="chispa" viewBox="0 0 250 48" role="img" preserveAspectRatio="none" aria-label="Los últimos 31 días de la serie"><line x1="5" y1="40.5" x2="245" y2="40.5" stroke="var(--acero)" stroke-width="1" stroke-dasharray="3 3"/><polyline class="trazo" points="5.0,32.9 13.0,43.0 21.0,43.0 29.0,40.5 37.0,43.0 45.0,43.0 53.0,40.5 61.0,43.0 69.0,43.0 77.0,40.5 85.0,43.0 93.0,43.0 101.0,43.0 109.0,43.0 117.0,20.2 125.0,37.9 133.0,37.9 141.0,43.0 149.0,20.2 157.0,32.9 165.0,35.4 173.0,32.9 181.0,25.3 189.0,40.5 197.0,32.9 205.0,27.8 213.0,43.0 221.0,37.9 229.0,37.9 237.0,22.7 245.0,5.0" fill="none" stroke="var(--violeta)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="348" style="--largo:348"/><circle class="punta late" cx="245.0" cy="5.0" r="3.2" fill="var(--violeta)"/></svg><span class="rot-mediana" style="--y:93.3%">mediana 1</span></div><div class="eje-x"><span>2 nov</span><span>1 dic</span></div></div><figcaption title="serie: eventos_violencia">hechos de violencia registrados, 30 días. La línea punteada es la mediana de Panamá en ese tramo.</figcaption></figure>
+  </div>
+
+  <div class="plazo"><div class="riel"><span class="lleno avanza" style="--hasta:21%"></span></div><small>3 de 14 días · quedan 11 días</small></div>
+
+  <p class="criterio"><b>Criterio de resolución, fijado al nacer la alerta.</b>
+    Se resuelve el 24 de diciembre de 2026 o después, de forma mecánica, y enumera los canales del Ejecutivo, la gaceta oficial y el órgano legislativo del único Estado que puede consumir el hecho. SE TIENE POR OCURRIDO si se verifican conjuntamente (a) y (b). (a) Existe un acto escrito del Órgano Ejecutivo —Decreto de Gabinete, Decreto Ejecutivo o Resolución de Gabinete—, fechado entre el 2 de diciembre de 2026 y el 23 de diciembre de 2026 inclusive, hora de Panamá, cuyo texto haga al menos una de estas cuatro cosas: (i) declarar el estado de urgencia o suspender alguno de los artículos 21, 22, 23, 26, 27, 29, 37 o 38 de la Constitución en todo o en parte del territorio; (ii) declarar estado de emergencia invocando seguridad pública interna; (iii) restringir la circulación o imponer toque de queda, total o para menores de edad, sobre una provincia, un distrito o un corregimiento; (iv) convocar a sesiones extraordinarias de la Asamblea Nacional con al menos una pieza de seguridad pública o penal en el temario. Y ese acto aparece en al menos uno de estos cuatro canales: (1) la Gaceta Oficial, en https://www.gacetaoficial.gob.pa/ y en su archivo de ediciones de diciembre de 2026, que responde al patrón https://gacetaoficial.gob.pa/storage/gacetas/2026/12/ seguido del número de gaceta y del archivo GacetaNo_&lt;número&gt;_2026121x.pdf, incluidas las ediciones con sufijo de letra; (2) la Presidencia de la República, en https://www.presidencia.gob.pa/; (3) el Ministerio de Seguridad Pública, en https://www.minseg.gob.pa/category/noticias-2/; (4) la Asamblea Nacional, en https://www.asamblea.gob.pa/, que es el canal de la convocatoria del punto (iv) y también del examen que el artículo 55 impone cuando la medida pasa de diez días. (b) Al menos dos medios panameños de emisores distintos —entre https://www.prensa.com/, https://www.laestrella.com.pa/, https://www.telemetro.com/, https://www.tvn-2.com/ y https://www.panamaamerica.com.pa/— informan el acto con su fecha y con su número o denominación. SE TIENE POR NO OCURRIDO si al 23 de diciembre de 2026 a las 23:59 de Panamá no existe ese acto en ninguno de los cuatro canales. NO cuentan como ocurrido, y se escriben uno por uno porque son el oficio cotidiano del Estado y no un acto de excepción —lección L-12 de la casa—: la operación policial anual de fin de año, cuya edición 2025 se llamó Fin de Año Seguro 2025 y movilizó 12.341 agentes desde el 1 de diciembre de 2025; cualquier despliegue o refuerzo policial con cifra de efectivos en San Miguelito, en la provincia de Panamá, en Panamá Oeste o en Colón, del tipo de los 500 policías asignados a San Miguelito el 30 de mayo de 2026; cualquier operación nominada de la Policía Nacional, del Senafront, del Senan o de la Dirección de Investigación Judicial, incluidas las aprehensiones por asociación ilícita; los nombramientos, ascensos, traslados, compras, reglamentos y actos presupuestarios de los estamentos de seguridad; las declaratorias de emergencia por desastre natural, por salud, por falla de infraestructura o por materia migratoria, incluido el Darién; los acuerdos municipales de toque de queda, porque el actor del hecho anunciado es el Ejecutivo nacional; las conferencias de prensa, los anuncios y las declaraciones sin acto publicado; y todo acto fechado el 24 de diciembre de 2026 o más adelante. Si apareciera un acto de esa clase fechado antes del 2 de diciembre de 2026, el hecho se tiene por NO OCURRIDO y la alerta se consigna como nacida sobre un supuesto falso: al 9 de diciembre de 2026 este puesto no halló ninguno, y lo afirma sobre prensa panameña y sobre el canal propio del Ministerio de Seguridad Pública, no sobre la Gaceta. QUÉ PASA SI NADIE PUBLICA NADA, que es la pregunta que la casa ya pagó: la Gaceta Oficial sale cada día hábil y sus ediciones de 2026 quedan accesibles el mismo día, de modo que no es una fuente rezagada; si al 28 de diciembre de 2026 las ediciones comprendidas entre el 2 y el 23 de diciembre de 2026 no fueran recuperables desde las dos direcciones oficiales del punto (1), la alerta cierra como no resuelta por fuente muda y no como no ocurrido. La ausencia de entradas en el canal del Ministerio de Seguridad Pública no prueba la ausencia del acto: ese sitio publicó dos entradas entre el 2 y el 7 de diciembre de 2026 y mantiene una cadencia de dos a cuatro por mes. Un silencio no es un cero.</p>
+
+  
+
+  <div class="dos-voces"><div><h3>El décimo hombre</h3><p>Sostiene que </p><p><b>probabilidad mayor</b></p></div><div><h3>La Oficina responde</h3><p>LA OFICINA CONCEDE LAS SIETE OBJECIONES, APLICA LA PRINCIPAL Y CORRIGE SU PROPIO MOTIVO DE ELECCION. El dictamen encontro un defecto que ningun control mecanico de la casa detecta todavia: un hecho anunciado de cuatro miembros alternativos con una banda calculada sobre uno solo. La banda sube; el criterio no se toca.</p></div></div>
+
+  <section class="vacios"><h2>Lo que no se pudo cerrar</h2><p>Ningún puesto declaró vacíos en esta alerta.</p><p class="corte">La información se cerró el <b>2026-12-09</b>. Es el corte más temprano de los tres puestos: el juicio descansa en los tres a la vez.</p></section>
+
+  <div class="tira" title="Los 33 Estados; en violeta, el de esta alerta"><img src="../banderas/ARG.png" alt="Argentina"><img src="../banderas/BRA.png" alt="Brasil"><img src="../banderas/CHL.png" alt="Chile"><img src="../banderas/PRY.png" alt="Paraguay"><img src="../banderas/URY.png" alt="Uruguay"><img src="../banderas/BOL.png" alt="Bolivia"><img src="../banderas/COL.png" alt="Colombia"><img src="../banderas/ECU.png" alt="Ecuador"><img src="../banderas/PER.png" alt="Perú"><img src="../banderas/VEN.png" alt="Venezuela"><img src="../banderas/GUY.png" alt="Guyana"><img src="../banderas/SUR.png" alt="Surinam"><img src="../banderas/MEX.png" alt="México"><img src="../banderas/BLZ.png" alt="Belice"><img src="../banderas/CRI.png" alt="Costa Rica"><img src="../banderas/SLV.png" alt="El Salvador"><img src="../banderas/GTM.png" alt="Guatemala"><img src="../banderas/HND.png" alt="Honduras"><img src="../banderas/NIC.png" alt="Nicaragua"><img src="../banderas/PAN.png" alt="Panamá" class="viva"><img src="../banderas/CUB.png" alt="Cuba"><img src="../banderas/DOM.png" alt="República Dominicana"><img src="../banderas/HTI.png" alt="Haití"><img src="../banderas/JAM.png" alt="Jamaica"><img src="../banderas/TTO.png" alt="Trinidad y Tobago"><img src="../banderas/BHS.png" alt="Bahamas"><img src="../banderas/BRB.png" alt="Barbados"><img src="../banderas/ATG.png" alt="Antigua y Barbuda"><img src="../banderas/DMA.png" alt="Dominica"><img src="../banderas/GRD.png" alt="Granada"><img src="../banderas/KNA.png" alt="San Cristóbal y Nieves"><img src="../banderas/LCA.png" alt="Santa Lucía"><img src="../banderas/VCT.png" alt="San Vicente y las Granadinas"></div>
+</main>
+
+<script>
+  (function () {
+    var raiz = document.documentElement, boton = document.getElementById("tema");
+    function poner(modo) {
+      raiz.setAttribute("data-tema", modo);
+      boton.textContent = modo === "oscuro" ? "Fondo claro" : "Fondo oscuro";
+      boton.setAttribute("aria-pressed", modo === "oscuro" ? "true" : "false");
+    }
+    var guardado = null;
+    try { guardado = localStorage.getItem("femonoe-tema"); } catch (e) { guardado = null; }
+    poner(guardado === "oscuro" ? "oscuro" : "claro");
+    boton.onclick = function () {
+      var nuevo = raiz.getAttribute("data-tema") === "oscuro" ? "claro" : "oscuro";
+      poner(nuevo);
+      try { localStorage.setItem("femonoe-tema", nuevo); } catch (e) { /* sin memoria */ }
+    };
+  })();</script>
+
+<footer>
+  <b>Equipo de Análisis · Fundación Sherman Kent.</b> Alerta 2026-12-01-PAN-S, página generada el 2026-12-12.
+
+  <p><b>El resto del trabajo de la Fundación.</b> FEMÓNOE anuncia
+  hechos con probabilidad y plazo; el análisis que los explica se publica aparte:
+  <a href="https://fundacionkent.org/articulos/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie" target="_blank" rel="noopener">los informes sobre América
+  Latina y el Caribe</a>. Quien quiera sostener este trabajo puede hacerse
+  <a href="https://fundacionkent.org/membresias/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie" target="_blank" rel="noopener">socio de la Fundación</a>
+  — <b>las alertas y los datos de esta plataforma son libres y gratuitos, hoy y
+  siempre</b>, y eso no depende de ninguna membresía.</p>
+
+  <p>Programa libre bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank"
+  rel="noopener">AGPL-3.0</a> · código en
+  <a href="https://github.com/fundacion-sherman-kent/femonoe" target="_blank"
+  rel="noopener">github.com/fundacion-sherman-kent/femonoe</a>.</p>
+</footer>
+<script>
+  // Lo que llega a la vista, entra.
+  //
+  // **Por qué no usa `IntersectionObserver`.** Es la herramienta correcta para
+  // esto, pero el 2/10/2026 no entregó una sola llamada en el entorno donde la
+  // Oficina verifica, ni siquiera creada a mano sobre un elemento a la vista.
+  // Puede ser una limitación de ese entorno y no del navegador del lector —
+  // pero **una función que no se puede comprobar no se publica**. Un recorrido
+  // sobre la posición de cada pieza es más tosco, se puede medir, y con unas
+  // decenas de piezas no cuesta nada.
+  //
+  // El estado por defecto del sitio es «todo a la vista»: si este programa no
+  // corre, no se pierde nada. La animación se agrega; nunca se resta.
+  (function () {
+    var piezas = [].slice.call(document.querySelectorAll(".revela"));
+    if (!piezas.length) { return; }
+    var pedido = false;
+    function mirar() {
+      pedido = false;
+      var alto = window.innerHeight || document.documentElement.clientHeight;
+      for (var i = piezas.length - 1; i >= 0; i--) {
+        var r = piezas[i].getBoundingClientRect();
+        // Entra cuando su borde superior cruza el 92 % de la pantalla: un poco
+        // antes de llegar abajo del todo, para que no aparezca de golpe.
+        //
+        // **Sin exigir que siga a la vista.** La primera versión pedía además
+        // `r.bottom > 0`, y entonces una pieza que se pasaba de largo sin haber
+        // sido mirada —por un salto de ancla, por una vuelta atrás, por rodar
+        // rápido— quedaba invisible para siempre. Una animación de entrada que
+        // puede dejar una sección en blanco no es una animación: es un defecto.
+        if (r.top < alto * 0.92) {
+          piezas[i].classList.add("visible");
+          piezas.splice(i, 1);          // entra una vez y se deja de mirar
+        }
+      }
+      if (!piezas.length) {
+        window.removeEventListener("scroll", pedir);
+        window.removeEventListener("resize", pedir);
+      }
+    }
+    // Sin `requestAnimationFrame`: el 2/10/2026 no se entregó de forma fiable
+    // en el entorno donde la Oficina verifica, y una entrada que a veces no
+    // ocurre deja secciones en blanco. El freno por tiempo es más tosco y se
+    // puede medir. Con unas decenas de piezas, el costo es imperceptible.
+    var ultimo = 0;
+    function pedir() {
+      var ahora = Date.now();
+      if (pedido || ahora - ultimo < 80) { return; }
+      ultimo = ahora;
+      pedido = true;
+      setTimeout(mirar, 0);
+    }
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    mirar();
+  })();
+</script>
+</body>
+</html>

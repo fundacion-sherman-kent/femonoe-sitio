@@ -1,0 +1,172 @@
+{
+ "version": 1,
+ "generado_utc": "2026-12-12T20:10:32Z",
+ "vigentes_total": 4,
+ "alertas": [
+  {
+   "id": "2026-12-02-GTM-S",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-12-02-GTM-S.html",
+   "paises": [
+    "GTM"
+   ],
+   "zona": null,
+   "eje": "S",
+   "estado": "publicada",
+   "nacida": "2026-12-05",
+   "vence": "2026-12-23",
+   "enunciado": "El Organismo Ejecutivo de Guatemala publicaria en el Diario de Centro America, entre el 9 y el 23 de diciembre de 2026 inclusive, un nuevo decreto gubernativo de estado de excepcion -prorroga del estado de sitio, estado de prevencion, de alarma o de sitio nuevo- que mantenga o restablezca el regimen de excepcion sobre todo o parte de los departamentos de Zacapa o Izabal, al vencer los treinta dias del Decreto Gubernativo 8-2026.",
+   "probabilidad": "probable",
+   "confianza": "media",
+   "fuente_unica": false,
+   "resultado": null
+  },
+  {
+   "id": "2026-12-01-PAN-S",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-12-01-PAN-S.html",
+   "paises": [
+    "PAN"
+   ],
+   "zona": null,
+   "eje": "S",
+   "estado": "publicada",
+   "nacida": "2026-12-02",
+   "vence": "2026-12-23",
+   "enunciado": "El Órgano Ejecutivo de Panamá dictaría, entre el 2 y el 23 de diciembre de 2026 inclusive, un acto escrito de excepción en materia de seguridad pública interna, publicado en la Gaceta Oficial: declaratoria de estado de urgencia o suspensión de garantías constitucionales del artículo 55 de la Constitución en todo o en parte del territorio, declaratoria de estado de emergencia por razones de seguridad pública, restricción de circulación o toque de queda sobre una provincia, un distrito o un corregimiento, o convocatoria por decreto a sesiones extraordinarias de la Asamblea Nacional con una pieza de seguridad pública o penal en el temario.",
+   "probabilidad": "improbable",
+   "confianza": "media",
+   "fuente_unica": false,
+   "resultado": null
+  },
+  {
+   "id": "2026-11-27-VEN-G",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-11-27-VEN-G.html",
+   "paises": [
+    "VEN"
+   ],
+   "zona": null,
+   "eje": "G",
+   "estado": "publicada",
+   "nacida": "2026-11-28",
+   "vence": "2026-12-19",
+   "enunciado": "La Asamblea Nacional de Venezuela sancionaría —aprobación en segunda discusión— el instrumento que deroga expresamente la Ley Orgánica Libertador Simón Bolívar contra el Bloqueo Imperialista y en Defensa de la República Bolivariana de Venezuela, entre el 28 de noviembre y el 19 de diciembre de 2026 inclusive.",
+   "probabilidad": "posibilidades parejas",
+   "confianza": "media",
+   "fuente_unica": false,
+   "resultado": null
+  },
+  {
+   "id": "2026-11-25-COL-S",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-11-25-COL-S.html",
+   "paises": [
+    "COL"
+   ],
+   "zona": null,
+   "eje": "S",
+   "estado": "publicada",
+   "nacida": "2026-11-28",
+   "vence": "2026-12-18",
+   "enunciado": "El Gobierno Nacional de Colombia radicaría ante el Congreso de la República, entre el 28 de noviembre y el 16 de diciembre de 2026 inclusive, el proyecto de Estatuto Antiterrorista —en cualquiera de sus dos piezas anunciadas, la estatutaria o la ordinaria—, suscrito por un ministro del despacho, antes del cierre de las sesiones ordinarias del período.",
+   "probabilidad": "improbable",
+   "confianza": "media",
+   "fuente_unica": false,
+   "resultado": null
+  },
+  {
+   "id": "2026-10-22-BRA-G",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-10-22-BRA-G.html",
+   "paises": [
+    "BRA"
+   ],
+   "zona": null,
+   "eje": "G",
+   "estado": "vencida",
+   "nacida": "2026-10-22",
+   "vence": "2026-11-03",
+   "enunciado": "El Tribunal Superior Eleitoral de Brasil publicaría, entre el 23 de octubre y el 3 de noviembre de 2026 inclusive, al menos una decisión —monocrática o de pleno— que conceda o deniegue expresamente una medida cautelar o liminar cuyo objeto pedido sea la casación del registro de candidatura, la casación del diploma, la declaración de inelegibilidad o la inhabilitación de una de las dos fórmulas presidenciales del segundo turno, o de quienes las integran.",
+   "probabilidad": "muy improbable",
+   "confianza": "baja",
+   "fuente_unica": true,
+   "resultado": "Cerrada sin evidencia suficiente: las fuentes que el criterio nombra no se pudieron leer. Queda fuera del puntaje, que es lo que la casa hace con lo que no se resolvió — puntuarla sería inventar un resultado."
+  },
+  {
+   "id": "2026-10-15-COL-G",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-10-15-COL-G.html",
+   "paises": [
+    "COL"
+   ],
+   "zona": null,
+   "eje": "G",
+   "estado": "vencida",
+   "nacida": "2026-10-22",
+   "vence": "2026-11-12",
+   "enunciado": "Colombia registraría una jornada de paro nacional convocada con ese nombre y con fecha propia por las centrales obreras —Central Unitaria de Trabajadores y Federación Colombiana de Trabajadores de la Educación, por conducto del Comando Nacional Unitario— entre el 23 de octubre y el 12 de noviembre de 2026 inclusive.",
+   "probabilidad": "posibilidades parejas",
+   "confianza": "media",
+   "fuente_unica": true,
+   "resultado": "El hecho anunciado no ocurrió: el paro nacional quedó convocado para el 19 de noviembre, siete días después del cierre del plazo. El juicio dijo «posibilidades parejas», así que no acertó ni erró: aportó el puntaje de una moneda."
+  },
+  {
+   "id": "2026-10-13-MEX-I",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-10-13-MEX-I.html",
+   "paises": [
+    "MEX"
+   ],
+   "zona": null,
+   "eje": "I",
+   "estado": "vencida",
+   "nacida": "2026-10-13",
+   "vence": "2026-11-03",
+   "enunciado": "El Ejecutivo federal mexicano enviaría a la Cámara de Diputados o al Senado de la República, antes del 3 de noviembre de 2026, una iniciativa con proyecto de decreto —o un paquete de reformas— que imponga a las plataformas digitales obligaciones sobre contenidos dirigidos a niñas, niños y adolescentes acompañadas de un régimen de sanciones.",
+   "probabilidad": "improbable",
+   "confianza": "baja",
+   "fuente_unica": true,
+   "resultado": "Cerrada sin evidencia suficiente: las fuentes que el criterio nombra no se pudieron leer. Queda fuera del puntaje, que es lo que la casa hace con lo que no se resolvió — puntuarla sería inventar un resultado."
+  },
+  {
+   "id": "2026-09-25-CUB-I",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-09-25-CUB-I.html",
+   "paises": [
+    "CUB"
+   ],
+   "zona": null,
+   "eje": "I",
+   "estado": "vencida",
+   "nacida": "2026-09-27",
+   "vence": "2026-10-18",
+   "enunciado": "La tasa agregada de bloqueos confirmados que mide OONI en Cuba no volvería a su línea de base previa antes del 18 de octubre de 2026.",
+   "probabilidad": "posibilidades parejas",
+   "confianza": "baja",
+   "fuente_unica": true,
+   "resultado": "El hecho anunciado ocurrió: el episodio de bloqueos en Cuba se sostuvo. Ninguna ventana de siete días bajó del 2 %."
+  },
+  {
+   "id": "2026-09-22-PER-S",
+   "url": "https://femonoe.fundacionkent.org/alerta/2026-09-22-PER-S.html",
+   "paises": [
+    "PER"
+   ],
+   "zona": null,
+   "eje": "S",
+   "estado": "vencida",
+   "nacida": "2026-09-23",
+   "vence": "2026-10-09",
+   "enunciado": "El Ministerio del Interior del Perú tendría un titular distinto del que ocupaba el cargo el 24 de septiembre de 2026.",
+   "probabilidad": "improbable",
+   "confianza": "baja",
+   "fuente_unica": true,
+   "resultado": "El hecho anunciado no ocurrió: el mismo titular sigue en el cargo. El juicio dijo «improbable», así que acertó."
+  }
+ ],
+ "que_es": "Las alertas de FEMONOE, con lo mismo que dice cada pagina. Las en curso siempre; las cerradas, noventa dias.",
+ "estados_posibles": {
+  "publicada": "en curso: la casa anuncia el hecho y se juega su marcador",
+  "vencida": "cumplio su plazo; `resultado` dice como se resolvio",
+  "descartada": "no llego a publicarse; puede no llevar juicio ni probabilidad"
+ },
+ "notas": {
+  "eje": "G gobernabilidad · S seguridad · I entorno informativo",
+  "paises": "codigos de tres letras; en alertas de zona, los Estados alcanzados",
+  "nulos": "Una alerta descartada antes del juicio no tiene enunciado ni probabilidad: esos campos vienen en null, no vacios.",
+  "version": "sube si cambia la forma de este archivo"
+ }
+}

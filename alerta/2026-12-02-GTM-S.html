@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Medicion. Es la MISMA etiqueta de la Fundacion que ya usa SIWA: una sola
+     propiedad y un solo flujo para las tres plataformas, que se separan despues
+     por nombre de host. Si la propiedad cambia, se cambia SOLO esta linea.
+     * anonymize_ip: la IP del visitante se recorta antes de guardarse.
+     * linker.domains nombra los CUATRO dominios de la casa. Sin eso, un salto
+       entre plataformas crea un usuario nuevo y una sesion nueva, y el dato de
+       que las plataformas se alimentan entre si no se podria demostrar.
+     * El evento de entrada NO se dispara aca. La casa lo crea del lado de
+       Analytics, como `siwa_entrada`, a partir de page_view y la direccion.
+     * PENDIENTE DE LA DIRECCION: esto instala cookies de medicion; corresponde
+       el aviso de privacidad y el consentimiento (Ley 25.326). -->
+<script>
+  window.FEMONOE_GA = "G-L9ZDDH81GB";
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L9ZDDH81GB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', window.FEMONOE_GA, {
+    anonymize_ip: true,
+    linker: { domains: ['fundacionkent.org', 'siwa.fundacionkent.org',
+                        'femonoe.fundacionkent.org', 'ysyry.fundacionkent.org'] }
+  });
+  // LIMPIA LA DIRECCION DESPUES DE QUE ANALYTICS LA LEYO.
+  //
+  // El enlace de la casa es `https://femonoe.fundacionkent.org/` y nada mas.
+  // Lo largo lo agrega Google: cuando alguien llega desde otro dominio de la
+  // Fundacion, el *linker* de Analytics pega un parametro `_gl` de unos cien
+  // caracteres. Quien copia la direccion de la barra comparte ESO, y un enlace
+  // asi parece roto o rastreador y se comparte menos.
+  //
+  // `gtag('config')` ya consumio el parametro arriba, de forma sincronica, asi
+  // que sacarlo de la barra no rompe la medicion entre dominios: la sesion ya
+  // quedo unida. Se saca SOLO `_gl`; los `utm_` se dejan, porque son la unica
+  // manera de saber que campana trajo a alguien.
+  try {
+    var u = new URL(window.location.href);
+    if (u.searchParams.has('_gl')) {
+      u.searchParams.delete('_gl');
+      history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+    }
+  } catch (e) { /* una barra rara no justifica romper la pagina */ }
+</script>
+<title>Guatemala · seguridad · FEMÓNOE</title>
+<meta name="description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<!-- Cómo se ve el enlace al compartirse. La tarjeta la genera
+     `herramientas/tarjeta_redes.py` con la paleta del manual: no es un PNG
+     suelto que alguien dibujó una vez. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FEMÓNOE · Fundación Sherman Kent">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Guatemala · seguridad · FEMÓNOE">
+<meta property="og:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<link rel="canonical" href="https://femonoe.fundacionkent.org/alerta/2026-12-02-GTM-S.html">
+<meta property="og:url" content="https://femonoe.fundacionkent.org/alerta/2026-12-02-GTM-S.html">
+<meta property="og:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png?v=b9ab0bce">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FEMÓNOE · alerta temprana para América Latina y el Caribe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guatemala · seguridad · FEMÓNOE">
+<meta name="twitter:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<meta name="twitter:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png?v=b9ab0bce">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../estilos.css?v=735108b5">
+</head>
+<body>
+
+<div class="franja">
+  <div class="marca">
+    <a href="https://fundacionkent.org/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=tablero" target="_blank" rel="noopener"
+       title="Ir a la web de la Fundación Sherman Kent">
+      <img class="logo claro" src="../marca/fusk-lockup-color.svg" alt="Fundación Sherman Kent">
+      <img class="logo oscuro" src="../marca/fusk-lockup-blanco.svg" alt="Fundación Sherman Kent"></a>
+    <div class="sep"></div>
+    <a class="nombre" href="../index.html" title="Volver a la portada de FEMÓNOE">
+      <img class="icono" src="../marca/femonoe-marca.svg" alt="">
+      <div><h1>FEMÓNOE</h1><small>Alerta temprana · América Latina y el Caribe</small></div>
+    </a>
+  </div>
+  <nav class="franja-nav"><a href="../index.html">Los 33 Estados</a>
+    <a href="../horizonte.html">El horizonte</a>
+    <a href="../metodo.html">Método</a>
+    <a href="https://fundacionkent.org/articulos/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=franja" target="_blank" rel="noopener">Análisis de la región ↗</a></nav>
+  <div class="franja-derecha">
+    <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
+  </div>
+</div>
+
+<main class="dictamen">
+  <a class="volver" href="../index.html">&larr; Los 33 Estados</a>
+  <div class="sello"><span>Guatemala</span> · <span>seguridad</span> ·
+    <b>publicada</b> · <span>2026-12-05</span></div>
+  
+  <h2>El Organismo Ejecutivo de Guatemala publicaria en el Diario de Centro America, entre el 9 y el 23 de diciembre de 2026 inclusive, un nuevo decreto gubernativo de estado de excepcion -prorroga del estado de sitio, estado de prevencion, de alarma o de sitio nuevo- que mantenga o restablezca el regimen de excepcion sobre todo o parte de los departamentos de Zacapa o Izabal, al vencer los treinta dias del Decreto Gubernativo 8-2026.</h2>
+  <div class="kent" role="img" aria-label="Probabilidad: probable"><small>menos probable</small><span class="paso" title="casi con certeza no"></span><span class="paso" title="muy improbable"></span><span class="paso" title="improbable"></span><span class="paso" title="posibilidades parejas"></span><span class="paso aqui" title="probable">probable</span><span class="paso" title="muy probable"></span><span class="paso" title="casi con certeza"></span><small>más probable</small></div>
+  <p class="resumen">Confianza media · plazo 18 días · vence el 2026-12-23</p>
+
+  
+
+  <div class="cuerpo">
+    <div><p>El actor es el Organismo Ejecutivo -Presidente en Consejo de Ministros-, con el Ministerio de la Defensa Nacional y el Ministerio de Gobernacion como carteras ejecutoras, y lo que vence es un plazo, no una tendencia: el Decreto Gubernativo 8-2026, que declaro estado de sitio en Zacapa e Izabal tras la masacre de ocho personas y el asesinato de un diputado en Zacapa, entro en vigor el 15/11/2026 por treinta dias y se agota el 14 o 15 de diciembre de 2026 (Emisoras Unidas 14, 16 y 26/11/2026; AGN; AFP y Deutsche Welle 15/11/2026). El Congreso lo ratifico el 17/11/2026 por el Decreto 29-2026, con enmienda que lo circunscribio a esos dos departamentos y faculto a las fuerzas de seguridad a tomar control de las carceles, y esa ratificacion se publico en el diario oficial el 26/11/2026. La cartera de Defensa declaro el 1/12/2026, con los resultados a la vista -119 capturas, 137 allanamientos y 66 armas incautadas segun la agencia estatal-, que la ampliacion sigue en evaluacion, con el giro propio de que la prolongacion de la medida 'no esta descartada', y que elevara recomendacion al Presidente sobre prolongarla 'en estos u otros lugares' (Emisoras Unidas, 1/12/2026): el actor tiene el instrumento en la mano y declara estar decidiendo, que es exactamente el momento en que se emite una advertencia. El antecedente del propio actor empuja hacia arriba y es de este mismo ano: al concluir el estado de sitio el 16/2/2026 decreto estado de prevencion en todo el territorio al dia siguiente y encadeno al menos cinco decretos quincenales hasta el 7-2026 del 6/5/2026, uno de ellos extendiendo la medida a siete departamentos; y en episodios anteriores -Nahuala y Santa Catarina Ixtahuacan, Ixchiguan y Tajumulco- prorrogo el sitio por treinta dias con ratificacion legislativa. El antecedente que empuja hacia abajo se consigna porque es del mismo actor: la cadena de prevenciones se corto despues del 6/5/2026 y entre mayo y noviembre no se hallo regimen de excepcion vigente, de modo que el estado por defecto de este gobierno es no tener decreto, y el discurso oficial de exito operativo habilita concluir en lugar de prorrogar. A eso se suma una friccion institucional que el calendario de la casa deja ver: el periodo ordinario de sesiones cerro el 30/11/2026 y no reabre hasta el 14/1/2027, y la prorroga de un estado de sitio exige que el Congreso la conozca dentro de los tres dias (articulo 138 de la Constitucion, como ocurrio con el 8-2026 el 17/11 cuando el Congreso aun sesionaba), lo que en receso obliga a convocar a sesiones extraordinarias; el estado de prevencion, en cambio, no requiere aprobacion legislativa y no puede exceder quince dias, segun el explicativo de Prensa Libre y la cobertura de la agencia estatal sobre la Ley de Orden Publico. Esa asimetria es la que hace que el hecho anunciado abarque los dos grados: la salida institucionalmente mas barata para el Ejecutivo en receso es bajar de sitio a prevencion, y ambas cosas son el mismo hecho observable, un decreto gubernativo publicado. La senal que disparo la alerta -eventos_violencia 20 contra mediana 4- se trata como humo y no como juicio: lo que la produce es un cuadro que el propio Estado reconocio en la ventana, con el ministro de Gobernacion admitiendo el 2/12/2026 que la violencia homicida se desplazo a departamentos donde antes no pesaba, la masacre de cinco personas en la zona 4 de la capital el 2/12/2026 y la paralizacion por extorsion de la ruta de buses a Antigua Guatemala, en Sacatepequez, con ataque armado contra una unidad el 1/12/2026 dos dias despues de reanudarse el servicio (Emisoras Unidas 30/11 y 1/12/2026; crhoy). Se dice expresamente lo que este puesto NO anuncia, porque la capacidad no es la intencion: no se anuncia que el Ejecutivo extienda el regimen a Sacatepequez o a la capital, donde la presion mediatica es mayor pero no vence ningun plazo; no se anuncia reforma legislativa contra la extorsion, porque el Congreso esta en receso hasta el 14/1/2027; y no se anuncia un estado de sitio de alcance nacional, que exigiria convocar al Congreso en receso y para el cual no hay un solo indicio en la cobertura leida.</p></div>
+    <figure style="margin:0"><div class="serie"><div class="eje-y"><span>29</span><span class="unidad">hechos</span><span>0</span></div><div class="trama"><svg class="chispa" viewBox="0 0 250 48" role="img" preserveAspectRatio="none" aria-label="Los últimos 31 días de la serie"><line x1="5" y1="37.8" x2="245" y2="37.8" stroke="var(--acero)" stroke-width="1" stroke-dasharray="3 3"/><polyline class="trazo" points="5.0,37.8 13.0,33.8 21.0,32.5 29.0,43.0 37.0,43.0 45.0,5.0 53.0,40.4 61.0,40.4 69.0,41.7 77.0,41.7 85.0,39.1 93.0,33.8 101.0,41.7 109.0,7.6 117.0,29.9 125.0,24.7 133.0,35.1 141.0,36.4 149.0,35.1 157.0,31.2 165.0,43.0 173.0,40.4 181.0,37.8 189.0,39.1 197.0,43.0 205.0,43.0 213.0,36.4 221.0,36.4 229.0,37.8 237.0,22.0 245.0,16.8" fill="none" stroke="var(--violeta)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="383" style="--largo:383"/><circle class="punta late" cx="245.0" cy="16.8" r="3.2" fill="var(--violeta)"/></svg><span class="rot-mediana" style="--y:86.2%">mediana 4</span></div><div class="eje-x"><span>3 nov</span><span>2 dic</span></div></div><figcaption title="serie: eventos_violencia">hechos de violencia registrados, 30 días. La línea punteada es la mediana de Guatemala en ese tramo.</figcaption></figure>
+  </div>
+
+  <div class="plazo"><div class="riel"><span class="lleno avanza" style="--hasta:21%"></span></div><small>3 de 14 días · quedan 11 días</small></div>
+
+  <p class="criterio"><b>Criterio de resolución, fijado al nacer la alerta.</b>
+    Se resuelve el 24 de diciembre de 2026 o despues, de forma mecanica. Manda la FECHA DE PUBLICACION en el diario oficial, no la fecha de firma ni la del anuncio. Se tiene por OCURRIDO si se verifican conjuntamente (a) y (b). (a) Existe un decreto gubernativo del Organismo Ejecutivo, emitido por el Presidente en Consejo de Ministros, que declare o prorrogue estado de prevencion, de alarma o de sitio sobre todo el territorio nacional o sobre todo o parte de los departamentos de Zacapa o de Izabal, con fecha de publicacion comprendida entre el 9/12/2026 y el 23/12/2026 inclusive, hora de Guatemala, y ese decreto aparece en al menos uno de estos cinco canales: (1) el Diario de Centro America, diario oficial de la Republica, https://dca.gob.gt/ ; (2) el portal del Organismo Ejecutivo https://www.guatemala.gob.gt/ ; (3) la Agencia Guatemalteca de Noticias, agencia estatal, https://agn.gt/ ; (4) el Ministerio de Gobernacion, https://mingob.gob.gt/ ; (5) el Congreso de la Republica, https://www.congreso.gob.gt/ , por el decreto de ratificacion del articulo 138 de la Constitucion o por el acta de la sesion extraordinaria que lo conozca. (b) Al menos dos medios guatemaltecos de emisores distintos -entre Prensa Libre https://www.prensalibre.com/tema/estado-de-prevencion/ , Emisoras Unidas https://emisorasunidas.com/ , La Hora https://lahora.gt/ , Soy502, Publinews y Sonora- informan ese decreto identificandolo por su numero y por su fecha de publicacion. Se tiene por NO OCURRIDO si al 23/12/2026 a las 23:59 de Guatemala no existe decreto con esas caracteristicas en ninguno de los cinco canales, sea porque el Ejecutivo dejo vencer el estado de sitio sin reemplazarlo, porque lo reemplazo por medidas sin decreto, o porque el decreto lleva fecha de publicacion del 24/12/2026 o posterior. Si ninguno de los cinco organismos publica nada en todo el periodo, el hecho se tiene por NO OCURRIDO y no por indeterminado: en Guatemala la prensa opera sin restriccion y los seis decretos de excepcion de 2026 (2-2026, 3-2026, 4-2026, 6-2026, 7-2026 y 8-2026) fueron informados por prensa con su numero el mismo dia de su entrada en vigor, de modo que la ausencia de publicacion es informativa. NO cuentan como ocurrido, y se escribe por la leccion L-02 de la casa -no suponer que el instrumento observado es el unico disponible-: el anuncio, la conferencia de prensa o la declaracion de cualquier ministro o del Presidente sobre una prorroga que se evalua; el despliegue o refuerzo de efectivos del Ejercito o de la Policia Nacional Civil sin decreto; la creacion de fuerzas de tarea; los planes estacionales de seguridad de fin de ano; los puestos de control anunciados por la gobernacion de Sacatepequez en la ruta a Antigua Guatemala; los operativos, allanamientos, capturas y balances de resultados del estado de sitio vigente; la toma de control de carceles por las fuerzas de seguridad al amparo del decreto ya ratificado; un decreto de calamidad publica por causa natural; y un decreto de excepcion que alcance unicamente a otros departamentos sin incluir Zacapa ni Izabal. Un decreto nacional que comprenda todo el territorio SI cuenta, porque comprende a los dos departamentos. Si el Ejecutivo decreta y el Congreso improba la medida, el hecho igualmente se tiene por OCURRIDO: lo que el criterio mide es el acto del Ejecutivo publicado, no su suerte legislativa. Si apareciera que un decreto de esta clase fue publicado entre el 5 y el 8/12/2026 -periodo en que este puesto verifico que no habia ninguno-, la alerta se consigna como nacida sobre un hecho ya consumado y se descarta, sin reescribir el criterio.</p>
+
+  
+
+  <div class="dos-voces"><div><h3>El décimo hombre</h3><p>Sostiene que </p><p><b>nace como esta</b></p></div><div><h3>La Oficina responde</h3><p>LA OFICINA CONCEDE LAS SEIS OBJECIONES Y NO MUEVE LA BANDA. El dictamen es de los que mejoran una alerta sin voltearla: su propia tesis contraria no se sostuvo y lo declaro, y despues encontro material del 8 y 9 de diciembre que ningun puesto del panel habia usado y que empuja la probabilidad para arriba. La Oficina no la sube igual, y la razon es la objecion 1 del propio dictamen.</p></div></div>
+
+  <section class="vacios"><h2>Lo que no se pudo cerrar</h2><p>Ningún puesto declaró vacíos en esta alerta.</p><p class="corte">La información se cerró el <b>2026-12-09</b>. Es el corte más temprano de los tres puestos: el juicio descansa en los tres a la vez.</p></section>
+
+  <div class="tira" title="Los 33 Estados; en violeta, el de esta alerta"><img src="../banderas/ARG.png" alt="Argentina"><img src="../banderas/BRA.png" alt="Brasil"><img src="../banderas/CHL.png" alt="Chile"><img src="../banderas/PRY.png" alt="Paraguay"><img src="../banderas/URY.png" alt="Uruguay"><img src="../banderas/BOL.png" alt="Bolivia"><img src="../banderas/COL.png" alt="Colombia"><img src="../banderas/ECU.png" alt="Ecuador"><img src="../banderas/PER.png" alt="Perú"><img src="../banderas/VEN.png" alt="Venezuela"><img src="../banderas/GUY.png" alt="Guyana"><img src="../banderas/SUR.png" alt="Surinam"><img src="../banderas/MEX.png" alt="México"><img src="../banderas/BLZ.png" alt="Belice"><img src="../banderas/CRI.png" alt="Costa Rica"><img src="../banderas/SLV.png" alt="El Salvador"><img src="../banderas/GTM.png" alt="Guatemala" class="viva"><img src="../banderas/HND.png" alt="Honduras"><img src="../banderas/NIC.png" alt="Nicaragua"><img src="../banderas/PAN.png" alt="Panamá"><img src="../banderas/CUB.png" alt="Cuba"><img src="../banderas/DOM.png" alt="República Dominicana"><img src="../banderas/HTI.png" alt="Haití"><img src="../banderas/JAM.png" alt="Jamaica"><img src="../banderas/TTO.png" alt="Trinidad y Tobago"><img src="../banderas/BHS.png" alt="Bahamas"><img src="../banderas/BRB.png" alt="Barbados"><img src="../banderas/ATG.png" alt="Antigua y Barbuda"><img src="../banderas/DMA.png" alt="Dominica"><img src="../banderas/GRD.png" alt="Granada"><img src="../banderas/KNA.png" alt="San Cristóbal y Nieves"><img src="../banderas/LCA.png" alt="Santa Lucía"><img src="../banderas/VCT.png" alt="San Vicente y las Granadinas"></div>
+</main>
+
+<script>
+  (function () {
+    var raiz = document.documentElement, boton = document.getElementById("tema");
+    function poner(modo) {
+      raiz.setAttribute("data-tema", modo);
+      boton.textContent = modo === "oscuro" ? "Fondo claro" : "Fondo oscuro";
+      boton.setAttribute("aria-pressed", modo === "oscuro" ? "true" : "false");
+    }
+    var guardado = null;
+    try { guardado = localStorage.getItem("femonoe-tema"); } catch (e) { guardado = null; }
+    poner(guardado === "oscuro" ? "oscuro" : "claro");
+    boton.onclick = function () {
+      var nuevo = raiz.getAttribute("data-tema") === "oscuro" ? "claro" : "oscuro";
+      poner(nuevo);
+      try { localStorage.setItem("femonoe-tema", nuevo); } catch (e) { /* sin memoria */ }
+    };
+  })();</script>
+
+<footer>
+  <b>Equipo de Análisis · Fundación Sherman Kent.</b> Alerta 2026-12-02-GTM-S, página generada el 2026-12-12.
+
+  <p><b>El resto del trabajo de la Fundación.</b> FEMÓNOE anuncia
+  hechos con probabilidad y plazo; el análisis que los explica se publica aparte:
+  <a href="https://fundacionkent.org/articulos/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie" target="_blank" rel="noopener">los informes sobre América
+  Latina y el Caribe</a>. Quien quiera sostener este trabajo puede hacerse
+  <a href="https://fundacionkent.org/membresias/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie" target="_blank" rel="noopener">socio de la Fundación</a>
+  — <b>las alertas y los datos de esta plataforma son libres y gratuitos, hoy y
+  siempre</b>, y eso no depende de ninguna membresía.</p>
+
+  <p>Programa libre bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank"
+  rel="noopener">AGPL-3.0</a> · código en
+  <a href="https://github.com/fundacion-sherman-kent/femonoe" target="_blank"
+  rel="noopener">github.com/fundacion-sherman-kent/femonoe</a>.</p>
+</footer>
+<script>
+  // Lo que llega a la vista, entra.
+  //
+  // **Por qué no usa `IntersectionObserver`.** Es la herramienta correcta para
+  // esto, pero el 2/10/2026 no entregó una sola llamada en el entorno donde la
+  // Oficina verifica, ni siquiera creada a mano sobre un elemento a la vista.
+  // Puede ser una limitación de ese entorno y no del navegador del lector —
+  // pero **una función que no se puede comprobar no se publica**. Un recorrido
+  // sobre la posición de cada pieza es más tosco, se puede medir, y con unas
+  // decenas de piezas no cuesta nada.
+  //
+  // El estado por defecto del sitio es «todo a la vista»: si este programa no
+  // corre, no se pierde nada. La animación se agrega; nunca se resta.
+  (function () {
+    var piezas = [].slice.call(document.querySelectorAll(".revela"));
+    if (!piezas.length) { return; }
+    var pedido = false;
+    function mirar() {
+      pedido = false;
+      var alto = window.innerHeight || document.documentElement.clientHeight;
+      for (var i = piezas.length - 1; i >= 0; i--) {
+        var r = piezas[i].getBoundingClientRect();
+        // Entra cuando su borde superior cruza el 92 % de la pantalla: un poco
+        // antes de llegar abajo del todo, para que no aparezca de golpe.
+        //
+        // **Sin exigir que siga a la vista.** La primera versión pedía además
+        // `r.bottom > 0`, y entonces una pieza que se pasaba de largo sin haber
+        // sido mirada —por un salto de ancla, por una vuelta atrás, por rodar
+        // rápido— quedaba invisible para siempre. Una animación de entrada que
+        // puede dejar una sección en blanco no es una animación: es un defecto.
+        if (r.top < alto * 0.92) {
+          piezas[i].classList.add("visible");
+          piezas.splice(i, 1);          // entra una vez y se deja de mirar
+        }
+      }
+      if (!piezas.length) {
+        window.removeEventListener("scroll", pedir);
+        window.removeEventListener("resize", pedir);
+      }
+    }
+    // Sin `requestAnimationFrame`: el 2/10/2026 no se entregó de forma fiable
+    // en el entorno donde la Oficina verifica, y una entrada que a veces no
+    // ocurre deja secciones en blanco. El freno por tiempo es más tosco y se
+    // puede medir. Con unas decenas de piezas, el costo es imperceptible.
+    var ultimo = 0;
+    function pedir() {
+      var ahora = Date.now();
+      if (pedido || ahora - ultimo < 80) { return; }
+      ultimo = ahora;
+      pedido = true;
+      setTimeout(mirar, 0);
+    }
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    mirar();
+  })();
+</script>
+</body>
+</html>
