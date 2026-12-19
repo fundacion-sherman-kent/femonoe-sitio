@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Medicion. Es la MISMA etiqueta de la Fundacion que ya usa SIWA: una sola
+     propiedad y un solo flujo para las tres plataformas, que se separan despues
+     por nombre de host. Si la propiedad cambia, se cambia SOLO esta linea.
+     * anonymize_ip: la IP del visitante se recorta antes de guardarse.
+     * linker.domains nombra los CUATRO dominios de la casa. Sin eso, un salto
+       entre plataformas crea un usuario nuevo y una sesion nueva, y el dato de
+       que las plataformas se alimentan entre si no se podria demostrar.
+     * El evento de entrada NO se dispara aca. La casa lo crea del lado de
+       Analytics, como `siwa_entrada`, a partir de page_view y la direccion.
+     * PENDIENTE DE LA DIRECCION: esto instala cookies de medicion; corresponde
+       el aviso de privacidad y el consentimiento (Ley 25.326). -->
+<script>
+  window.FEMONOE_GA = "G-L9ZDDH81GB";
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L9ZDDH81GB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', window.FEMONOE_GA, {
+    anonymize_ip: true,
+    linker: { domains: ['fundacionkent.org', 'siwa.fundacionkent.org',
+                        'femonoe.fundacionkent.org', 'ysyry.fundacionkent.org'] }
+  });
+  // LIMPIA LA DIRECCION DESPUES DE QUE ANALYTICS LA LEYO.
+  //
+  // El enlace de la casa es `https://femonoe.fundacionkent.org/` y nada mas.
+  // Lo largo lo agrega Google: cuando alguien llega desde otro dominio de la
+  // Fundacion, el *linker* de Analytics pega un parametro `_gl` de unos cien
+  // caracteres. Quien copia la direccion de la barra comparte ESO, y un enlace
+  // asi parece roto o rastreador y se comparte menos.
+  //
+  // `gtag('config')` ya consumio el parametro arriba, de forma sincronica, asi
+  // que sacarlo de la barra no rompe la medicion entre dominios: la sesion ya
+  // quedo unida. Se saca SOLO `_gl`; los `utm_` se dejan, porque son la unica
+  // manera de saber que campana trajo a alguien.
+  try {
+    var u = new URL(window.location.href);
+    if (u.searchParams.has('_gl')) {
+      u.searchParams.delete('_gl');
+      history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+    }
+  } catch (e) { /* una barra rara no justifica romper la pagina */ }
+</script>
+<title>Guatemala · seguridad · FEMÓNOE</title>
+<meta name="description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<!-- Cómo se ve el enlace al compartirse. La tarjeta la genera
+     `herramientas/tarjeta_redes.py` con la paleta del manual: no es un PNG
+     suelto que alguien dibujó una vez. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FEMÓNOE · Fundación Sherman Kent">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Guatemala · seguridad · FEMÓNOE">
+<meta property="og:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<link rel="canonical" href="https://femonoe.fundacionkent.org/alerta/2026-12-02-GTM-S.html">
+<meta property="og:url" content="https://femonoe.fundacionkent.org/alerta/2026-12-02-GTM-S.html">
+<meta property="og:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png?v=b9ab0bce">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FEMÓNOE · alerta temprana para América Latina y el Caribe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guatemala · seguridad · FEMÓNOE">
+<meta name="twitter:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<meta name="twitter:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png?v=b9ab0bce">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../estilos.css?v=735108b5">
+</head>
+<body>
+
+<div class="franja">
+  <div class="marca">
+    <a href="https://fundacionkent.org/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=tablero" target="_blank" rel="noopener"
+       title="Ir a la web de la Fundación Sherman Kent">
+      <img class="logo claro" src="../marca/fusk-lockup-color.svg" alt="Fundación Sherman Kent">
+      <img class="logo oscuro" src="../marca/fusk-lockup-blanco.svg" alt="Fundación Sherman Kent"></a>
+    <div class="sep"></div>
+    <a class="nombre" href="../index.html" title="Volver a la portada de FEMÓNOE">
+      <img class="icono" src="../marca/femonoe-marca.svg" alt="">
+      <div><h1>FEMÓNOE</h1><small>Alerta temprana · América Latina y el Caribe</small></div>
+    </a>
+  </div>
+  <nav class="franja-nav"><a href="../index.html">Los 33 Estados</a>
+    <a href="../horizonte.html">El horizonte</a>
+    <a href="../metodo.html">Método</a>
+    <a href="https://fundacionkent.org/articulos/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=franja" target="_blank" rel="noopener">Análisis de la región ↗</a></nav>
+  <div class="franja-derecha">
+    <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
+  </div>
+</div>
+
+<main class="dictamen">
+  <a class="volver" href="../index.html">&larr; Los 33 Estados</a>
+  <div class="sello"><span>Guatemala</span> · <span>seguridad</span> ·
+    <b>publicada</b> · <span>2026-12-05</span></div>
+  
+  <h2>El Organismo Ejecutivo de Guatemala publicaria en el Diario de Centro America, entre el 9 y el 23 de diciembre de 2026 inclusive, un nuevo decreto gubernativo de estado de excepcion -prorroga del estado de sitio, estado de prevencion, de alarma o de sitio nuevo- que mantenga o restablezca el regimen de excepcion sobre todo o parte de los departamentos de Zacapa o Izabal, al vencer los treinta dias del Decreto Gubernativo 8-2026.</h2>
+  <div class="kent" role="img" aria-label="Probabilidad: probable"><small>menos probable</small><span class="paso" title="casi con certeza no"></span><span class="paso" title="muy improbable"></span><span class="paso" title="improbable"></span><span class="paso" title="posibilidades parejas"></span><span class="paso aqui" title="probable">probable</span><span class="paso" title="muy probable"></span><span class="paso" title="casi con certeza"></span><small>más probable</small></div>
+  <p class="resumen">Confianza media · plazo 18 días · vence el 2026-12-23</p>
+
+  
+
+  <div class="cuerpo">
+    <div><p>El actor es el Organismo Ejecutivo -Presidente en Consejo de Ministros-, con el Ministerio de la Defensa Nacional y el Ministerio de Gobernacion como carteras ejecutoras, y lo que vence es un plazo, no una tendencia: el Decreto Gubernativo 8-2026, que declaro estado de sitio en Zacapa e Izabal tras la masacre de ocho personas y el asesinato de un diputado en Zacapa, entro en vigor el 15/11/2026 por treinta dias y se agota el 14 o 15 de diciembre de 2026 (Emisoras Unidas 14, 16 y 26/11/2026; AGN; AFP y Deutsche Welle 15/11/2026). El Congreso lo ratifico el 17/11/2026 por el Decreto 29-2026, con enmienda que lo circunscribio a esos dos departamentos y faculto a las fuerzas de seguridad a tomar control de las carceles, y esa ratificacion se publico en el diario oficial el 26/11/2026. La cartera de Defensa declaro el 1/12/2026, con los resultados a la vista -119 capturas, 137 allanamientos y 66 armas incautadas segun la agencia estatal-, que la ampliacion sigue en evaluacion, con el giro propio de que la prolongacion de la medida 'no esta descartada', y que elevara recomendacion al Presidente sobre prolongarla 'en estos u otros lugares' (Emisoras Unidas, 1/12/2026): el actor tiene el instrumento en la mano y declara estar decidiendo, que es exactamente el momento en que se emite una advertencia. El antecedente del propio actor empuja hacia arriba y es de este mismo ano: al concluir el estado de sitio el 16/2/2026 decreto estado de prevencion en todo el territorio al dia siguiente y encadeno al menos cinco decretos quincenales hasta el 7-2026 del 6/5/2026, uno de ellos extendiendo la medida a siete departamentos; y en episodios anteriores -Nahuala y Santa Catarina Ixtahuacan, Ixchiguan y Tajumulco- prorrogo el sitio por treinta dias con ratificacion legislativa. El antecedente que empuja hacia abajo se consigna porque es del mismo actor: la cadena de prevenciones se corto despues del 6/5/2026 y entre mayo y noviembre no se hallo regimen de excepcion vigente, de modo que el estado por defecto de este gobierno es no tener decreto, y el discurso oficial de exito operativo habilita concluir en lugar de prorrogar. A eso se suma una friccion institucional que el calendario de la casa deja ver: el periodo ordinario de sesiones cerro el 30/11/2026 y no reabre hasta el 14/1/2027, y la prorroga de un estado de sitio exige que el Congreso la conozca dentro de los tres dias (articulo 138 de la Constitucion, como ocurrio con el 8-2026 el 17/11 cuando el Congreso aun sesionaba), lo que en receso obliga a convocar a sesiones extraordinarias; el estado de prevencion, en cambio, no requiere aprobacion legislativa y no puede exceder quince dias, segun el explicativo de Prensa Libre y la cobertura de la agencia estatal sobre la Ley de Orden Publico. Esa asimetria es la que hace que el hecho anunciado abarque los dos grados: la salida institucionalmente mas barata para el Ejecutivo en receso es bajar de sitio a prevencion, y ambas cosas son el mismo hecho observable, un decreto gubernativo publicado. La senal que disparo la alerta -eventos_violencia 20 contra mediana 4- se trata como humo y no como juicio: lo que la produce es un cuadro que el propio Estado reconocio en la ventana, con el ministro de Gobernacion admitiendo el 2/12/2026 que la violencia homicida se desplazo a departamentos donde antes no pesaba, la masacre de cinco personas en la zona 4 de la capital el 2/12/2026 y la paralizacion por extorsion de la ruta de buses a Antigua Guatemala, en Sacatepequez, con ataque armado contra una unidad el 1/12/2026 dos dias despues de reanudarse el servicio (Emisoras Unidas 30/11 y 1/12/2026; crhoy). Se dice expresamente lo que este puesto NO anuncia, porque la capacidad no es la intencion: no se anuncia que el Ejecutivo extienda el regimen a Sacatepequez o a la capital, donde la presion mediatica es mayor pero no vence ningun plazo; no se anuncia reforma legislativa contra la extorsion, porque el Congreso esta en receso hasta el 14/1/2027; y no se anuncia un estado de sitio de alcance nacional, que exigiria convocar al Congreso en receso y para el cual no hay un solo indicio en la cobertura leida.</p></div>
+    <figure style="margin:0"><div class="serie"><div class="eje-y"><span>29</span><span class="unidad">hechos</span><span>0</span></div><div class="trama"><svg class="chispa" viewBox="0 0 250 48" role="img" preserveAspectRatio="none" aria-label="Los últimos 31 días de la serie"><line x1="5" y1="37.8" x2="245" y2="37.8" stroke="var(--acero)" stroke-width="1" stroke-dasharray="3 3"/><polyline class="trazo" points="5.0,37.8 13.0,33.8 21.0,32.5 29.0,43.0 37.0,43.0 45.0,5.0 53.0,40.4 61.0,40.4 69.0,41.7 77.0,41.7 85.0,39.1 93.0,33.8 101.0,41.7 109.0,7.6 117.0,29.9 125.0,24.7 133.0,35.1 141.0,36.4 149.0,35.1 157.0,31.2 165.0,43.0 173.0,40.4 181.0,37.8 189.0,39.1 197.0,43.0 205.0,43.0 213.0,36.4 221.0,36.4 229.0,37.8 237.0,22.0 245.0,16.8" fill="none" stroke="var(--violeta)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="383" style="--largo:383"/><circle class="punta late" cx="245.0" cy="16.8" r="3.2" fill="var(--violeta)"/></svg><span class="rot-mediana" style="--y:86.2%">mediana 4</span></div><div class="eje-x"><span>3 nov</span><span>2 dic</span></div></div><figcaption title="serie: eventos_violencia">hechos de violencia registrados, 30 días. La línea punteada es la mediana de Guatemala en ese tramo.</figcaption></figure>
+  </div>
+
+  <div class="plazo"><div class="riel"><span class="lleno avanza" style="--hasta:71%"></span></div><small>10 de 14 días · quedan 4 días</small></div>
+
+  <p class="criterio"><b>Criterio de resolución, fijado al nacer la alerta.</b>
+    Se resuelve el 24 de diciembre de 2026 o despues, de forma mecanica. Manda la FECHA DE PUBLICACION en el diario oficial, no la fecha de firma ni la del anuncio. Se tiene por OCURRIDO si se verifican conjuntamente (a) y (b). (a) Existe un decreto gubernativo del Organismo Ejecutivo, emitido por el Presidente en Consejo de Ministros, que declare o prorrogue estado de prevencion, de alarma o de sitio sobre todo el territorio nacional o sobre todo o parte de los departamentos de Zacapa o de Izabal, con fecha de publicacion comprendida entre el 9/12/2026 y el 23/12/2026 inclusive, hora de Guatemala, y ese decreto aparece en al menos uno de estos cinco canales: (1) el Diario de Centro America, diario oficial de la Republica, https://dca.gob.gt/ ; (2) el portal del Organismo Ejecutivo https://www.guatemala.gob.gt/ ; (3) la Agencia Guatemalteca de Noticias, agencia estatal, https://agn.gt/ ; (4) el Ministerio de Gobernacion, https://mingob.gob.gt/ ; (5) el Congreso de la Republica, https://www.congreso.gob.gt/ , por el decreto de ratificacion del articulo 138 de la Constitucion o por el acta de la sesion extraordinaria que lo conozca. (b) Al menos dos medios guatemaltecos de emisores distintos -entre Prensa Libre https://www.prensalibre.com/tema/estado-de-prevencion/ , Emisoras Unidas https://emisorasunidas.com/ , La Hora https://lahora.gt/ , Soy502, Publinews y Sonora- informan ese decreto identificandolo por su numero y por su fecha de publicacion. Se tiene por NO OCURRIDO si al 23/12/2026 a las 23:59 de Guatemala no existe decreto con esas caracteristicas en ninguno de los cinco canales, sea porque el Ejecutivo dejo vencer el estado de sitio sin reemplazarlo, porque lo reemplazo por medidas sin decreto, o porque el decreto lleva fecha de publicacion del 24/12/2026 o posterior. Si ninguno de los cinco organismos publica nada en todo el periodo, el hecho se tiene por NO OCURRIDO y no por indeterminado: en Guatemala la prensa opera sin restriccion y los seis decretos de excepcion de 2026 (2-2026, 3-2026, 4-2026, 6-2026, 7-2026 y 8-2026) fueron informados por prensa con su numero el mismo dia de su entrada en vigor, de modo que la ausencia de publicacion es informativa. NO cuentan como ocurrido, y se escribe por la leccion L-02 de la casa -no suponer que el instrumento observado es el unico disponible-: el anuncio, la conferencia de prensa o la declaracion de cualquier ministro o del Presidente sobre una prorroga que se evalua; el despliegue o refuerzo de efectivos del Ejercito o de la Policia Nacional Civil sin decreto; la creacion de fuerzas de tarea; los planes estacionales de seguridad de fin de ano; los puestos de control anunciados por la gobernacion de Sacatepequez en la ruta a Antigua Guatemala; los operativos, allanamientos, capturas y balances de resultados del estado de sitio vigente; la toma de control de carceles por las fuerzas de seguridad al amparo del decreto ya ratificado; un decreto de calamidad publica por causa natural; y un decreto de excepcion que alcance unicamente a otros departamentos sin incluir Zacapa ni Izabal. Un decreto nacional que comprenda todo el territorio SI cuenta, porque comprende a los dos departamentos. Si el Ejecutivo decreta y el Congreso improba la medida, el hecho igualmente se tiene por OCURRIDO: lo que el criterio mide es el acto del Ejecutivo publicado, no su suerte legislativa. Si apareciera que un decreto de esta clase fue publicado entre el 5 y el 8/12/2026 -periodo en que este puesto verifico que no habia ninguno-, la alerta se consigna como nacida sobre un hecho ya consumado y se descarta, sin reescribir el criterio.</p>
+
+  
+
+  <div class="disenso dos-lineas"><p class="voz"><b>El décimo hombre</b> sostiene que el Organismo Ejecutivo dejaria agotar los treinta dias del Decreto Gubernativo 8-2026 el 14 o 15/12/2026 sin publicar decreto que lo reemplace dentro… · <b>nace como esta</b></p><p class="voz"><b>La Oficina responde</b> La Oficina concede las seis objeciones y no mueve la banda.</p></div><section class="anexo" id="anexo-disenso"><h3>Anexo · El dictamen del décimo hombre</h3><p class="nota">Lo que sigue es la posición de otro analista, no la de la Fundación. Se publica entera, y la Oficina le contesta objeción por objeción.</p><p class="procedencia">Puesto: decimo hombre. Información cerrada al 2026-12-09, hora de Guatemala (UTC-6). Verificado desde este puesto ese dia: el corpus de prensa de la casa (datos/mensajes/2026-12-01.jsonl a 2026-12-09.jsonl), un pedido en vivo a dca.gob.gt y dos busquedas en vivo. No se intentaron congreso.gob.gt ni mingob.gob.gt, por presupuesto de consultas, y queda dicho..</p><h4>Tesis contraria</h4><p>El decimo hombre sostiene, como posicion de minoria, que el Organismo Ejecutivo dejaria agotar los treinta dias del Decreto Gubernativo 8-2026 el 14 o 15/12/2026 sin publicar decreto que lo reemplace dentro de la ventana, y sostendria la operacion en Zacapa e Izabal con instrumentos que el criterio no cuenta -despliegue conjunto de Ejercito y Policia Nacional Civil, fuerzas de tarea y plan estacional de fin de ano-, difiriendo todo acto de excepcion a la reapertura del periodo ordinario del Congreso el 14/1/2027, para no pedir sesiones extraordinarias a la Comision Permanente en la semana de Navidad. El decimo hombre declara que esa tesis NO se sostuvo con la evidencia hallada: el material del 8 y 9/12/2026, posterior a la fecha de deliberacion que uso el panel, corre en contra de ella y a favor del hecho anunciado. Por eso el veredicto es nace_como_esta y no probabilidad_menor, y el disenso se limita a los defectos del criterio y a la tasa base, que no respalda la banda por la via por la que la Oficina la justifico.</p><h4>Veredicto</h4><p>nace como esta</p><h4>Evidencia</h4><dl><dt>A favor de la tesis contraria</dt><dd><ul><li><p>El estado por defecto de este gobierno es no tener decreto de excepcion. La cadena de decretos de 2026 se corto despues del 7-2026 del 6/5/2026 y entre mayo y el 14/11/2026 no se hallo regimen de excepcion vigente: mas de seis meses sin instrumento, contra ochenta y tres dias de cadena en febrero-mayo. La ultima transicion observada de la cadena fue una terminacion, no una prorroga (establecido por el puesto de contexto, 9/12/2026, y no refutado por este puesto).</p></li><li><p>Friccion institucional con fecha: el periodo ordinario de sesiones del Congreso cerro el 30/11/2026 y no reabre hasta el 14/1/2027 (calendario.json, las dos entradas sin confirmar). La prorroga de un estado de sitio exige que el Congreso la conozca dentro de los tres dias, de modo que una prorroga decretada el 14 o 15/12 obliga a sesiones extraordinarias entre el 15 y el 18/12. Al 9/12/2026 no se hallo en el corpus de la casa ni en busqueda en vivo un solo acto preparatorio: ni convocatoria, ni pedido de convocatoria, ni proyecto de decreto.</p></li><li><p>El organo legislativo ya le recorto el instrumento al Ejecutivo una vez en este mismo episodio: el Decreto 29-2026 ratifico el 8-2026 con enmienda que lo circunscribio a Zacapa e Izabal (Emisoras Unidas, 17 y 26/11/2026; verificado en vivo el 9/12/2026). Pedir una segunda intervencion legislativa en receso tiene costo, y el costo es dato, no conjetura.</p></li><li><p>El sitio tiene un fracaso visible en su propio territorio, y ninguno de los dos puestos del panel lo uso: el 2/12/2026, en pleno estado de sitio, una familia fue atacada en La Union, Zacapa, con cuatro muertos entre ellos menores, y el Ministerio Publico investigo una disputa por terrenos como movil, no la violencia de grupos criminales que fundo el decreto (republica.gt y tvgtnoticiasoficial, 2/12/2026; abc.com.py, 3/12/2026; nota de seguimiento del 4/12/2026 -- corpus de la casa, datos/mensajes/2026-12-03.jsonl y 2026-12-04.jsonl). Ese hecho habilita la lectura de que el instrumento no rinde y conviene cerrarlo con balance de exito antes que renovarlo.</p></li></ul></dd><dt>Evidencia que corre en contra de esta posición, y se declara igual</dt><dd><ul><li><p>DECISIVA. El 8/12/2026 el propio canal del actor publico que la cartera de Defensa considera vital ampliar el estado de sitio y que se analiza su prorroga en Zacapa e Izabal hasta el 15 de enero de 2027, mas su eventual ampliacion a otros departamentos (Diario de Centro America, dca.gob.gt, nota Defensa considera vital ampliar Estado de Sitio, 8/12/2026, recogida en datos/mensajes/2026-12-09.jsonl linea 433 y 2026-12-08.jsonl linea 493). Eso convierte la deliberacion del 1/12 en una posicion institucional con fecha de destino, y el destino cae dentro de la ventana de la alerta.</p></li><li><p>Segundo emisor, el mismo dia: Prensa Libre informo el 8/12/2026 que el Presidente afirmo que la continuidad del estado de sitio en Zacapa e Izabal esta bajo evaluacion de las fuerzas de seguridad a partir de los resultados de los operativos (prensalibre.com, 8/12/2026, corpus de la casa). Y el 9/12/2026 el diario oficial publico el balance de 168 aprehensiones entre el 15/11 y el 8/12, con 56,7 % por orden de captura, es decir el insumo que la propia cartera dijo el 1/12 que le faltaba para recomendar al Presidente.</p></li><li><p>La via mecanica por la que este puesto esperaba que el hecho fallara sin que el mundo fallara -un decreto emitido en la ventana pero publicado despues del 23/12- esta debilitada: el Decreto Gubernativo 8-2026 entro en vigencia el 15/11/2026 tras ser publicado en el diario oficial, con publicacion practicamente simultanea a su vigencia (Emisoras Unidas 14/11/2026 y El Mundo de El Salvador, verificado en vivo el 9/12/2026). El rezago de nueve dias que se observa en este episodio pertenece al decreto del Congreso 29-2026, no al decreto gubernativo.</p></li><li><p>Una prorroga con horizonte al 15/1/2027 fuerza su propia publicacion antes del vencimiento del 14 o 15/12, porque despues del vencimiento no hay nada que prorrogar: la fecha de destino que anuncio la cartera empuja la publicacion al centro de la ventana, no a su borde.</p></li></ul></dd></dl><h4>Defectos del criterio de resolución</h4><ul><li><p>LA TASA BASE QUE JUSTIFICA LA BANDA NO ES LA DEL HECHO ANUNCIADO, Y ESTE PUESTO LA REHIZO. De los siete episodios computables del 71 %, cinco -entre ellos las dos fallas- pertenecen a una sola cadena continua de febrero a mayo de 2026 observada en transiciones sucesivas: es un regimen mirado cinco veces, no cinco sorteos independientes. Los dos restantes -Nahuala y Santa Catarina Ixtahuacan, Ixchiguan y Tajumulco- no tienen fecha establecida y corresponden a otras administraciones. Observaciones de la configuracion que esta alerta mide de verdad -estado de sitio de treinta dias cuyo vencimiento cae en receso legislativo, con obligacion de que el Congreso conozca la prorroga en tres dias- hay cero. El decimo hombre sostiene que la tasa base de este hecho no se puede medir todavia, y que eso debe decirse donde el lector lo vea, en lugar de un 71 % que mide otra pregunta: la de si aparece otro decreto sobre el mismo territorio dentro de ocho dias.</p></li><li><p>LA FECHA QUE RESUELVE ESTA ANCLADA EN UN CANAL QUE EL PUESTO DECLARO ILEGIBLE MIENTRAS LA CASA LO LEE TODOS LOS DIAS. El criterio dice que manda la fecha de publicacion en el diario oficial, y el puesto de contexto declaro dca.gob.gt cerrado por HTTP 403. Este puesto confirmo el 403 sobre la pagina HTML el 9/12/2026, y encontro que el corpus de la casa trae items de https://dca.gob.gt/feed/ en las setenta y cuatro jornadas del corpus, diez por jornada -que es el tope del recolector, de modo que el canal esta truncado, no cerrado-. El canal primario estaba disponible por sindicacion y no se uso; de ahi salieron las dos notas decisivas del 8 y 9/12. Queda sin establecer si la seccion donde se publican los decretos, distinta de la seccion de noticias, es alcanzable.</p></li><li><p>DOS LECTURAS DEL MISMO CRITERIO PUEDEN DAR RESULTADOS OPUESTOS. El encabezado hace decisiva la fecha de publicacion en el diario oficial; el inciso (a) acredita con la aparicion del decreto en cualquiera de cinco canales, que no publican fechas del diario oficial. Si un decreto rige desde el 14/12 y su texto aparece en el diario oficial el 24/12 o despues, una lectura resuelve OCURRIDO y la otra NO OCURRIDO. En este mismo episodio hay un rezago documentado de nueve dias para el decreto legislativo 29-2026 -del 17/11 al 26/11- y no hay rezago establecido para los decretos gubernativos. La regla de la casa impide reescribir el criterio: el defecto se consigna para que la Oficina resuelva por escrito, antes del 23/12, cual de las dos lecturas manda.</p></li><li><p>EL HECHO ES MAS ANCHO QUE LA PRUEBA CON QUE SE CALIBRO LA BANDA. El hecho admite tres grados -prevencion, alarma, sitio-, tres modos -prorroga, restablecimiento, decreto nuevo-, dos departamentos, todo o parte de cualquiera de ellos, y tambien un decreto nacional. La prueba hacia atras, en cambio, se corrio sobre una pregunta mas angosta: otro decreto sobre el mismo territorio dentro de ocho dias. Con la amplitud escrita, casi cualquier uso del instrumento en quince dias resuelve OCURRIDO, de modo que el riesgo no es que el criterio no pueda fallar -falla en dos de siete-, sino que la banda este calibrada contra un hecho mas chico que el que la alerta anuncia.</p></li><li><p>LA SENAL QUE DISPARO LA ALERTA NO COMPARTE TERRITORIO CON EL HECHO. El valor 20 de eventos_violencia del 2/12 esta empujado por cobertura de la masacre de la zona 4 de la capital y por la paralizacion de la ruta de buses a Antigua Guatemala, en Sacatepequez: dos departamentos que el criterio excluye expresamente como fundamento de OCURRIDO. La serie de la casa no tiene desagregado departamental, de modo que no puede establecerse que una sola unidad del pico provenga de Zacapa o de Izabal. Esto es una alerta de calendario: la senal no aporta nada a su probabilidad, y conviene que el producto lo diga en el cuerpo y no solo en los vacios.</p></li><li><p>LA DELIBERACION SE FECHO UNA SEMANA ANTES DEL CORTE DECLARADO. El juicio apoya la intencion del actor en una declaracion del 1/12/2026 y declara como vacio que no hay acto posterior, con corte al 9/12. El corpus de la casa tenia, para el 8 y 9/12, las dos piezas mas consecuentes del expediente -la posicion de la cartera de Defensa con fecha de destino y la confirmacion presidencial-. El defecto es de procedimiento, no de razonamiento, y su efecto es que la banda quedo mas baja que la evidencia disponible.</p></li></ul><h4>Qué se pierde si la alerta no sale</h4><p>Se pierde la unica alerta de la casa anclada en un nodo institucional con fecha propia y resolucion mecanica, en un Estado donde la casa no tiene ninguna calibracion previa: es la clase de alerta que permite medir si la casa acierta cuando anticipa una decision fechada, en lugar de medir la continuacion de un fenomeno. Se pierde ademas la ocasion de cargar al calendario el tipo de nodo que Guatemala genera en cadena -vencimiento de decreto de excepcion-, falla que el registro de la casa ya anoto cuatro veces. Y se pierde el hecho descartado: el cese de rutas de transporte publico colectivo por extorsion, que en el corpus de la casa aparece tres veces en veintidos dias -18/11 en Villa Nueva y avenida Petapa, 26/11 en la ruta Antigua Guatemala-capital, 2/12 en re-suspension de esa misma ruta tras ataque armado- y que esta posicion considera el fenomeno vivo del pais en esta ventana, aunque resuelva por una sola familia de fuentes. El decimo hombre deja dicho que no publicar no ahorraria error: ahorraria medicion.</p><h4>Vacíos que declara</h4><ul><li><p>NO SE LEYO EL TEXTO DE NINGUN DECRETO. dca.gob.gt devolvio HTTP 403 a este puesto el 9/12/2026 sobre la pagina HTML de una nota. El canal primario se leyo solo por sindicacion y a traves del corpus de la casa. La fecha de destino del 15/1/2027 proviene de una nota periodistica del medio estatal, no del texto de un decreto ni de un acta de Consejo de Ministros.</p></li><li><p>LA FECHA DEL 8/12/2026 NO SE PUDO CORROBORAR EN BUSQUEDA EN VIVO. Las dos consultas corridas el 9/12/2026 no devolvieron las notas del 8/12 -ni la de la cartera de Defensa ni la presidencial-, probablemente por rezago de indexacion. Sostienen el hallazgo dos emisores distintos con enlace identificable dentro del corpus de la casa: dca.gob.gt, que es el propio actor, y prensalibre.com. No hallado en buscador no es no publicado, y un emisor estatal mas un medio privado no equivalen a dos emisores independientes del actor: el dato entra con la credibilidad que eso permite.</p></li><li><p>NO SE VERIFICO SI LA COMISION PERMANENTE DEL CONGRESO CONVOCO O PIDIO CONVOCAR SESIONES EXTRAORDINARIAS. No se intentaron congreso.gob.gt ni mingob.gob.gt desde este puesto, por presupuesto de consultas. La afirmacion de que no hay acto preparatorio es una ausencia en el corpus de la casa y en dos busquedas, no una lectura de los canales del organo.</p></li><li><p>NO SE VERIFICARON LAS DOS ENTRADAS DE CALENDARIO QUE SOSTIENEN LA FRICCION INSTITUCIONAL -cierre del periodo ordinario el 30/11/2026 y apertura el 14/1/2027-, que figuran sin confirmar. Tampoco se establecio el regimen de publicacion del diario oficial en la ventana: los dias 12, 13, 19 y 20 de diciembre de 2026 son fin de semana y no se coteji el calendario de feriados guatemalteco, de modo que la cantidad de jornadas habiles de publicacion entre el 9 y el 23/12 queda sin establecer.</p></li><li><p>NO SE PUDO MEDIR LA SERIE POR TERRITORIO. eventos_violencia no trae desagregado departamental, asi que la afirmacion de que el pico del 2/12 proviene de la capital y de Sacatepequez se apoya en la coincidencia con los titulares de esos dias y no en la composicion del contador.</p></li><li><p>NO HAY ANTECEDENTES PROPIOS SOBRE GUATEMALA, de modo que este puesto tampoco tiene correccion por pais; y no se consulto fuente en idioma distinto del espanol, que para un acto interno de un solo Estado no se considero necesaria. Queda dicho que no se hizo.</p></li><li><p>ESTA POSICION QUEDA EN MINORIA POR LA EVIDENCIA Y NO POR PRUDENCIA. Si el decimo hombre tuviera que nombrar lo que lo daria por refutado del todo, seria lo que ya aparecio: la cartera ejecutora fijando por escrito una fecha de destino. Lo que lo devolveria a la carga es un acto del Ejecutivo que cierre el sitio con balance de exito sin decreto de reemplazo, o la publicacion de un decreto cuyo texto alcance unicamente a departamentos distintos de Zacapa e Izabal.</p></li></ul><h4>La respuesta de la Oficina</h4><h5>Resultado</h5><p>LA OFICINA CONCEDE LAS SEIS OBJECIONES Y NO MUEVE LA BANDA. El dictamen es de los que mejoran una alerta sin voltearla: su propia tesis contraria no se sostuvo y lo declaro, y despues encontro material del 8 y 9 de diciembre que ningun puesto del panel habia usado y que empuja la probabilidad para arriba. La Oficina no la sube igual, y la razon es la objecion 1 del propio dictamen.</p><h5>La banda que quedó</h5><p>Probable, confianza media, sin cambio. El hecho nace como esta, con el criterio intacto y tres aclaraciones interpretativas que no lo reescriben.</p><h5>Lo que la Oficina destaca</h5><p>El dictamen declaro fallida su propia tesis contraria y lo escribio. Un disenso que informa que no encontro con que disentir vale mas que uno armado para cumplir, y este ademas trajo la evidencia que ningun otro puesto habia visto.</p><h5>Objeción por objeción</h5><dl class="objeciones"><dt>1 · La tasa base que justifica la banda no es la del hecho anunciado: de los siete episodios, cinco son una sola cadena continua mirada cinco veces, y de la configuracion que esta alerta mide -sitio de treinta dias que vence en receso legislativo- hay cero observaciones previas.</dt><dd><p>CONCEDIDA, y es la que decide el resultado. El dictamen deja a la Oficina con dos fuerzas opuestas: evidencia nueva que empuja la banda para arriba -el propio actor publico el 8/12 que analiza prorrogar hasta el 15 de enero de 2027, lo que fuerza la publicacion al centro de la ventana- y una tasa base que, bien contada, no se puede medir todavia. La casa no sube una banda sobre una frecuencia que no existe: eso es exactamente lo que la regla 10 prohibe cuando dice que sin segunda fuente el dato no sostiene confianza alta. Probable queda, y queda sostenido por el acto del actor y no por la frecuencia.</p></dd><dt>2 · La fecha que resuelve esta anclada en un canal declarado ilegible que la casa lee todos los dias: dca.gob.gt devolvio 403 en su pagina, pero el corpus trae items de su canal de sindicacion en las setenta y cuatro jornadas.</dt><dd><p>CONCEDIDA EN EL HECHO, y corrige un vacio declarado por el panel. Medido en el repositorio de la casa el 9/12/2026: exactamente diez items diarios de ese emisor en cada una de las ultimas diez jornadas. De ese canal salieron las dos notas decisivas del dictamen, asi que el canal no es ilegible y el vacio que lo declaraba opaco queda corregido. Lo que la Oficina NO afirma es la causa de ese diez constante: el numero es compatible con una ventana de diez items del propio emisor y tambien con un recorte del recolector, y la comprobacion en vivo de hoy no se pudo hacer porque el sitio no devolvio nada a nuestro navegador. Queda abierto como pendiente tecnico, no como hallazgo.</p></dd><dt>3 · Dos lecturas del mismo criterio dan resultados opuestos: el encabezado hace decisiva la publicacion en el diario oficial y el inciso (a) acredita con cinco canales que no publican esa fecha.</dt><dd><p>CONCEDIDA, y la Oficina fija la lectura por escrito sin tocar el criterio, que se fijo al nacer y no se reescribe. MANDA EL ENCABEZADO: resuelve la publicacion en el Diario de Centro America, y los cinco canales del inciso (a) acreditan la existencia del decreto, no lo resuelven. Si el decreto existiera y su publicacion en el diario oficial llegara despues del 23/12 -hay rezago documentado de nueve dias para el decreto legislativo 29-2026-, la alerta cierra como NO RESUELTA POR FUENTE REZAGADA y queda fuera del puntaje. No cierra como no ocurrido: una fuente que llega tarde resuelve por su atraso y no por el hecho, y es la leccion que pago 2026-11-11-BLZ-S.</p></dd><dt>4 · El hecho es mas ancho que la prueba con que se calibro la banda: tres grados, tres modos, dos departamentos, todo o parte, mas decreto nacional, mientras la prueba hacia atras corrio una pregunta mas angosta.</dt><dd><p>CONCEDIDA. Es la misma objecion que el decimo hombre de Panama levanto el mismo dia sobre la otra alerta, y en Panama movio la banda. Aca no la mueve, y por una razon y no por comodidad: un hecho mas ancho que su prueba empuja la probabilidad HACIA ARRIBA, y la banda adoptada ya esta en probable mientras la tasa base no se puede medir. Subirla seria afirmar mas de lo que la evidencia sostiene en la direccion contraria al conservadurismo. Queda declarado que probable es, para este hecho, una cota inferior.</p></dd><dt>5 · La senal no comparte territorio con el hecho: el valor del 2/12 lo empujan la zona 4 de la capital y la ruta a Antigua, los dos excluidos por el criterio, y la serie no tiene desagregado departamental. Es una alerta de calendario.</dt><dd><p>CONCEDIDA ENTERA, y obliga a la Oficina a algo en el cuerpo del producto y no solo en el anexo: ESTA ALERTA NO ESTA ANCLADA EN LA SENAL QUE LA ABRIO, esta anclada en el vencimiento del Decreto Gubernativo 8-2026. Decirlo al reves seria dejar que el lector crea que un contador que subio en la capital anuncia un decreto sobre Zacapa e Izabal. La senal abrio el expediente; el calendario institucional lo ordena.</p></dd><dt>6 · La deliberacion se fecho una semana antes del corte declarado -1/12 contra corte 9/12- con el material del 8 y 9 de diciembre ya en el corpus.</dt><dd><p>CONCEDIDA, y es un defecto del proceso de esta casa antes que del analista. El expediente se rearmo el 9/12 con los datos de ese dia, de modo que el material estaba disponible y no se uso. La leccion entra al registro: el expediente tiene que llevar su fecha de corte visible en la cabeza, y el encargo tiene que exigir que el analista declare la propia. El hallazgo lateral del dictamen -el ataque del 2/12 en La Union, Zacapa, con cuatro muertos, unico hecho violento de la ventana DENTRO del territorio del hecho anunciado- entra al expediente por esta via.</p></dd></dl><p class="firma-anexo">Decimo hombre. Posicion propia, consignada al lado de la alerta y no dentro de ella. No habla por la Fundacion.</p></section>
+
+  <section class="vacios"><h2>Lo que no se pudo cerrar</h2><p>Ningún puesto declaró vacíos en esta alerta.</p><p class="corte">La información se cerró el <b>2026-12-09</b>. Es el corte más temprano de los tres puestos: el juicio descansa en los tres a la vez.</p></section>
+
+  <div class="tira" title="Los 33 Estados; en violeta, el de esta alerta"><img src="../banderas/ARG.png" alt="Argentina"><img src="../banderas/BRA.png" alt="Brasil"><img src="../banderas/CHL.png" alt="Chile"><img src="../banderas/PRY.png" alt="Paraguay"><img src="../banderas/URY.png" alt="Uruguay"><img src="../banderas/BOL.png" alt="Bolivia"><img src="../banderas/COL.png" alt="Colombia"><img src="../banderas/ECU.png" alt="Ecuador"><img src="../banderas/PER.png" alt="Perú"><img src="../banderas/VEN.png" alt="Venezuela"><img src="../banderas/GUY.png" alt="Guyana"><img src="../banderas/SUR.png" alt="Surinam"><img src="../banderas/MEX.png" alt="México"><img src="../banderas/BLZ.png" alt="Belice"><img src="../banderas/CRI.png" alt="Costa Rica"><img src="../banderas/SLV.png" alt="El Salvador"><img src="../banderas/GTM.png" alt="Guatemala" class="viva"><img src="../banderas/HND.png" alt="Honduras"><img src="../banderas/NIC.png" alt="Nicaragua"><img src="../banderas/PAN.png" alt="Panamá"><img src="../banderas/CUB.png" alt="Cuba"><img src="../banderas/DOM.png" alt="República Dominicana"><img src="../banderas/HTI.png" alt="Haití"><img src="../banderas/JAM.png" alt="Jamaica"><img src="../banderas/TTO.png" alt="Trinidad y Tobago"><img src="../banderas/BHS.png" alt="Bahamas"><img src="../banderas/BRB.png" alt="Barbados"><img src="../banderas/ATG.png" alt="Antigua y Barbuda"><img src="../banderas/DMA.png" alt="Dominica"><img src="../banderas/GRD.png" alt="Granada"><img src="../banderas/KNA.png" alt="San Cristóbal y Nieves"><img src="../banderas/LCA.png" alt="Santa Lucía"><img src="../banderas/VCT.png" alt="San Vicente y las Granadinas"></div>
+</main>
+
+<script>
+  (function () {
+    var raiz = document.documentElement, boton = document.getElementById("tema");
+    function poner(modo) {
+      raiz.setAttribute("data-tema", modo);
+      boton.textContent = modo === "oscuro" ? "Fondo claro" : "Fondo oscuro";
+      boton.setAttribute("aria-pressed", modo === "oscuro" ? "true" : "false");
+    }
+    var guardado = null;
+    try { guardado = localStorage.getItem("femonoe-tema"); } catch (e) { guardado = null; }
+    poner(guardado === "oscuro" ? "oscuro" : "claro");
+    boton.onclick = function () {
+      var nuevo = raiz.getAttribute("data-tema") === "oscuro" ? "claro" : "oscuro";
+      poner(nuevo);
+      try { localStorage.setItem("femonoe-tema", nuevo); } catch (e) { /* sin memoria */ }
+    };
+  })();</script>
+
+<footer>
+  <b>Equipo de Análisis · Fundación Sherman Kent.</b> Alerta 2026-12-02-GTM-S, página generada el 2026-12-19.
+
+  <p><b>El resto del trabajo de la Fundación.</b> FEMÓNOE anuncia
+  hechos con probabilidad y plazo; el análisis que los explica se publica aparte:
+  <a href="https://fundacionkent.org/articulos/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie" target="_blank" rel="noopener">los informes sobre América
+  Latina y el Caribe</a>. Quien quiera sostener este trabajo puede hacerse
+  <a href="https://fundacionkent.org/membresias/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie" target="_blank" rel="noopener">socio de la Fundación</a>
+  — <b>las alertas y los datos de esta plataforma son libres y gratuitos, hoy y
+  siempre</b>, y eso no depende de ninguna membresía.</p>
+
+  <p>Programa libre bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank"
+  rel="noopener">AGPL-3.0</a> · código en
+  <a href="https://github.com/fundacion-sherman-kent/femonoe" target="_blank"
+  rel="noopener">github.com/fundacion-sherman-kent/femonoe</a>.</p>
+</footer>
+<script>
+  // Lo que llega a la vista, entra.
+  //
+  // **Por qué no usa `IntersectionObserver`.** Es la herramienta correcta para
+  // esto, pero el 2/10/2026 no entregó una sola llamada en el entorno donde la
+  // Oficina verifica, ni siquiera creada a mano sobre un elemento a la vista.
+  // Puede ser una limitación de ese entorno y no del navegador del lector —
+  // pero **una función que no se puede comprobar no se publica**. Un recorrido
+  // sobre la posición de cada pieza es más tosco, se puede medir, y con unas
+  // decenas de piezas no cuesta nada.
+  //
+  // El estado por defecto del sitio es «todo a la vista»: si este programa no
+  // corre, no se pierde nada. La animación se agrega; nunca se resta.
+  (function () {
+    var piezas = [].slice.call(document.querySelectorAll(".revela"));
+    if (!piezas.length) { return; }
+    var pedido = false;
+    function mirar() {
+      pedido = false;
+      var alto = window.innerHeight || document.documentElement.clientHeight;
+      for (var i = piezas.length - 1; i >= 0; i--) {
+        var r = piezas[i].getBoundingClientRect();
+        // Entra cuando su borde superior cruza el 92 % de la pantalla: un poco
+        // antes de llegar abajo del todo, para que no aparezca de golpe.
+        //
+        // **Sin exigir que siga a la vista.** La primera versión pedía además
+        // `r.bottom > 0`, y entonces una pieza que se pasaba de largo sin haber
+        // sido mirada —por un salto de ancla, por una vuelta atrás, por rodar
+        // rápido— quedaba invisible para siempre. Una animación de entrada que
+        // puede dejar una sección en blanco no es una animación: es un defecto.
+        if (r.top < alto * 0.92) {
+          piezas[i].classList.add("visible");
+          piezas.splice(i, 1);          // entra una vez y se deja de mirar
+        }
+      }
+      if (!piezas.length) {
+        window.removeEventListener("scroll", pedir);
+        window.removeEventListener("resize", pedir);
+      }
+    }
+    // Sin `requestAnimationFrame`: el 2/10/2026 no se entregó de forma fiable
+    // en el entorno donde la Oficina verifica, y una entrada que a veces no
+    // ocurre deja secciones en blanco. El freno por tiempo es más tosco y se
+    // puede medir. Con unas decenas de piezas, el costo es imperceptible.
+    var ultimo = 0;
+    function pedir() {
+      var ahora = Date.now();
+      if (pedido || ahora - ultimo < 80) { return; }
+      ultimo = ahora;
+      pedido = true;
+      setTimeout(mirar, 0);
+    }
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    mirar();
+  })();
+</script>
+</body>
+</html>

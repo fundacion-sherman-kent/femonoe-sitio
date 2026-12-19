@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Medicion. Es la MISMA etiqueta de la Fundacion que ya usa SIWA: una sola
+     propiedad y un solo flujo para las tres plataformas, que se separan despues
+     por nombre de host. Si la propiedad cambia, se cambia SOLO esta linea.
+     * anonymize_ip: la IP del visitante se recorta antes de guardarse.
+     * linker.domains nombra los CUATRO dominios de la casa. Sin eso, un salto
+       entre plataformas crea un usuario nuevo y una sesion nueva, y el dato de
+       que las plataformas se alimentan entre si no se podria demostrar.
+     * El evento de entrada NO se dispara aca. La casa lo crea del lado de
+       Analytics, como `siwa_entrada`, a partir de page_view y la direccion.
+     * PENDIENTE DE LA DIRECCION: esto instala cookies de medicion; corresponde
+       el aviso de privacidad y el consentimiento (Ley 25.326). -->
+<script>
+  window.FEMONOE_GA = "G-L9ZDDH81GB";
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L9ZDDH81GB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', window.FEMONOE_GA, {
+    anonymize_ip: true,
+    linker: { domains: ['fundacionkent.org', 'siwa.fundacionkent.org',
+                        'femonoe.fundacionkent.org', 'ysyry.fundacionkent.org'] }
+  });
+  // LIMPIA LA DIRECCION DESPUES DE QUE ANALYTICS LA LEYO.
+  //
+  // El enlace de la casa es `https://femonoe.fundacionkent.org/` y nada mas.
+  // Lo largo lo agrega Google: cuando alguien llega desde otro dominio de la
+  // Fundacion, el *linker* de Analytics pega un parametro `_gl` de unos cien
+  // caracteres. Quien copia la direccion de la barra comparte ESO, y un enlace
+  // asi parece roto o rastreador y se comparte menos.
+  //
+  // `gtag('config')` ya consumio el parametro arriba, de forma sincronica, asi
+  // que sacarlo de la barra no rompe la medicion entre dominios: la sesion ya
+  // quedo unida. Se saca SOLO `_gl`; los `utm_` se dejan, porque son la unica
+  // manera de saber que campana trajo a alguien.
+  try {
+    var u = new URL(window.location.href);
+    if (u.searchParams.has('_gl')) {
+      u.searchParams.delete('_gl');
+      history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+    }
+  } catch (e) { /* una barra rara no justifica romper la pagina */ }
+</script>
+<title>Venezuela · gobernabilidad · FEMÓNOE</title>
+<meta name="description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<!-- Cómo se ve el enlace al compartirse. La tarjeta la genera
+     `herramientas/tarjeta_redes.py` con la paleta del manual: no es un PNG
+     suelto que alguien dibujó una vez. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FEMÓNOE · Fundación Sherman Kent">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Venezuela · gobernabilidad · FEMÓNOE">
+<meta property="og:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<link rel="canonical" href="https://femonoe.fundacionkent.org/alerta/2026-11-27-VEN-G.html">
+<meta property="og:url" content="https://femonoe.fundacionkent.org/alerta/2026-11-27-VEN-G.html">
+<meta property="og:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png?v=b9ab0bce">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FEMÓNOE · alerta temprana para América Latina y el Caribe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Venezuela · gobernabilidad · FEMÓNOE">
+<meta name="twitter:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<meta name="twitter:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png?v=b9ab0bce">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../estilos.css?v=735108b5">
+</head>
+<body>
+
+<div class="franja">
+  <div class="marca">
+    <a href="https://fundacionkent.org/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=tablero" target="_blank" rel="noopener"
+       title="Ir a la web de la Fundación Sherman Kent">
+      <img class="logo claro" src="../marca/fusk-lockup-color.svg" alt="Fundación Sherman Kent">
+      <img class="logo oscuro" src="../marca/fusk-lockup-blanco.svg" alt="Fundación Sherman Kent"></a>
+    <div class="sep"></div>
+    <a class="nombre" href="../index.html" title="Volver a la portada de FEMÓNOE">
+      <img class="icono" src="../marca/femonoe-marca.svg" alt="">
+      <div><h1>FEMÓNOE</h1><small>Alerta temprana · América Latina y el Caribe</small></div>
+    </a>
+  </div>
+  <nav class="franja-nav"><a href="../index.html">Los 33 Estados</a>
+    <a href="../horizonte.html">El horizonte</a>
+    <a href="../metodo.html">Método</a>
+    <a href="https://fundacionkent.org/articulos/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=franja" target="_blank" rel="noopener">Análisis de la región ↗</a></nav>
+  <div class="franja-derecha">
+    <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
+  </div>
+</div>
+
+<main class="dictamen">
+  <a class="volver" href="../index.html">&larr; Los 33 Estados</a>
+  <div class="sello"><span>Venezuela</span> · <span>gobernabilidad</span> ·
+    <b>publicada</b> · <span>2026-11-28</span></div>
+  
+  <h2>La Asamblea Nacional de Venezuela sancionaría —aprobación en segunda discusión— el instrumento que deroga expresamente la Ley Orgánica Libertador Simón Bolívar contra el Bloqueo Imperialista y en Defensa de la República Bolivariana de Venezuela, entre el 28 de noviembre y el 19 de diciembre de 2026 inclusive.</h2>
+  <div class="kent" role="img" aria-label="Probabilidad: posibilidades parejas"><small>menos probable</small><span class="paso" title="casi con certeza no"></span><span class="paso" title="muy improbable"></span><span class="paso" title="improbable"></span><span class="paso aqui" title="posibilidades parejas">parejas</span><span class="paso" title="probable"></span><span class="paso" title="muy probable"></span><span class="paso" title="casi con certeza"></span><small>más probable</small></div>
+  <p class="resumen">Confianza media · plazo 21 días · vence el 2026-12-19</p>
+
+  <section class="salvedades"><h3>Esta alerta se corrigió después de publicada</h3><p class="corregida"><b>Corregida el 2026-12-09.</b> La probabilidad baja de "probable" a "posibilidades parejas". Un segundo disenso, corrido el 9 de diciembre, halló evidencia posterior al juicio: la Asamblea Nacional acumula tres plenarias consecutivas —1, 3 y 9 de diciembre— sin el punto en el orden del día, el trámite de dos discusiones y publicación en Gaceta no empezó, y la agenda está tomada por cinco proyectos tributarios en primera discusión, el Presupuesto y el Endeudamiento 2027, y 237 impugnaciones a aspirantes al Tribunal Supremo. La banda no baja más porque dos plenarias alcanzan para sancionar: el Presupuesto 2026 fue de primera discusión a sanción en cinco días. El criterio, la ventana y el vencimiento del 19 de diciembre no se tocan: el criterio se fija al nacer y no se corrige al vencer.</p></section>
+
+  <div class="cuerpo">
+    <div><p>ACTOR Y PROCESO. La señal del 27/11 la produce un conflicto laboral del sector público, no la agenda legislativa: la Red Sindical Venezolana contabilizó más de 1.100 protestas del sector público en 2026 [eldiario.com, 5/11/2026] y el Observatorio Venezolano de Conflictividad Social registró 54 protestas simultáneas en 22 entidades durante el paro de 12 horas del 16/11/2026, con una nueva jornada nacional el 24/11 [eldiario.com, 16 y 24/11/2026]. QUÉ VENCE. El cuarto ciclo de conversaciones entre el Ejecutivo y la delegación de la Asamblea Nacional de 2015 cerró el 23/11/2026 con un entregable legislativo: la derogatoria de la Ley Orgánica Libertador Simón Bolívar, anunciada por la presidencia de la Asamblea Nacional el 26/11 y corrida ese mismo día al 1/12 [CNN en Español 26/11/2026; El Estímulo 27/11/2026; Correo del Caroní y Runrun, «posponen debate», 27/11/2026]. Al corte, el sitio de la propia Asamblea Nacional no registra primera discusión: la sesión del 1/12 fue especial y se destinó a la presentación del Programa Venezuela Renace ante el Parlamento y al anuncio de indultos para diciembre [asambleanacional.gob.ve, 1/12/2026; Infobae, 2/12/2026]. Dos corrimientos en cinco días es la razón por la que la banda no sube a muy probable. ANTECEDENTE. La misma ley recorrió en 2024 el trámite completo en once días —presentada el 21/11, discusión aplazada el 26/11, sancionada el 28/11, Gaceta Oficial 6.859 Extraordinario del 29/11, con pronunciamiento de organicidad de la Sala Constitucional por sentencia 1171 del 29/11— [Prensa Latina, 21 y 26/11/2024; Acceso a la Justicia], y el Parlamento sanciona en lote en sus últimas sesiones de diciembre: cerró el período 2025 con 100 leyes sancionadas [Prensa Latina, 23/12/2025]. Contra eso juega el antecedente inverso: la reforma de la Ley Constitucional contra el Odio se anuncia y no se sanciona, y la propia presidencia del Parlamento sostuvo el 26/11 que esa ley no será eliminada. LECTURA DE LA SEÑAL, declarada y no anunciada. La derogatoria es la concesión barata del diálogo —una ley que la primera vicepresidencia del Parlamento admitió que nunca se aplicó [AVN, 26/11/2026]—, mientras las caras siguen abiertas: el salario mínimo nacional continúa en 130 bolívares desde el Decreto 4.653 del 15/3/2022 y todo aumento posterior se instrumentó por fuera del salario —ingreso mínimo integral de 240 dólares desde el 30/4/2026, 200 de bono y 40 de cestaticket, sin tocar la base [Efecto Cocuyo, 30/4/2026; Bloomberg Línea, 2026]—, y la respuesta al paro de noviembre fue un bono de fin de año de 1.100 dólares en cinco cuotas hasta marzo de 2027. El acto legislativo que se anuncia no toca el generador de la protesta: por eso el hecho anunciado mide el cumplimiento institucional del diálogo y no la curva de conflictividad, que es la materia del otro analista del panel por diseño.</p></div>
+    <figure style="margin:0"><div class="serie"><div class="eje-y"><span>7</span><span class="unidad">hechos</span><span>0</span></div><div class="trama"><svg class="chispa" viewBox="0 0 250 48" role="img" preserveAspectRatio="none" aria-label="Los últimos 31 días de la serie"><line x1="5" y1="40.3" x2="245" y2="40.3" stroke="var(--acero)" stroke-width="1" stroke-dasharray="3 3"/><polyline class="trazo" points="5.0,37.6 13.0,32.1 21.0,43.0 29.0,43.0 37.0,43.0 45.0,43.0 53.0,37.6 61.0,43.0 69.0,32.1 77.0,43.0 85.0,32.1 93.0,43.0 101.0,43.0 109.0,43.0 117.0,21.3 125.0,32.1 133.0,21.3 141.0,26.7 149.0,32.1 157.0,26.7 165.0,43.0 173.0,37.6 181.0,15.9 189.0,26.7 197.0,43.0 205.0,43.0 213.0,43.0 221.0,43.0 229.0,37.6 237.0,5.0 245.0,15.9" fill="none" stroke="var(--violeta)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="379" style="--largo:379"/><circle class="punta late" cx="245.0" cy="15.9" r="3.2" fill="var(--violeta)"/></svg><span class="rot-mediana" style="--y:92.9%">mediana 0</span></div><div class="eje-x"><span>29 oct</span><span>27 nov</span></div></div><figcaption title="serie: eventos_protesta">hechos de protesta registrados, 30 días. La línea punteada es la mediana de Venezuela en ese tramo.</figcaption></figure>
+  </div>
+
+  <div class="plazo cerca"><div class="riel"><span class="lleno avanza" style="--hasta:100%"></span></div><small>21 de 21 días · vence hoy</small></div>
+
+  <p class="criterio"><b>Criterio de resolución, fijado al nacer la alerta.</b>
+    VENTANA: del 28 de noviembre de 2026 a las 00.00 al 19 de diciembre de 2026 a las 23.59, hora de Caracas. El criterio queda fijado al nacer la alerta y no se corrige al vencer.
+
+SE TIENE POR OCURRIDO si consta, en cualquiera de los canales enumerados más abajo, uno de estos dos actos: (1) la aprobación en segunda discusión —sanción— por la Asamblea Nacional de un instrumento cuyo texto contenga la derogatoria expresa de la Ley Orgánica Libertador Simón Bolívar contra el Bloqueo Imperialista y en Defensa de la República Bolivariana de Venezuela, sancionada el 28 de noviembre de 2024 y publicada en Gaceta Oficial 6.859 Extraordinario; o (2) la publicación en Gaceta Oficial, ordinaria o extraordinaria, de la ley derogatoria de ese mismo instrumento, con o sin registro previo de la sesión. Cuenta igualmente como ocurrido si el texto sancionado deroga esa ley y a la vez dicta una norma sustitutiva o reformula su estructura sancionatoria —la discrepancia de alcance está declarada en los vacíos—, siempre que la derogatoria expresa de esa ley figure en el texto sancionado.
+
+NO CUENTA COMO OCURRIDO, y la enumeración es cerrada y no se amplía al vencer: (a) la aprobación en primera discusión por sí sola; (b) un acuerdo, pronunciamiento, agenda legislativa o declaración de la presidencia de la Asamblea Nacional, de la Presidencia de la República o de la mesa de diálogo; (c) la reforma o derogatoria de la Ley Constitucional contra el Odio o de cualquier otra norma punitiva; (d) indultos, excarcelaciones, amnistías o revisión de inhabilitaciones políticas; (e) una sentencia de la Sala Constitucional del Tribunal Supremo de Justicia sobre el carácter orgánico del proyecto, que es trámite y no sanción; (f) el anuncio de una fecha futura de sanción; (g) la sanción de cualquier otra ley, incluida la Ley Especial de Endeudamiento Complementaria 2026.
+
+CANALES QUE SE CONSULTAN, todos y en este orden, porque el hecho admite actos de más de un órgano: 1) Asamblea Nacional —asambleanacional.gob.ve, sección de noticias y agenda legislativa, y actas o Gaceta Legislativa si estuvieran disponibles—, órgano que sanciona; 2) Gaceta Oficial de la República Bolivariana de Venezuela, ordinaria y extraordinaria, órgano de publicación, y como repositorio supletorio el listado mensual de leyes de la Asamblea Nacional que publica Acceso a la Justicia —accesoalajusticia.org—; 3) Presidencia y Vicepresidencia de la República y Ministerio del Poder Popular para la Comunicación e Información, para la promulgación; 4) Sala Constitucional del Tribunal Supremo de Justicia —tsj.gob.ve—, que en 2024 se pronunció sobre la organicidad de esta misma ley por sentencia 1171 del 29 de noviembre de 2024: se consulta como rastro del trámite, nunca como el hecho; 5) agencias oficiales —Agencia Venezolana de Noticias, teleSUR, VTV—; 6) prensa nacional no oficial —Efecto Cocuyo, El Pitazo, El Estímulo, Correo del Caroní, Runrun, El Nacional, Tal Cual—; 7) terceros —CNN en Español, Infobae, EFE, Prensa Latina—; 8) organizaciones de verificación —Acceso a la Justicia, Transparencia Venezuela, Foro Penal—.
+
+CLÁUSULA DE SILENCIO, propia de este Estado y parte del criterio: la ausencia de publicación oficial no prueba la ausencia del hecho y no resuelve la alerta por sí sola. (i) Si al 19 de diciembre ni la Asamblea Nacional ni la Gaceta Oficial registran el acto, el hecho se tiene por NO OCURRIDO únicamente con corroboración activa en ese sentido: al menos dos fuentes independientes entre sí —una nacional no oficial y una tercera o de verificación— que informen, con fecha igual o posterior al 17 de diciembre de 2026, que la derogatoria sigue pendiente de sanción. (ii) Sin registro oficial y sin esa corroboración, la alerta cierra como NO EVALUABLE y así se asienta: no se cuenta como acierto ni como error. (iii) A la inversa, si dos de las fuentes enumeradas informan la sanción y la Gaceta Oficial no la publica dentro de la ventana, el hecho se tiene por OCURRIDO: la falta de Gaceta no lo anula. El silencio oficial venezolano no se lee como «no ocurrió» en ningún punto de este criterio.</p>
+
+  
+
+  <div class="disenso dos-lineas"><p class="voz"><b>El décimo hombre</b> sostiene que la sanción en segunda discusión de la derogatoria dentro de la ventana no es probable sino de posibilidades parejas, por dos razones que se suman: la… · <b>probabilidad menor</b></p><p class="voz"><b>La Oficina responde</b> La Oficina retira su propuesta de descarte.</p></div><section class="anexo" id="anexo-disenso"><h3>Anexo · El dictamen del décimo hombre</h3><p class="nota">Lo que sigue es la posición de otro analista, no la de la Fundación. Se publica entera, y la Oficina le contesta objeción por objeción.</p><p class="procedencia">Información cerrada al 2026-12-09. Se verificó en vivo, ese día, el estado del trámite de la derogatoria en prensa venezolana del 8 y del 9 de diciembre de 2026, los órdenes del día de las sesiones del 1, 3 y 9 de diciembre de 2026, el precedente de diciembre de 2024 y de diciembre de 2025, y la regla de sesiones del artículo 219 contra el texto oficial de la Gaceta 5.908 Extraordinario cargado al calendario de la casa ese mismo día..</p><h4>Tesis contraria</h4><p>El décimo hombre sostiene que la sanción en segunda discusión de la derogatoria dentro de la ventana no es probable sino de posibilidades parejas, por dos razones que se suman: la ventana útil termina el 15 y no el 19 de diciembre, y a doce días de abierta la ventana el proyecto no tiene primera discusión, ni fecha de orden del día, ni lugar en la agenda de las dos o tres sesiones que le quedan al período ordinario, que están ocupadas por un paquete tributario de cinco proyectos y por un presupuesto todavía sin primera discusión.</p><h4>Veredicto</h4><p>probabilidad menor</p><h4>Dónde está el primer disenso</h4><p>El primer dictamen de este puesto —veredicto <code>vive_con_cambios</code>, corte 2/12/2026— y la respuesta de la Oficina objeción por objeción se conservan íntegros en el expediente de la alerta, <code>alertas/2026-11-27-VEN-G.json</code>, campos <code>dictamen</code> y <code>respuesta_de_la_oficina</code>. Este archivo pasa a contener el segundo disenso. Nada del primero se pierde y nada de él se rehace.</p><h4>Nota sobre el signo del disenso</h4><p>Éste es el SEGUNDO disenso sobre la misma alerta, y corre por un solo motivo: un hecho que el expediente no tenía cuando se emitió el juicio. El 9/12/2026 la Fundación cargó al calendario la regla de sesiones de Venezuela cotejada en primario —artículo 219 de la Constitución, texto de la Gaceta Oficial 5.908 Extraordinario del 19/2/2009: el segundo período ordinario de la Asamblea Nacional termina el 15 de diciembre—. La alerta vence el 19. El juicio se escribió contra un calendario venezolano vacío, y el propio analista lo declaró como el hallazgo más serio de su expediente. EL SIGNO SE ENDEREZA. El primer disenso tuvo signo invertido: este puesto sostuvo que la alerta debía vivir cuando la Oficina proponía matarla, y concedió expresamente la banda del hecho de contexto, escribiendo que al 2/12/2026 no había hallado evidencia contraria a <code>probable</code>. Al 9/12/2026 la hay, y este puesto se corrige a sí mismo antes de que lo corrija el vencimiento: es la parte del registro que más barato sale escribir ahora y más caro sale escribir después. Lo que acá se discute es UNA SOLA COSA: la banda. No se toca el criterio, no se toca la ventana, no se reabre la discusión sobre el artefacto de la señal.</p><h4>La banda que propone en su lugar</h4><p>posibilidades parejas (40 a 60 %), confianza media, en reemplazo de probable (60 a 80 %). Vencimiento y criterio sin cambio: 19/12/2026 y el criterio tal como quedó fijado al nacer.</p><h4>Cuánto pesa el cierre del período</h4><dl><dt>La respuesta corta</dt><dd><p>Pesa, pero no por donde el encargo supone, y bastante menos que el 18 % que sugiere la aritmética de los cuatro días. El cierre del período NO cierra el acto: lo empuja a una fecha que, cuando el Parlamento venezolano la usó, cayó fuera de esta ventana.</p></dd><dt>1 el acto sigue siendo posible despues del 15</dt><dd><p>El artículo 220 habilita sesiones extraordinarias, y la Sala Constitucional del Tribunal Supremo de Justicia, por sentencia 1758 del 22/12/2015, declaró que la Asamblea Nacional "no se encuentra impedida Constitucionalmente para convocar sesiones extraordinarias" una vez finalizado el segundo período. Fuente de terceros y de verificación: Acceso a la Justicia, que critica esa decisión y la transcribe. NO SE LEYÓ EN PRIMARIO: historico.tsj.gob.ve rechazó la conexión el 9/12/2026 —ECONNREFUSED sobre 201.249.134.129:443—, de modo que el dato entra con la credibilidad descendida, igual que el calendario de la casa lo declaró el mismo día.</p></dd><dt>2 y el parlamento lo usa</dt><dd><p>No es una posibilidad teórica. El 23/12/2025 la Asamblea Nacional sancionó en SESIÓN EXTRAORDINARIA la ley de protección de las libertades de navegación y comercio contra la piratería, bloqueos y otros actos ilícitos internacionales, presentada como la ley número 100 del período, ocho días después del cierre del período ordinario. Triangulado: fuente del actor —nota de asambleanacional.gob.ve del 23/12/2025, que dice textualmente "sesión extraordinaria de este martes"—, Prensa Latina del 23/12/2025 y Xinhua del 24/12/2025. DISCREPANCIA DECLARADA: Resumen Latinoamericano fecha el acto el 22/12/2025 y un resultado de búsqueda lo llama primera discusión, mientras la fuente del actor y Prensa Latina lo dan como sanción en segunda discusión. La discrepancia no altera lo que acá importa: hubo sesión y hubo acto legislativo después del 15 de diciembre.</p></dd><dt>3 pero la fecha del precedente cae fuera de la ventana</dt><dd><p>Y ahí está el punto que decide. El tramo que la alerta compra después del cierre es del 16 al 19 de diciembre de 2026 —miércoles a sábado—. El único precedente hallado de acto legislativo posterior al cierre cayó el 22 o 23 de diciembre, tres o cuatro días MÁS TARDE que el vencimiento de esta alerta: el Parlamento no vuelve el 16, vuelve a cerrar el año. Y el diciembre anterior no ofrece nada en ese tramo: al 22/12/2024 el balance del año contaba 17 leyes "aprobadas al cierre del segundo periodo de sesiones ordinarias el 15 de diciembre de 2024" [prensamercosur, 22/12/2024], sin registro de sesión posterior. Además, una organización de verificación que el propio criterio enumera entre sus canales lo dice en la ventana y con fecha: el receso parlamentario corre "a partir del 16 de diciembre hasta el 5 de enero" [Acceso a la Justicia, citada por Infobae, 9/12/2026].</p></dd><dt>Conclusion</dt><dd><p>Los cuatro días no valen el 18 % de la ventana: valen casi nada, porque en ellos el acto exige una convocatoria discrecional que, cuando existió, se ejerció más tarde. La ventana ÚTIL es del 28/11 al 15/12 de 2026. Eso por sí solo no baja la banda un escalón entero; la baja junto con lo que se encontró al ir a mirar esos días.</p></dd></dl><h4>Evidencia</h4><ul><li><dl><dt>Hecho</dt><dd><p>El segundo período de sesiones ordinarias de la Asamblea Nacional termina el 15 de diciembre. Artículo 219 de la Constitución, leído en el texto de la Gaceta Oficial 5.908 Extraordinario del 19/2/2009 —la Constitución con la Enmienda n.º 1—, que publica el Instituto Nacional de Estadística, organismo del Estado venezolano.</p></dd><dt>Fuentes</dt><dd><p>PRIMARIO: ine.gob.ve, texto de la Gaceta Oficial 5.908 Extraordinario del 19/2/2009, cotejado y cargado al calendario de la casa el 9/12/2026. CORROBORACIÓN DE TERCEROS, en la ventana y con fecha: Acceso a la Justicia, citada por Infobae el 9/12/2026, que recuerda el receso parlamentario "a partir del 16 de diciembre hasta el 5 de enero".</p></dd><dt>Fecha</dt><dd><p>2026-12-09</p></dd><dt>Para que sirve</dt><dd><p>Es el hecho nuevo. Recorta la ventana útil del 19 al 15 de diciembre y obliga a releer los cuatro días restantes como tramo de convocatoria discrecional, no como días hábiles del Parlamento.</p></dd></dl></li><li><dl><dt>Hecho</dt><dd><p>Tres sesiones consecutivas de la Asamblea Nacional pasaron sin el punto. El 1/12/2026, sesión especial de punto único destinada a la presentación del programa económico; el 3/12/2026, sesión ordinaria sobre el respaldo a ese plan y un crédito adicional al Ejecutivo; el 9/12/2026, sesión ordinaria con orden del día n.º 48. La presidencia del Parlamento había fijado el 1 de diciembre como inicio del trámite.</p></dd><dt>Fuentes</dt><dd><p>Tal Cual, 8/12/2026, 14.53, replicado por Correo del Caroní y por El Impulso el 8/12/2026 y por Curadas el 9/12/2026 —El Impulso devolvió HTTP 403 el 9/12/2026 y se cita sólo por el título que arrojó la búsqueda—; La Patilla, 9/12/2026, que cuenta la tercera sesión; Mundour, 9/12/2026, con el orden del día.</p></dd><dt>Fecha</dt><dd><p>2026-12-08 / 2026-12-09</p></dd><dt>Para que sirve</dt><dd><p>Al 9/12/2026 el entregable del diálogo acumula tres oportunidades perdidas, y la prensa nacional no oficial encuadra el asunto como promesa en pausa pendiente del receso de fin de año. Es el hecho que vuelve insostenible la banda alta, y es el que el primer disenso de este puesto no podía ver al 2/12.</p></dd></dl></li><li><dl><dt>Hecho</dt><dd><p>El trámite no ha comenzado. Para derogar la ley hacen falta dos discusiones y publicación en Gaceta Oficial, y al 9/12/2026 no hay registro de primera discusión. La delegación opositora del diálogo declaró públicamente no tener información de cuándo entraría en el orden del día.</p></dd><dt>Fuentes</dt><dd><p>La Patilla, 9/12/2026 —"ese trámite aún no ha comenzado"—; declaración recogida por Tal Cual y Correo del Caroní, 8/12/2026. Sin segunda fuente oficial: el sitio del Parlamento no se abrió para este puesto en la fecha de corte, y el dato de que no hay primera discusión es ausencia de registro, no constancia de ausencia.</p></dd><dt>Fecha</dt><dd><p>2026-12-09</p></dd><dt>Para que sirve</dt><dd><p>Mide la distancia que falta: no un trámite avanzado al que le queda la segunda discusión, sino un trámite sin empezar al que le quedan las dos, dentro del período ordinario o por convocatoria extraordinaria.</p></dd></dl></li><li><dl><dt>Hecho</dt><dd><p>La agenda de las sesiones que le quedan al período ordinario está ocupada. El orden del día n.º 48, del 9/12/2026, llevó a PRIMERA discusión cinco proyectos tributarios —impuesto al valor agregado, juegos de envite y azar, código orgánico tributario, impuesto sobre la renta y una ley de remisión de deudas tributarias y amnistía fiscal— más una designación diplomática; los cinco quedan debiendo segunda discusión. La administración tributaria expresó el 8/12/2026 la expectativa de que la reforma se apruebe antes de que termine el año. A eso se suman el proyecto de Ley de Presupuesto y el de Endeudamiento 2027, consignados el 14/10/2026, sin registro hallado de primera discusión al corte, y la revisión de 237 impugnaciones a los aspirantes a magistrados, cerrada el 5/12/2026.</p></dd><dt>Fuentes</dt><dd><p>La Patilla y Mundour, 9/12/2026, para el orden del día n.º 48; Infobae, 9/12/2026, para las 237 impugnaciones citando a Acceso a la Justicia; Finanzas Digital y EFE vía La Tribuna, 14/10/2026, para la consignación del presupuesto 2027. Para el presupuesto se declara ausencia de hallazgo, no inexistencia.</p></dd><dt>Fecha</dt><dd><p>2026-12-09</p></dd><dt>Para que sirve</dt><dd><p>Los días que quedan antes del cierre no están vacíos esperando la derogatoria: están comprometidos con la agenda económica del Ejecutivo, que tiene plazo propio, y con un proceso judicial en curso. La competencia por el orden del día es el mecanismo concreto por el que un anuncio se corre.</p></dd></dl></li><li><dl><dt>Hecho</dt><dd><p>La casa puede hacer las dos discusiones en dos sesiones, y lo hizo: la Ley de Presupuesto 2026 pasó primera discusión el 4/12/2025 y quedó sancionada el 9/12/2025. Y la misma Ley Orgánica Libertador Simón Bolívar recorrió en 2024 el trámite completo en siete días, del 21 al 28 de noviembre.</p></dd><dt>Fuentes</dt><dd><p>Prensa Latina y El Diario, 9/12/2025, para el presupuesto 2026; expediente de la alerta, con Prensa Latina del 21 y 26/11/2024 y Acceso a la Justicia, para el antecedente de 2024.</p></dd><dt>Fecha</dt><dd><p>2025-12-09 / 2024-11-28</p></dd><dt>Para que sirve</dt><dd><p>ES LA EVIDENCIA QUE JUEGA CONTRA ESTE DICTAMEN Y SE PONE PRIMERA EN SU CLASE. Dos días de plenaria alcanzan. Si la derogatoria entra el 10/12, se sanciona el 15 sin apurar nada y el hecho ocurre dentro de la ventana. Por eso la banda alternativa es posibilidades parejas y no improbable: lo que falta no es tiempo material ni voluntad declarada, es un lugar en el orden del día.</p></dd></dl></li><li><dl><dt>Hecho</dt><dd><p>No se halló convocatoria ni anuncio de sesiones extraordinarias de la Asamblea Nacional para después del 15/12/2026, ni a favor ni en contra.</p></dd><dt>Fuentes</dt><dd><p>Búsqueda propia del 9/12/2026 sobre prensa venezolana, agencias oficiales y prensa de terceros. El sitio del Parlamento no se abrió.</p></dd><dt>Fecha</dt><dd><p>2026-12-09</p></dd><dt>Para que sirve</dt><dd><p>Se dice como no hallazgo y no como hecho negativo, por la misma cláusula de silencio que el criterio declara para este Estado. Si la convocatoria apareciera con fecha anterior al 19, este dictamen pierde su primera pata.</p></dd></dl></li></ul><h4>Tasa base</h4><dl><dt>La pregunta con el umbral exacto</dt><dd><p>De las veces que la Asamblea Nacional de Venezuela sancionó un acto legislativo entre el 16 y el 19 de diciembre, cuántas cayeron en ese tramo de cuatro días. Y, por separado: de los actos anunciados por la presidencia del Parlamento que a doce días del anuncio todavía no tenían primera discusión, cuántos se sancionaron en los días restantes.</p></dd><dt>Lo que se pudo medir</dt><dd><p>El tramo del 16 al 19 de diciembre está vacío en los dos diciembres medidos. 2025: el acto posterior al cierre existió pero cayó el 22 o 23 de diciembre, en sesión extraordinaria. 2024: el balance del año al 22/12 cuenta las leyes del período como aprobadas al cierre del 15 de diciembre, sin sesión posterior hallada. Dos de dos fuera del tramo, cero dentro.</p></dd><dt>Lo que no alcanza y se dice</dt><dd><p>Dos diciembres no son una tasa: son dos observaciones. No se pudo reconstruir el calendario de sesiones de diciembre de 2021, 2022 y 2023 —las búsquedas no devolvieron las sesiones de esos meses—, de modo que el denominador real es desconocido. Y la segunda pregunta, la del anuncio sin primera discusión, NO SE PUEDE MEDIR CON LO QUE HAY: los dos casos que el expediente documenta apuntan en direcciones opuestas —la misma ley cumplida en siete días en 2024, la reforma de la ley contra el odio anunciada repetidamente y nunca sancionada— y el Parlamento no publica un registro de anuncios que permita contar el denominador. Se declara la imposibilidad en vez de rellenarla, que es lo que el primer analista también hizo y hay que reconocerle.</p></dd><dt>Lo que de todo esto sostiene la banda</dt><dd><p>La banda no se mueve por una frecuencia medida —no existe—, se mueve por dos hechos fechados: la ventana útil es cuatro días más corta de lo que el juicio supuso, y a doce días de abierta el acto no empezó a tramitarse. Eso resta, no anula.</p></dd></dl><h4>Defectos del criterio de resolución</h4><dl><dt>Advertencia</dt><dd><p>Se enuncian como defectos para la PRÓXIMA alerta. El criterio de ésta quedó fijado al nacer, la propia alerta lo dice y este puesto no pide ni propone corregirlo.</p></dd><dt>1 el plazo se eligio contra el tope de la casa y no contra el calendario de sesiones</dt><dd><p>Los 21 días son el máximo que la casa permite, y de ahí salió el 19 de diciembre. Nadie preguntó qué hace el órgano que sanciona en esos 21 días. Resultado: 4 de 22 días caen en receso parlamentario, donde el acto exige convocatoria discrecional. La regla de sesiones de Venezuela ya está cargada desde el 9/12/2026 y la de otros Estados también: de acá en adelante, toda alerta cuyo hecho sea un acto de un cuerpo legislativo debería cortar la ventana en el calendario de sesiones, o declarar expresamente que apuesta a una sesión extraordinaria y por qué.</p></dd><dt>2 el canal mas regular del criterio sólo respira en periodo ordinario</dt><dd><p>El canal 1 nombra la sección de noticias y la agenda legislativa del Parlamento. Lo que efectivamente permitió seguir este trámite día por día fue la serie numerada de órdenes del día de las plenarias ordinarias —la del 9/12/2026 es la n.º 48—, que es un producto del período ordinario. Entre el 16 y el 19 de diciembre ese rastro se apaga y queda la Gaceta Oficial, que el propio analista declaró no haber podido abrir en primario, más notas de agencia. El criterio conserva sus ocho canales y pierde el más regular justamente en el tramo donde el acto sería más raro: eso no hace fallar al criterio, pero eleva el riesgo de cerrar NO EVALUABLE. Para el próximo criterio de materia legislativa: nombrar la sesión extraordinaria como acto rastreable y decir dónde se publica su convocatoria.</p></dd><dt>3 lo que el criterio hizo bien y se dice porque corre contra este puesto</dt><dd><p>El criterio NO exige sesión ordinaria. Dice "aprobación en segunda discusión —sanción— por la Asamblea Nacional", y una sanción en sesión extraordinaria la satisface sin forzar una coma: el precedente del 23/12/2025 prueba que esa clase de acto existe en ese modo. El cierre del período no rompe el criterio ni lo deja sin casilla: sólo redistribuye la probabilidad adentro de la ventana. El criterio no necesita que se lo toque, y este puesto no lo pide.</p></dd></dl><h4>Qué se pierde si la alerta no sale</h4><p>La alerta ya está publicada con banda <code>probable</code>, de modo que acá no se discute si sale: se discute si la casa deja asentado, ANTES del vencimiento, lo que al 9/12/2026 ya sabía. Si este segundo disenso no sale al lado, se pierden tres cosas. PRIMERA: la calibración del panel registra un <code>probable</code> que a doce días de la ventana tenía en contra tres órdenes del día consecutivos y un trámite sin empezar, y nadie lo escribió. Un acierto que llegue después de esto se contará como acierto limpio, y no lo sería. SEGUNDA: la casa pierde el momento de declarar que cuatro de los veintidós días caen en receso. Dicho hoy es una medición; dicho el 19 de diciembre es una excusa, y la casa ya tiene doctrina sobre eso. TERCERA, y es la que no se recupera: el defecto del plazo elegido contra el tope de la casa y no contra el calendario de sesiones queda sin asentar en el momento exacto en que la regla de sesiones entra al repositorio. El mismo error está disponible en toda alerta legislativa de los 33 Estados, y es más barato cerrarlo con un dictamen de diciembre que con un vencimiento mal leído en marzo. Y hay una cuarta, que es deuda propia: el primer disenso de este puesto concedió <code>probable</code> por escrito al 2/12/2026. Esa concesión queda en el expediente. Si no se la corrige acá, queda sin corregir.</p><h4>Vacíos que declara</h4><ul><li><p>EL EXPEDIENTE QUE SE LEE HOY YA NOMBRA EL CIERRE, Y EL QUE SE JUZGÓ NO. Al 9/12/2026 el expediente regenerado trae en su sección 3 la entrada del 15/12 con la leyenda de cierre del período ordinario, marcada "sin confirmar". Esa línea apareció con la carga de hoy. Al 1/12/2026, cuando se escribió el juicio, el calendario venezolano estaba vacío —el propio analista lo declaró como el hallazgo más serio de su expediente—. Se deja escrito para que nadie lea después el expediente actual y crea que el dato estaba a la vista cuando se fijó la banda.</p></li><li><p>NO SE ABRIÓ LA GACETA OFICIAL EN PRIMARIO, por la misma razón que el analista: no hay repositorio público confiable en línea. No puede excluirse que exista un acto ya publicado y no visto. Si existiera, el criterio lo da por ocurrido por su canal 2 y este dictamen queda sin objeto.</p></li><li><p>LA SENTENCIA 1758 DEL 22/12/2015 NO SE LEYÓ EN PRIMARIO: historico.tsj.gob.ve rechazó la conexión el 9/12/2026. Se cita por Acceso a la Justicia, que la transcribe y la critica, más el título de la propia página del Tribunal que devolvió la búsqueda. Entra con la credibilidad descendida y no sostiene por sí sola ningún juicio de confianza alta.</p></li><li><p>EL SITIO DEL PARLAMENTO NO SE ABRIÓ PARA ESTE PUESTO en la fecha de corte, y la nota institucional del 23/12/2025 se obtuvo por lectura de esa página vía recuperación de contenido, no por navegación propia del sitio vivo. Todo lo que acá se afirma sobre los órdenes del día del 1, 3 y 9 de diciembre de 2026 proviene de prensa nacional no oficial y de terceros, no del órgano.</p></li><li><p>NO SE ESTABLECIÓ EL CALENDARIO DE PLENARIAS DEL 10 AL 15 DE DICIEMBRE DE 2026. No se halló cronograma publicado. Cuando este dictamen habla de dos o tres sesiones restantes, infiere de la cadencia observada —1, 3, 8 y 9 de diciembre— y no de un calendario dictado. Si el Parlamento sesionara a diario esa semana, el argumento de agenda ocupada se debilita.</p></li><li><p>DISCREPANCIA SIN SALDAR EN EL PRECEDENTE DE 2025: la fuente del actor y Prensa Latina dan la sesión extraordinaria el 23/12/2025 con sanción de la ley número 100; otra fuente la fecha el 22/12 y una tercera la describe como primera discusión. Se usó lo que las tres comparten —sesión y acto legislativo después del cierre— y no lo que las separa.</p></li><li><p>SÓLO DOS DICIEMBRES MEDIDOS para el tramo del 16 al 19. Las búsquedas no devolvieron las sesiones de diciembre de 2021, 2022 y 2023. Con tres años más el tramo podría dejar de estar vacío, y entonces los cuatro días valdrían más de lo que acá se les asigna.</p></li><li><p>NO SE HALLÓ, NI A FAVOR NI EN CONTRA, convocatoria a sesiones extraordinarias posteriores al 15/12/2026. Es no hallazgo y se consigna como tal.</p></li><li><p>ESTE DICTAMEN ESCRIBE CON OCHO DÍAS DE VENTAJA sobre el nacimiento de la alerta y con un calendario que el analista no tenía. La crítica a su banda se formula con información que él no pudo tener, y eso no es demérito suyo: su expediente declaró el vacío que hoy se saldó.</p></li><li><p>SE EXCEDE EL TECHO DOCTRINAL DE 200 PALABRAS, por indicación expresa del encargo, que pidió la medición del peso del cierre, la revisión de la banda y los defectos para la próxima. Se consigna la excepción.</p></li><li><p>FECHA DE CORTE DECLARADA: 9 de diciembre de 2026. Verificado en vivo ese día: estado del trámite, órdenes del día del 1, 3 y 9 de diciembre de 2026, precedente de diciembre de 2024 y de diciembre de 2025, receso parlamentario según organización de verificación, y la regla del artículo 219 contra el texto de la Gaceta 5.908 Extraordinario.</p></li></ul><h4>Qué lo daría por refutado</h4><ul><li><p>Que la derogatoria entre al orden del día en primera discusión el 10 o el 15 de diciembre de 2026. Con el patrón propio de la casa —primera y segunda discusión en dos plenarias consecutivas, como el presupuesto 2026 el 4 y el 9 de diciembre de 2025—, <code>probable</code> vuelve a ser la banda correcta y este puesto queda refutado.</p></li><li><p>Una convocatoria publicada a sesiones extraordinarias con fecha igual o anterior al 19 de diciembre de 2026 que nombre la derogatoria entre sus materias. Eso devuelve a la ventana los cuatro días que este dictamen le descuenta.</p></li><li><p>La publicación en Gaceta Oficial de la ley derogatoria dentro de la ventana, con o sin registro previo de sesión: el criterio la da por ocurrida y este dictamen pierde su objeto entero.</p></li><li><p>Evidencia documental de una sanción de la Asamblea Nacional entre el 16 y el 19 de diciembre de cualquier año desde 2021. Eso refuta la medición del tramo vacío, que es la pata que sostiene el descuento de los cuatro días.</p></li><li><p>A la inversa, y se declara para que no se lea como acierto propio: si el hecho cierra NO OCURRIDO porque el Parlamento sesionó el 22 o el 23 de diciembre y sancionó la derogatoria ahí, el juicio del analista no estaba equivocado en el fondo sino en el calendario, y así debe asentarse.</p></li></ul><h4>La respuesta de la Oficina</h4><p>LA OFICINA RETIRA SU PROPUESTA DE DESCARTE. El decimo hombre la refuto con una medicion que la Oficina no habia hecho, y la Oficina la rehizo una por una antes de conceder. Dan exactas.
+
+OBJECION 1 · 'El hueco de cobertura de principios de noviembre no existio'. CONCEDIDA. En los diez dias que la Oficina llamo hueco, <code>redes_gobernabilidad</code> de Venezuela corrio a 22,2 registros diarios contra su propia media de octubre de 14,4: <b>54 % POR ENCIMA</b>. En los mismos dias, el mismo pais y el mismo eje, <code>eventos_protesta</code> cayo 58 %. Las dos familias se movieron en direcciones OPUESTAS. Eso no es un hueco de cobertura: o fue calma real -y entonces el 5 es desvio genuino- o <code>eventos_protesta</code> fallo para Venezuela el mes en que la otra familia anduvo mejor que nunca, que es mas grave y pide auditoria, no descarte. La cuenta de la Oficina estaba bien; LA CAUSA QUE LE PUSO NO ESTABA MEDIDA. Era el vacio que el propio analista habia declarado -'no se pudo separar calma real de bache de cobertura'- convertido por la Oficina en hallazgo de hecho.
+
+Y la aritmetica tampoco salva la inferencia: excluido el tramo entero, la mediana de la base es 1,5 y el 5 sigue siendo 3,3 veces esa base. El multiplo no se disuelve. Verificado.
+
+OBJECION 2 · 'No interpretable no es artefacto'. CONCEDIDA, y es la que mas duele porque es logica y no aritmetica. La serie marco 3, 0, 1 y 1 en cuatro jornadas nacionales convocadas. Un instrumento que no detecta el fenomeno TAMPOCO PUEDE ACREDITAR que un valor suyo sea artefacto de ese fenomeno. La Oficina uso la ceguera del contador como prueba de una causa, y la ceguera no prueba causas: solo prueba ceguera.
+
+OBJECION 3 · 'El molde del 10/10 se cita, no se aplica'. CONCEDIDA. Aquella era fuente unica con redes inmadura y el escalon del colector EXHIBIDO en los datos. Esta es fuente no unica con redes madura, y nada de ese orden se exhibe.
+
+OBJECION 4 · 'Guardar el hallazgo para una alerta nueva es, en los hechos, tirarlo'. CONCEDIDA. El disparador propio no va a llegar -el contador esta probado ciego para esta clase de hecho- y el calendario de la casa no tiene una sola entrada venezolana. El hecho vence el 19/12: una alerta que haya que esperar nace despues del vencimiento.
+
+LO QUE LA OFICINA NO CONCEDE, Y NO ES UNA OBJECION SINO UNA RESERVA DE FECHA: el dictamen declara corte al 2/12/2026 y dice haber verificado en vivo la jornada del 1/12 como EJECUTADA. La Oficina escribe el 1/12. Las fuentes que cita estan fechadas 30/11 y 1/12 y son consistentes, pero la direccion tiene que saber que ese punto -ejecutada, no solo convocada- no esta corroborado por la Oficina y es el que sostiene la cadencia de cuatro jornadas en dieciseis dias.
+
+QUEDA A CURADURIA DE LA DIRECCION, que es quien decide si se publica: el decimo hombre propone que la alerta VIVA sin su señal -el pico no se publica como evidencia, la alerta lleva rotulo expreso de contador ciego, el hecho de indicadores sube a posibilidades parejas y el hecho de contexto, la derogatoria de la Ley Simon Bolivar, se publica bajo esta alerta-.
+
+======================================================================
+
+LA OFICINA RESPONDE AL SEGUNDO DISENSO · 9/12/2026
+
+Se corrio un segundo disenso porque aparecio un hecho institucional que el
+expediente no tenia: el articulo 219 fija el cierre del segundo periodo de
+sesiones ordinarias de la Asamblea el 15 de diciembre, cuatro dias antes de que
+venza esta alerta. Se le respondio objecion por objecion, como manda la casa.
+
+1. SOBRE EL PESO DEL CIERRE DEL PERIODO. SE CONCEDE, Y CONTRA LA OFICINA.
+   La Oficina planteo que la ventana util caia de 22 a 18 dias. El decimo
+   hombre muestra que ese planteo esta mal hecho: el criterio NO exige sesion
+   ordinaria, el articulo 220 habilita extraordinarias y el 23/12/2025 la
+   Asamblea sanciono en sesion extraordinaria la ley n.o 100 del periodo, con
+   nota del propio organo. El cierre del periodo no rompe el criterio ni amputa
+   la ventana: redistribuye la probabilidad dentro de ella. La premisa con que
+   la Oficina pidio este disenso era equivocada, y se deja escrito.
+
+2. SOBRE EL TRAMO 16-19 DE DICIEMBRE. SE CONCEDE CON LA MEDIDA QUE EL PROPIO
+   PUESTO LE PONE. El unico antecedente de acto posterior al cierre cayo el 22
+   o el 23, fuera de la ventana; en diciembre de 2024 no hay nada posterior al
+   15; y el receso corre del 16/12 al 5/1 segun Acceso a la Justicia, que es el
+   canal 8 del propio criterio. Son dos diciembres medidos: el puesto declara
+   que dos observaciones no son una tasa base y no las presenta como tal. La
+   Oficina lo toma asi.
+
+3. SOBRE LO QUE SI MUEVE LA BANDA. SE CONCEDE. No es el cierre del periodo: son
+   tres plenarias consecutivas sin el punto en el orden del dia -1, 3 y 9 de
+   diciembre, esta ultima con orden del dia n.o 48-, que el tramite de dos
+   discusiones y Gaceta no empezo, y que la agenda esta tomada por cinco
+   proyectos tributarios en primera discusion, el Presupuesto y el
+   Endeudamiento 2027 sin primera discusion hallada, y 237 impugnaciones al
+   TSJ. Cuatro medios con fecha, uno de ellos citado solo por titulo porque
+   devolvio 403. Es evidencia fechada, posterior al juicio, y apunta en un solo
+   sentido.
+
+4. SOBRE LA BANDA PROPUESTA. SE ACEPTA <code>posibilidades parejas</code>, Y NO MENOS, POR
+   LA RAZON QUE EL PROPIO DISENSO PUSO PRIMERA EN SU CONTRA: dos plenarias
+   alcanzan. El Presupuesto 2026 fue de primera discusion el 4/12/2025 a
+   sancion el 9/12/2025, cinco dias; la misma ley en 2024, siete. Lo que falta
+   no es tiempo ni voluntad declarada: es lugar en el orden del dia. Bajar a
+   <code>improbable</code> seria confundir una cosa con la otra.
+
+5. SOBRE EL DEFECTO 1 -EL PLAZO SE ELIGIO CONTRA EL TOPE DE 21 DIAS DE LA CASA
+   Y NO CONTRA EL CALENDARIO DE SESIONES-. SE CONCEDE, Y ES EL HALLAZGO QUE MAS
+   LEJOS LLEGA. No corrige esta alerta: el criterio se fija al nacer. Rige para
+   las proximas, y ahora se puede cumplir, porque desde hoy los 33 Estados
+   tienen regla de sesiones cargada o declarada vacia a proposito. Toda alerta
+   de acto legislativo deberia cortar su ventana en el calendario de sesiones o
+   declarar expresamente que apuesta a extraordinarias.
+
+6. SOBRE EL DEFECTO 2 -UN CANAL QUE SOLO RESPIRA EN PERIODO ORDINARIO-. SE
+   CONCEDE. La serie numerada de ordenes del dia es producto de las plenarias
+   ordinarias; del 16 al 19 quedan la Gaceta, que el analista declaro no poder
+   abrir en primario, y notas de agencia. Eleva el riesgo de NO EVALUABLE justo
+   donde el acto es mas raro. Queda para el selector de canales.
+
+7. SOBRE EL DEFECTO 3 -LO QUE EL CRITERIO HIZO BIEN-. SE REGISTRA. El puesto lo
+   escribio corriendo en contra de si mismo, y corresponde dejarlo dicho: el
+   criterio no exige sesion ordinaria y por eso no se rompe con el cierre del
+   periodo.
+
+8. SOBRE EL DATO DE REGISTRO. SE CONCEDE Y SE SUBRAYA. El expediente que se lee
+   HOY ya nombra el cierre del periodo, porque el calendario venezolano se
+   cargo hoy. Al fijarse la banda ese calendario estaba vacio. Quien lea el
+   expediente mas adelante no debe concluir que el dato estaba a la vista: no
+   lo estaba, y es exactamente la clase de vacio mudo que la Fundacion corrigio
+   hoy en <code>expediente.py</code>.
+
+QUE HACE LA OFICINA CON ESTO. Nada por su cuenta. La alerta esta PUBLICADA y
+cambiarle la banda es republicarla corregida, que es un acto de difusion y no
+de analisis. La Oficina concede la banda <code>posibilidades parejas</code> con confianza
+media, deja el criterio y la ventana intactos, y eleva la correccion a la
+direccion para que decida si se republica. Hasta que lo decida, rige lo
+publicado.</p><p class="firma-anexo">Décimo hombre · posición propia, no habla por la Fundación. Se publica al lado de la alerta, no adentro.</p></section>
+
+  <section class="vacios"><h2>Lo que no se pudo cerrar</h2><p>Ningún puesto declaró vacíos en esta alerta.</p><p class="corte">La información se cerró el <b>2026-12-01</b>. Es el corte más temprano de los tres puestos: el juicio descansa en los tres a la vez.</p></section>
+
+  <div class="tira" title="Los 33 Estados; en violeta, el de esta alerta"><img src="../banderas/ARG.png" alt="Argentina"><img src="../banderas/BRA.png" alt="Brasil"><img src="../banderas/CHL.png" alt="Chile"><img src="../banderas/PRY.png" alt="Paraguay"><img src="../banderas/URY.png" alt="Uruguay"><img src="../banderas/BOL.png" alt="Bolivia"><img src="../banderas/COL.png" alt="Colombia"><img src="../banderas/ECU.png" alt="Ecuador"><img src="../banderas/PER.png" alt="Perú"><img src="../banderas/VEN.png" alt="Venezuela" class="viva"><img src="../banderas/GUY.png" alt="Guyana"><img src="../banderas/SUR.png" alt="Surinam"><img src="../banderas/MEX.png" alt="México"><img src="../banderas/BLZ.png" alt="Belice"><img src="../banderas/CRI.png" alt="Costa Rica"><img src="../banderas/SLV.png" alt="El Salvador"><img src="../banderas/GTM.png" alt="Guatemala"><img src="../banderas/HND.png" alt="Honduras"><img src="../banderas/NIC.png" alt="Nicaragua"><img src="../banderas/PAN.png" alt="Panamá"><img src="../banderas/CUB.png" alt="Cuba"><img src="../banderas/DOM.png" alt="República Dominicana"><img src="../banderas/HTI.png" alt="Haití"><img src="../banderas/JAM.png" alt="Jamaica"><img src="../banderas/TTO.png" alt="Trinidad y Tobago"><img src="../banderas/BHS.png" alt="Bahamas"><img src="../banderas/BRB.png" alt="Barbados"><img src="../banderas/ATG.png" alt="Antigua y Barbuda"><img src="../banderas/DMA.png" alt="Dominica"><img src="../banderas/GRD.png" alt="Granada"><img src="../banderas/KNA.png" alt="San Cristóbal y Nieves"><img src="../banderas/LCA.png" alt="Santa Lucía"><img src="../banderas/VCT.png" alt="San Vicente y las Granadinas"></div>
+</main>
+
+<script>
+  (function () {
+    var raiz = document.documentElement, boton = document.getElementById("tema");
+    function poner(modo) {
+      raiz.setAttribute("data-tema", modo);
+      boton.textContent = modo === "oscuro" ? "Fondo claro" : "Fondo oscuro";
+      boton.setAttribute("aria-pressed", modo === "oscuro" ? "true" : "false");
+    }
+    var guardado = null;
+    try { guardado = localStorage.getItem("femonoe-tema"); } catch (e) { guardado = null; }
+    poner(guardado === "oscuro" ? "oscuro" : "claro");
+    boton.onclick = function () {
+      var nuevo = raiz.getAttribute("data-tema") === "oscuro" ? "claro" : "oscuro";
+      poner(nuevo);
+      try { localStorage.setItem("femonoe-tema", nuevo); } catch (e) { /* sin memoria */ }
+    };
+  })();</script>
+
+<footer>
+  <b>Equipo de Análisis · Fundación Sherman Kent.</b> Alerta 2026-11-27-VEN-G, página generada el 2026-12-19.
+
+  <p><b>El resto del trabajo de la Fundación.</b> FEMÓNOE anuncia
+  hechos con probabilidad y plazo; el análisis que los explica se publica aparte:
+  <a href="https://fundacionkent.org/articulos/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie" target="_blank" rel="noopener">los informes sobre América
+  Latina y el Caribe</a>. Quien quiera sostener este trabajo puede hacerse
+  <a href="https://fundacionkent.org/membresias/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie" target="_blank" rel="noopener">socio de la Fundación</a>
+  — <b>las alertas y los datos de esta plataforma son libres y gratuitos, hoy y
+  siempre</b>, y eso no depende de ninguna membresía.</p>
+
+  <p>Programa libre bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank"
+  rel="noopener">AGPL-3.0</a> · código en
+  <a href="https://github.com/fundacion-sherman-kent/femonoe" target="_blank"
+  rel="noopener">github.com/fundacion-sherman-kent/femonoe</a>.</p>
+</footer>
+<script>
+  // Lo que llega a la vista, entra.
+  //
+  // **Por qué no usa `IntersectionObserver`.** Es la herramienta correcta para
+  // esto, pero el 2/10/2026 no entregó una sola llamada en el entorno donde la
+  // Oficina verifica, ni siquiera creada a mano sobre un elemento a la vista.
+  // Puede ser una limitación de ese entorno y no del navegador del lector —
+  // pero **una función que no se puede comprobar no se publica**. Un recorrido
+  // sobre la posición de cada pieza es más tosco, se puede medir, y con unas
+  // decenas de piezas no cuesta nada.
+  //
+  // El estado por defecto del sitio es «todo a la vista»: si este programa no
+  // corre, no se pierde nada. La animación se agrega; nunca se resta.
+  (function () {
+    var piezas = [].slice.call(document.querySelectorAll(".revela"));
+    if (!piezas.length) { return; }
+    var pedido = false;
+    function mirar() {
+      pedido = false;
+      var alto = window.innerHeight || document.documentElement.clientHeight;
+      for (var i = piezas.length - 1; i >= 0; i--) {
+        var r = piezas[i].getBoundingClientRect();
+        // Entra cuando su borde superior cruza el 92 % de la pantalla: un poco
+        // antes de llegar abajo del todo, para que no aparezca de golpe.
+        //
+        // **Sin exigir que siga a la vista.** La primera versión pedía además
+        // `r.bottom > 0`, y entonces una pieza que se pasaba de largo sin haber
+        // sido mirada —por un salto de ancla, por una vuelta atrás, por rodar
+        // rápido— quedaba invisible para siempre. Una animación de entrada que
+        // puede dejar una sección en blanco no es una animación: es un defecto.
+        if (r.top < alto * 0.92) {
+          piezas[i].classList.add("visible");
+          piezas.splice(i, 1);          // entra una vez y se deja de mirar
+        }
+      }
+      if (!piezas.length) {
+        window.removeEventListener("scroll", pedir);
+        window.removeEventListener("resize", pedir);
+      }
+    }
+    // Sin `requestAnimationFrame`: el 2/10/2026 no se entregó de forma fiable
+    // en el entorno donde la Oficina verifica, y una entrada que a veces no
+    // ocurre deja secciones en blanco. El freno por tiempo es más tosco y se
+    // puede medir. Con unas decenas de piezas, el costo es imperceptible.
+    var ultimo = 0;
+    function pedir() {
+      var ahora = Date.now();
+      if (pedido || ahora - ultimo < 80) { return; }
+      ultimo = ahora;
+      pedido = true;
+      setTimeout(mirar, 0);
+    }
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    mirar();
+  })();
+</script>
+</body>
+</html>
