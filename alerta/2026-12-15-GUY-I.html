@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Medicion. Es la MISMA etiqueta de la Fundacion que ya usa SIWA: una sola
+     propiedad y un solo flujo para las tres plataformas, que se separan despues
+     por nombre de host. Si la propiedad cambia, se cambia SOLO esta linea.
+     * anonymize_ip: la IP del visitante se recorta antes de guardarse.
+     * linker.domains nombra los CUATRO dominios de la casa. Sin eso, un salto
+       entre plataformas crea un usuario nuevo y una sesion nueva, y el dato de
+       que las plataformas se alimentan entre si no se podria demostrar.
+     * El evento de entrada NO se dispara aca. La casa lo crea del lado de
+       Analytics, como `siwa_entrada`, a partir de page_view y la direccion.
+     * PENDIENTE DE LA DIRECCION: esto instala cookies de medicion; corresponde
+       el aviso de privacidad y el consentimiento (Ley 25.326). -->
+<script>
+  window.FEMONOE_GA = "G-L9ZDDH81GB";
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L9ZDDH81GB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', window.FEMONOE_GA, {
+    anonymize_ip: true,
+    linker: { domains: ['fundacionkent.org', 'siwa.fundacionkent.org',
+                        'femonoe.fundacionkent.org', 'ysyry.fundacionkent.org'] }
+  });
+  // LIMPIA LA DIRECCION DESPUES DE QUE ANALYTICS LA LEYO.
+  //
+  // El enlace de la casa es `https://femonoe.fundacionkent.org/` y nada mas.
+  // Lo largo lo agrega Google: cuando alguien llega desde otro dominio de la
+  // Fundacion, el *linker* de Analytics pega un parametro `_gl` de unos cien
+  // caracteres. Quien copia la direccion de la barra comparte ESO, y un enlace
+  // asi parece roto o rastreador y se comparte menos.
+  //
+  // `gtag('config')` ya consumio el parametro arriba, de forma sincronica, asi
+  // que sacarlo de la barra no rompe la medicion entre dominios: la sesion ya
+  // quedo unida. Se saca SOLO `_gl`; los `utm_` se dejan, porque son la unica
+  // manera de saber que campana trajo a alguien.
+  try {
+    var u = new URL(window.location.href);
+    if (u.searchParams.has('_gl')) {
+      u.searchParams.delete('_gl');
+      history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+    }
+  } catch (e) { /* una barra rara no justifica romper la pagina */ }
+</script>
+<title>Guyana · entorno informativo · FEMÓNOE</title>
+<meta name="description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<!-- Cómo se ve el enlace al compartirse. La tarjeta la genera
+     `herramientas/tarjeta_redes.py` con la paleta del manual: no es un PNG
+     suelto que alguien dibujó una vez. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FEMÓNOE · Fundación Sherman Kent">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Guyana · entorno informativo · FEMÓNOE">
+<meta property="og:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<link rel="canonical" href="https://femonoe.fundacionkent.org/alerta/2026-12-15-GUY-I.html">
+<meta property="og:url" content="https://femonoe.fundacionkent.org/alerta/2026-12-15-GUY-I.html">
+<meta property="og:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png?v=b9ab0bce">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FEMÓNOE · alerta temprana para América Latina y el Caribe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guyana · entorno informativo · FEMÓNOE">
+<meta name="twitter:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<meta name="twitter:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png?v=b9ab0bce">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../estilos.css?v=d2be2979">
+</head>
+<body>
+
+<div class="franja">
+  <div class="marca">
+    <a href="https://fundacionkent.org/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=tablero" target="_blank" rel="noopener"
+       title="Ir a la web de la Fundación Sherman Kent">
+      <img class="logo claro" src="../marca/fusk-lockup-color.svg" alt="Fundación Sherman Kent">
+      <img class="logo oscuro" src="../marca/fusk-lockup-blanco.svg" alt="Fundación Sherman Kent"></a>
+    <div class="sep"></div>
+    <a class="nombre" href="../index.html" title="Volver a la portada de FEMÓNOE">
+      <img class="icono" src="../marca/femonoe-marca.svg" alt="">
+      <div><h1>FEMÓNOE</h1><small>Alerta temprana · América Latina y el Caribe</small></div>
+    </a>
+  </div>
+  <nav class="franja-nav"><a href="../index.html">Los 33 Estados</a>
+    <a href="../horizonte.html">El horizonte</a>
+    <a href="../metodo.html">Método</a>
+    <a href="https://fundacionkent.org/articulos/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=franja" target="_blank" rel="noopener">Análisis de la región ↗</a></nav>
+  <div class="franja-derecha">
+    <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
+  </div>
+</div>
+
+<main class="dictamen">
+  <a class="volver" href="../index.html">&larr; Los 33 Estados</a>
+  <div class="sello"><span>Guyana</span> · <span>entorno informativo</span> ·
+    <b>descartada</b> · <span>2026-12-17</span></div>
+  <div class="descarte" role="note"><b>Esta alerta no se publicó: fue descartada antes de salir.</b> La descartó <b>la dirección</b> el 1 de enero de 2027. Queda en el registro porque el disenso que la frenó es parte del método, no un borrador que convenga borrar.<p>La ventana corrió en el cajón: al primero de enero quedaban seis días, la más corta de las cuatro del Caribe. Una alerta que llega tarde no avisa a nadie, y estirarle el plazo sería reescribir el criterio después de nacida.</p></div>
+  <h2>Sin juicio: el panel no propuso ningún hecho.</h2>
+  
+  <p class="resumen">Confianza sin fijar · plazo — días · <b>fuente única</b></p>
+
+  
+
+  <div class="cuerpo">
+    <div><p class="pendiente">Esta alerta no tiene fundamento publicado porque el juicio no se escribió. El motivo está arriba.</p></div>
+    <figure style="margin:0"></figure>
+  </div>
+
+  
+
+  <p class="criterio"><b>Criterio de resolución, fijado al nacer la alerta.</b>
+    <i class="pendiente">No se fijó: el juicio no se escribió, así que no hay criterio que publicar.</i></p>
+
+  
+
+  <p class="disenso falta">Sin dictamen del décimo hombre: esta alerta no puede publicarse.</p>
+
+  <section class="vacios"><h2>Lo que no se pudo cerrar</h2><p class="referencia">Un juicio sin sus brechas declaradas no se publica. Éstas son las de esta alerta, con el puesto que las declaró — no es lo mismo que el vacío lo diga quien sostiene el juicio o quien lo impugna.</p><ul><li>No hay tasa base condicionada: es el primer cruce del umbral conjunto en 491 días de registro guyanés, y con un solo caso no se mide ninguna proporción. Se declara en lugar de estimarse.<span class="quien">lo declaró el analista de indicadores</span></li><li>No se pudo nombrar la causa del episodio de enrutamiento. Dos búsquedas abiertas el 23 de diciembre de 2026 —una por cortes de internet en Guyana en diciembre, otra por un evento de enrutamiento caribeño del 14 de diciembre— no devolvieron informe técnico ni de prensa. Que haya un instrumento en común está acreditado por la sincronía y por la medición única; CUÁL instrumento —un tránsito compartido, un recolector de rutas, un cambio de método de la fuente— no se pudo establecer, y no se afirma.<span class="quien">lo declaró el analista de indicadores</span></li><li>La casa no tiene medido el atraso con que el registro de tráfico independiente publica sus anotaciones: su propio archivo declara la línea de base sin construir. La anotación de un corte ocurrido al final de la ventana llegaría después del día de resolver, y por eso el criterio no descansa en ese canal solo.<span class="quien">lo declaró el analista de indicadores</span></li><li>El archivo de prensa de la casa cubre a Guyana desde el 21 de septiembre de 2026. Las ventanas comparables anteriores a esa fecha se pudieron probar contra el registro de tráfico, pero no contra la prensa.<span class="quien">lo declaró el analista de indicadores</span></li><li>Una ausencia no es un cero. Que ni el registro de tráfico ni la prensa publiquen nada no prueba que no haya habido interrupción: prueba que nadie la reconoció. El hecho anunciado es, por eso, el reconocimiento público y no la interrupción en sí.<span class="quien">lo declaró el analista de indicadores</span></li><li>El eje de la alerta es el entorno informativo, y la lectura del instrumento no dice nada sobre intención. Ningún elemento de este expediente sostiene ni refuta una restricción deliberada: la medición que disparó la señal no distingue causa, y así se cita.<span class="quien">lo declaró el analista de indicadores</span></li><li>La sostenida que completa el umbral es una sola alerta de una sola medición, y la regla de la casa cuenta como sostenida la crítica que no registra recuperación. No se pudo verificar si esa crítica se cerró con una recuperación tardía o si nunca se emparejó.<span class="quien">lo declaró el analista de indicadores</span></li><li>El expediente llegó sin el apartado de serie medida y con la mediana informada como vacía, y sin apartado de prensa: los tres titulares que trae están bajo mensajes de redes, sin emisor acreditado, y ninguno toca el eje. La serie, la sincronía regional y la prensa se reconstruyeron para este juicio desde los archivos de la casa.<span class="quien">lo declaró el analista de indicadores</span></li><li>FALLA DEL CALENDARIO, Y VA PRIMERO PORQUE ES LA CUARTA VEZ QUE SE PAGA. El apartado 3 del expediente afirma que no hay fechas en más o menos sesenta días y lo apoya en que este Estado no tiene regla de sesiones a propósito, lo cual es cierto como regla y falso como conclusión: calendario.json no tiene una sola entrada de Guyana y calendario_base.json sólo trae el nodo de períodos vacío. Faltaban, y se proponen para carga, al menos cuatro nodos, los tres primeros dentro de la ventana de esta alerta: (1) 7 de diciembre de 2026, vencimiento del período legal en que debían celebrarse las elecciones de gobierno local, que corría desde el 1 de noviembre de 2026 por la Local Authorities (Elections) Act, dato tomado de la orden de postergación y de prensa regional, pendiente de cotejo con el texto de la ley; (2) 15 de diciembre de 2026, Orden N.º 206 de 2026 sobre reclamos y objeciones del registro nacional y aviso de publicación de la lista preliminar de electores, con apertura del ejercicio en los primeros días de enero por cadencia del propio Estado -2 de enero en 2024, del 5 al 22 de enero en 2026-, que es el nodo que ordena todo este juicio; (3) 17 de diciembre de 2026, publicación en Gaceta Extraordinaria de la Orden N.º 207 de 2026, postergación sine die de las elecciones de gobierno local; (4) presentación del presupuesto nacional, en enero, sin plazo en días por el artículo 171(2) de la Constitución, que ya figura como regla y no como fecha en calendario_base.json. Este juicio se escribió contra un calendario vacío para Guyana y el nodo que lo sostiene se halló leyendo la Gaceta en vivo, no por el instrumento de la casa.<span class="quien">lo declaró el analista de contexto</span></li><li>LA FAMILIA QUE DISTINGUIRÍA BLOQUEO DE CORTE NO TIENE DATO EN LA VENTANA. La serie de mediciones de la plataforma de medición distribuida se corta el 15 de noviembre de 2026 y no registra nada en los treinta y ocho días siguientes, de modo que no hay medición capaz de separar un bloqueo de una interrupción en el tramo del 13 al 16 de diciembre de 2026. Y su último tramo con dato queda sin explicar y se declara en lugar de taparse: entre el 8 y el 14 de noviembre de 2026 las anomalías saltan a valores de entre quince y ciento cuarenta y siete sobre volúmenes de trescientas a novecientas mediciones -una tasa de entre el siete y el veintiuno por ciento, contra el dos o tres por ciento de noviembre de 2025-, con los confirmados en cero todo el período. No se estableció la causa y no se usa para sostener nada de este juicio.<span class="quien">lo declaró el analista de contexto</span></li><li>NO SE ABRIÓ EL TEXTO DE LAS ÓRDENES. De la Orden N.º 206 de 2026, de la Orden N.º 207 de 2026 y del aviso de publicación de la lista preliminar se leyó la ficha de la portada de la Gaceta Oficial electrónica con su título y su fecha, más la síntesis de prensa regional; el listado https://officialegazette.gov.gy/publications no devolvió contenido a la herramienta de este puesto, por render dinámico. En particular NO quedó establecida la fecha de apertura ni la de cierre del ejercicio de reclamos y objeciones de este ciclo: se infirió de la cadencia de los ciclos anteriores, y una inferencia no es un dato.<span class="quien">lo declaró el analista de contexto</span></li><li>EL CANAL PROPIO DEL REGULADOR SECTORIAL NO SE PUDO ABRIR, y es el vacío de mayor consecuencia para el inciso (i) del criterio. El sitio de la Oficina del Primer Ministro, que es donde está la cartera de telecomunicaciones, devuelve error 500 del servidor, y la dirección que se probó para el organismo de telecomunicaciones no resuelve desde este puesto. Por eso el criterio no los nombra. Tampoco se verificó en norma primaria qué órgano concentra hoy la competencia de ordenar una suspensión de acceso ni con qué artículo, de modo que no está establecido que un acto de esa clase deba pasar por la Gaceta: podría cursarse como instrucción a un prestador y no publicarse, y en ese caso el criterio lo vería sólo si la prensa lo levanta.<span class="quien">lo declaró el analista de contexto</span></li><li>LA IDENTIDAD DE LA SEÑAL ENTRE ESTADOS SE MIDIÓ SOBRE LAS SERIES DE LA CASA Y NO SOBRE EL TABLERO DE ORIGEN. No se abrió la ficha de alertas del observatorio de conectividad para ver qué entidad -red, proveedor o región- disparó cada alerta, así que no quedó establecido si el solapamiento entre una docena de Estados es un artefacto del colector de la casa, un artefacto del propio observatorio o un evento real de un proveedor regional. La afirmación que sí queda firme, y basta para el juicio, es que ningún acto del Estado guyanés produce recuentos idénticos en el Caribe oriental.<span class="quien">lo declaró el analista de contexto</span></li><li>NO SE HALLÓ COBERTURA GUYANESA DE UN CORTE NACIONAL ENTRE EL 13 Y EL 16 DE DICIEMBRE DE 2026, y eso no prueba que no haya ocurrido. Se consigna como dato de peso y no como cero: la prensa guyanesa es abundante, de emisores enfrentados entre sí y cubre de rutina cortes de barrio, de modo que el silencio pesa más que en un Estado de prensa restringida. Sigue siendo una ausencia.<span class="quien">lo declaró el analista de contexto</span></li><li>LA PISTA DE INFRAESTRUCTURA ENTRA MARCADA. El contrato de quince millones trescientos cincuenta mil dólares para subestaciones y un nuevo tendido del río Demerara, fechado el 10 de diciembre de 2026, proviene del apartado 5 del expediente, que no es prensa sino mensajes de cuentas del país sin emisor acreditado. No se verificó en canal propio de la empresa eléctrica ni en un segundo emisor, entra con la credibilidad descendida y no sostiene el juicio: sólo acompaña la lectura de infraestructura.<span class="quien">lo declaró el analista de contexto</span></li><li>LAS NOTAS DE PRENSA CITADAS SE RECUPERARON POR BUSCADOR Y NO TODAS SE ABRIERON UNA POR UNA. De varias se tomaron el título, la fecha y el pasaje devuelto por el buscador, no el cuerpo completo. Queda dicho porque baja la calificación de esos apoyos, y afecta sobre todo a las cuatro ventanas antiguas de la prueba del criterio y a la fecha de la última sesión del órgano electoral, que aparece como 7 o como 17 de septiembre de 2025 según la pieza que se lea; lo que no está en discusión, porque lo afirma el propio órgano, es que desde septiembre de 2025 no sesiona.<span class="quien">lo declaró el analista de contexto</span></li><li>TRIANGULACIÓN, COMO QUEDÓ: hay fuente del actor -la Gaceta Oficial electrónica y el Guyana Chronicle-, hay prensa nacional de emisores distintos y enfrentados -Kaieteur News, Stabroek News, Demerara Waves- y hay fuente de terceros -The Carter Center, Caribbean National Weekly y Rio Times-. No se consultó fuente en lengua distinta del inglés y del español, y no se buscó la posición de la Comunidad del Caribe ni de la Organización de los Estados Americanos sobre el impasse del órgano electoral, que es la que convertiría el frente en regional.<span class="quien">lo declaró el analista de contexto</span></li><li>EL SITIO DEL ÓRGANO ELECTORAL NO ABRE EN SU RAÍZ: gecom.org.gy devuelve 404 en la portada, aunque sirve archivos en rutas internas. Por eso no figura entre los canales del criterio, pese a ser el emisor natural de los avisos de reclamos y objeciones; si la Oficina lo incorpora, debe hacerlo con una ruta que responda y no con el dominio pelado.<span class="quien">lo declaró el analista de contexto</span></li><li>LA VENTANA ARRANCA EL 17 DE DICIEMBRE DE 2026 Y ESTE JUICIO SE ESCRIBIÓ EL 23, así que seis de los veintiún días ya estaban cumplidos al escribirlo. Se declara porque reduce la incertidumbre del juicio de un modo que la banda no muestra: ese tramo ya está leído en la Gaceta y no contiene el acto anunciado.<span class="quien">lo declaró el analista de contexto</span></li></ul></section>
+
+  <div class="tira" title="Los 33 Estados; en violeta, el de esta alerta"><img src="../banderas/ARG.png" alt="Argentina"><img src="../banderas/BRA.png" alt="Brasil"><img src="../banderas/CHL.png" alt="Chile"><img src="../banderas/PRY.png" alt="Paraguay"><img src="../banderas/URY.png" alt="Uruguay"><img src="../banderas/BOL.png" alt="Bolivia"><img src="../banderas/COL.png" alt="Colombia"><img src="../banderas/ECU.png" alt="Ecuador"><img src="../banderas/PER.png" alt="Perú"><img src="../banderas/VEN.png" alt="Venezuela"><img src="../banderas/GUY.png" alt="Guyana" class="viva"><img src="../banderas/SUR.png" alt="Surinam"><img src="../banderas/MEX.png" alt="México"><img src="../banderas/BLZ.png" alt="Belice"><img src="../banderas/CRI.png" alt="Costa Rica"><img src="../banderas/SLV.png" alt="El Salvador"><img src="../banderas/GTM.png" alt="Guatemala"><img src="../banderas/HND.png" alt="Honduras"><img src="../banderas/NIC.png" alt="Nicaragua"><img src="../banderas/PAN.png" alt="Panamá"><img src="../banderas/CUB.png" alt="Cuba"><img src="../banderas/DOM.png" alt="República Dominicana"><img src="../banderas/HTI.png" alt="Haití"><img src="../banderas/JAM.png" alt="Jamaica"><img src="../banderas/TTO.png" alt="Trinidad y Tobago"><img src="../banderas/BHS.png" alt="Bahamas"><img src="../banderas/BRB.png" alt="Barbados"><img src="../banderas/ATG.png" alt="Antigua y Barbuda"><img src="../banderas/DMA.png" alt="Dominica"><img src="../banderas/GRD.png" alt="Granada"><img src="../banderas/KNA.png" alt="San Cristóbal y Nieves"><img src="../banderas/LCA.png" alt="Santa Lucía"><img src="../banderas/VCT.png" alt="San Vicente y las Granadinas"></div>
+</main>
+
+<script>
+  (function () {
+    var raiz = document.documentElement, boton = document.getElementById("tema");
+    function poner(modo) {
+      raiz.setAttribute("data-tema", modo);
+      boton.textContent = modo === "oscuro" ? "Fondo claro" : "Fondo oscuro";
+      boton.setAttribute("aria-pressed", modo === "oscuro" ? "true" : "false");
+    }
+    var guardado = null;
+    try { guardado = localStorage.getItem("femonoe-tema"); } catch (e) { guardado = null; }
+    poner(guardado === "oscuro" ? "oscuro" : "claro");
+    boton.onclick = function () {
+      var nuevo = raiz.getAttribute("data-tema") === "oscuro" ? "claro" : "oscuro";
+      poner(nuevo);
+      try { localStorage.setItem("femonoe-tema", nuevo); } catch (e) { /* sin memoria */ }
+    };
+  })();</script>
+
+<footer>
+  <b>Equipo de Análisis · Fundación Sherman Kent.</b> Alerta 2026-12-15-GUY-I, página generada el 2027-01-02.
+
+  <p><b>El resto del trabajo de la Fundación.</b> FEMÓNOE anuncia
+  hechos con probabilidad y plazo; el análisis que los explica se publica aparte:
+  <a href="https://fundacionkent.org/articulos/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie" target="_blank" rel="noopener">los informes sobre América
+  Latina y el Caribe</a>. Quien quiera sostener este trabajo puede hacerse
+  <a href="https://fundacionkent.org/membresias/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie" target="_blank" rel="noopener">socio de la Fundación</a>
+  — <b>las alertas y los datos de esta plataforma son libres y gratuitos, hoy y
+  siempre</b>, y eso no depende de ninguna membresía.</p>
+
+  <p>Programa libre bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank"
+  rel="noopener">AGPL-3.0</a> · código en
+  <a href="https://github.com/fundacion-sherman-kent/femonoe" target="_blank"
+  rel="noopener">github.com/fundacion-sherman-kent/femonoe</a>.</p>
+</footer>
+<script>
+  // Lo que llega a la vista, entra.
+  //
+  // **Por qué no usa `IntersectionObserver`.** Es la herramienta correcta para
+  // esto, pero el 2/10/2026 no entregó una sola llamada en el entorno donde la
+  // Oficina verifica, ni siquiera creada a mano sobre un elemento a la vista.
+  // Puede ser una limitación de ese entorno y no del navegador del lector —
+  // pero **una función que no se puede comprobar no se publica**. Un recorrido
+  // sobre la posición de cada pieza es más tosco, se puede medir, y con unas
+  // decenas de piezas no cuesta nada.
+  //
+  // El estado por defecto del sitio es «todo a la vista»: si este programa no
+  // corre, no se pierde nada. La animación se agrega; nunca se resta.
+  (function () {
+    var piezas = [].slice.call(document.querySelectorAll(".revela"));
+    if (!piezas.length) { return; }
+    var pedido = false;
+    function mirar() {
+      pedido = false;
+      var alto = window.innerHeight || document.documentElement.clientHeight;
+      for (var i = piezas.length - 1; i >= 0; i--) {
+        var r = piezas[i].getBoundingClientRect();
+        // Entra cuando su borde superior cruza el 92 % de la pantalla: un poco
+        // antes de llegar abajo del todo, para que no aparezca de golpe.
+        //
+        // **Sin exigir que siga a la vista.** La primera versión pedía además
+        // `r.bottom > 0`, y entonces una pieza que se pasaba de largo sin haber
+        // sido mirada —por un salto de ancla, por una vuelta atrás, por rodar
+        // rápido— quedaba invisible para siempre. Una animación de entrada que
+        // puede dejar una sección en blanco no es una animación: es un defecto.
+        if (r.top < alto * 0.92) {
+          piezas[i].classList.add("visible");
+          piezas.splice(i, 1);          // entra una vez y se deja de mirar
+        }
+      }
+      if (!piezas.length) {
+        window.removeEventListener("scroll", pedir);
+        window.removeEventListener("resize", pedir);
+      }
+    }
+    // Sin `requestAnimationFrame`: el 2/10/2026 no se entregó de forma fiable
+    // en el entorno donde la Oficina verifica, y una entrada que a veces no
+    // ocurre deja secciones en blanco. El freno por tiempo es más tosco y se
+    // puede medir. Con unas decenas de piezas, el costo es imperceptible.
+    var ultimo = 0;
+    function pedir() {
+      var ahora = Date.now();
+      if (pedido || ahora - ultimo < 80) { return; }
+      ultimo = ahora;
+      pedido = true;
+      setTimeout(mirar, 0);
+    }
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    mirar();
+  })();
+</script>
+</body>
+</html>

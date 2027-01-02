@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Medicion. Es la MISMA etiqueta de la Fundacion que ya usa SIWA: una sola
+     propiedad y un solo flujo para las tres plataformas, que se separan despues
+     por nombre de host. Si la propiedad cambia, se cambia SOLO esta linea.
+     * anonymize_ip: la IP del visitante se recorta antes de guardarse.
+     * linker.domains nombra los CUATRO dominios de la casa. Sin eso, un salto
+       entre plataformas crea un usuario nuevo y una sesion nueva, y el dato de
+       que las plataformas se alimentan entre si no se podria demostrar.
+     * El evento de entrada NO se dispara aca. La casa lo crea del lado de
+       Analytics, como `siwa_entrada`, a partir de page_view y la direccion.
+     * PENDIENTE DE LA DIRECCION: esto instala cookies de medicion; corresponde
+       el aviso de privacidad y el consentimiento (Ley 25.326). -->
+<script>
+  window.FEMONOE_GA = "G-L9ZDDH81GB";
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L9ZDDH81GB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', window.FEMONOE_GA, {
+    anonymize_ip: true,
+    linker: { domains: ['fundacionkent.org', 'siwa.fundacionkent.org',
+                        'femonoe.fundacionkent.org', 'ysyry.fundacionkent.org'] }
+  });
+  // LIMPIA LA DIRECCION DESPUES DE QUE ANALYTICS LA LEYO.
+  //
+  // El enlace de la casa es `https://femonoe.fundacionkent.org/` y nada mas.
+  // Lo largo lo agrega Google: cuando alguien llega desde otro dominio de la
+  // Fundacion, el *linker* de Analytics pega un parametro `_gl` de unos cien
+  // caracteres. Quien copia la direccion de la barra comparte ESO, y un enlace
+  // asi parece roto o rastreador y se comparte menos.
+  //
+  // `gtag('config')` ya consumio el parametro arriba, de forma sincronica, asi
+  // que sacarlo de la barra no rompe la medicion entre dominios: la sesion ya
+  // quedo unida. Se saca SOLO `_gl`; los `utm_` se dejan, porque son la unica
+  // manera de saber que campana trajo a alguien.
+  try {
+    var u = new URL(window.location.href);
+    if (u.searchParams.has('_gl')) {
+      u.searchParams.delete('_gl');
+      history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+    }
+  } catch (e) { /* una barra rara no justifica romper la pagina */ }
+</script>
+<title>Bahamas · entorno informativo · FEMÓNOE</title>
+<meta name="description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<!-- Cómo se ve el enlace al compartirse. La tarjeta la genera
+     `herramientas/tarjeta_redes.py` con la paleta del manual: no es un PNG
+     suelto que alguien dibujó una vez. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FEMÓNOE · Fundación Sherman Kent">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Bahamas · entorno informativo · FEMÓNOE">
+<meta property="og:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<link rel="canonical" href="https://femonoe.fundacionkent.org/alerta/2026-12-15-BHS-I.html">
+<meta property="og:url" content="https://femonoe.fundacionkent.org/alerta/2026-12-15-BHS-I.html">
+<meta property="og:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png?v=b9ab0bce">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FEMÓNOE · alerta temprana para América Latina y el Caribe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bahamas · entorno informativo · FEMÓNOE">
+<meta name="twitter:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<meta name="twitter:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png?v=b9ab0bce">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../estilos.css?v=d2be2979">
+</head>
+<body>
+
+<div class="franja">
+  <div class="marca">
+    <a href="https://fundacionkent.org/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=tablero" target="_blank" rel="noopener"
+       title="Ir a la web de la Fundación Sherman Kent">
+      <img class="logo claro" src="../marca/fusk-lockup-color.svg" alt="Fundación Sherman Kent">
+      <img class="logo oscuro" src="../marca/fusk-lockup-blanco.svg" alt="Fundación Sherman Kent"></a>
+    <div class="sep"></div>
+    <a class="nombre" href="../index.html" title="Volver a la portada de FEMÓNOE">
+      <img class="icono" src="../marca/femonoe-marca.svg" alt="">
+      <div><h1>FEMÓNOE</h1><small>Alerta temprana · América Latina y el Caribe</small></div>
+    </a>
+  </div>
+  <nav class="franja-nav"><a href="../index.html">Los 33 Estados</a>
+    <a href="../horizonte.html">El horizonte</a>
+    <a href="../metodo.html">Método</a>
+    <a href="https://fundacionkent.org/articulos/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=franja" target="_blank" rel="noopener">Análisis de la región ↗</a></nav>
+  <div class="franja-derecha">
+    <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
+  </div>
+</div>
+
+<main class="dictamen">
+  <a class="volver" href="../index.html">&larr; Los 33 Estados</a>
+  <div class="sello"><span>Bahamas</span> · <span>entorno informativo</span> ·
+    <b>descartada</b> · <span>2026-12-19</span></div>
+  <div class="descarte" role="note"><b>Esta alerta no se publicó: fue descartada antes de salir.</b> La descartó <b>la dirección</b> el 1 de enero de 2027. Queda en el registro porque el disenso que la frenó es parte del método, no un borrador que convenga borrar.<p>La ventana corrió en el cajón y quedaban ocho días de veintiocho. Además, los dos analistas ciegos no miraban el mismo período: uno acotaba el corte al 13 y el 16 de diciembre, ya cerrado, y el otro lo abría el 19. Una alerta que llega tarde no avisa a nadie.</p></div>
+  <h2>Sin juicio: el panel no propuso ningún hecho.</h2>
+  
+  <p class="resumen">Confianza sin fijar · plazo — días</p>
+
+  
+
+  <div class="cuerpo">
+    <div><p class="pendiente">Esta alerta no tiene fundamento publicado porque el juicio no se escribió. El motivo está arriba.</p></div>
+    <figure style="margin:0"></figure>
+  </div>
+
+  
+
+  <p class="criterio"><b>Criterio de resolución, fijado al nacer la alerta.</b>
+    <i class="pendiente">No se fijó: el juicio no se escribió, así que no hay criterio que publicar.</i></p>
+
+  
+
+  <p class="disenso falta">Sin dictamen del décimo hombre: esta alerta no puede publicarse.</p>
+
+  <section class="vacios"><h2>Lo que no se pudo cerrar</h2><p class="referencia">Un juicio sin sus brechas declaradas no se publica. Éstas son las de esta alerta, con el puesto que las declaró — no es lo mismo que el vacío lo diga quien sostiene el juicio o quien lo impugna.</p><ul><li>1) Hay otra alerta de Bahamas por esta misma señal el día anterior, 2026-12-14, y las dos son cortes de un mismo bloque continuo de cuatro días (2026-12-13 a 2026-12-16), no dos episodios: anunciar un hecho fechado sobre una jornada suelta de ese bloque tiene poco sentido analítico, y lo correcto sería que la Oficina trate 2026-12-14 y 2026-12-15 como un solo expediente, o que los unifique con los de los otros once Estados del arco en una sola lectura regional del instrumento. 2) No se pudo establecer la causa del desplazamiento de bgp: no se accedió al detalle por colector ni por prefijo de IODA, que es donde se vería si cayó la visibilidad de un colector o si cayeron rutas reales; el expediente no lo trae y no se resolvió por fuera. 3) El expediente llegó con la sección de serie vacía y la mediana en None, así que la línea de base y la dispersión se reconstruyeron a mano desde los tres archivos de la familia; queda sin verificar por qué el armador no la midió. 4) Búsqueda en vivo, con corte al 2026-12-23: se consultó la portada del diario nacional —viva y al día, sin ninguna nota de corte de telecomunicaciones— y la página del regulador, que solo exhibe su aviso de cierre administrativo; dos búsquedas generales sobre un corte caribeño o un corte de cable submarino en esas fechas no devolvieron nada. Ausencia de hallazgo no es prueba de ausencia de hecho, y así queda rotulado. 5) El sitio del Gobierno no respondió a consulta automatizada (403), de modo que la vía oficial directa quedó sin abrir y por eso no se la nombró como resolutora. 6) Regla de dos familias: dentro de la ventana solo una fuente —la prensa nacional— está efectivamente activa, porque el regulador tiene cierre declarado durante casi toda ella; por eso la confianza es media y no alta. 7) No se halló en esta casa antecedente ni lección escrita sobre cortes medidos por bgp en Estados insulares, y no hay archivo de lecciones en este repositorio, de modo que la comparación se apoyó en el caso de Venezuela del 2026-11-27 que el propio encargo cita, por ser el mismo modo de falla de cobertura del contador.<span class="quien">lo declaró el analista de indicadores</span></li><li>NO SE ESTABLECIÓ QUÉ OCURRIÓ MATERIALMENTE EN NEW PROVIDENCE ENTRE EL 13 Y EL 16 DE DICIEMBRE DE 2026, y es el vacío de mayor consecuencia. Lo único establecido es que, al 23 de diciembre de 2026, ninguna institución bahameña y ningún medio del país indexado dejó constancia de una interrupción en esos días. No hallado no es no ocurrió: puede haber habido una degradación real que no fue noticia por ser menor o por confundirse con el racionamiento eléctrico en curso.<span class="quien">lo declaró el analista de contexto</span></li><li>LA SEÑAL ES DE FUENTE ÚNICA Y SU ÚNICO TERCERO NO ES INDEPENDIENTE. Los cinco registros del episodio provienen de IODA, y voidly.ai, que es el único tercero hallado que los repite, republica esos mismos registros y declara su propia corroboración como baja y sus etiquetas como no independientes. El registro de cortes anotados por Cloudflare que usa la casa no tiene ninguna entrada de Bahamas desde noviembre de 2025, de modo que la segunda familia de fuentes está ausente, no en desacuerdo.<span class="quien">lo declaró el analista de contexto</span></li><li>DOS DE LOS CANALES DE PRENSA QUE RESUELVEN NO SE PUDIERON LEER DESDE ESTE PUESTO. tribune242.com devolvió HTTP 429 y ewnews.com devolvió HTTP 403 al cliente automatizado el 23 de diciembre de 2026. La ausencia de cobertura en esos dos diarios se estableció por índice de buscador, que puede ir rezagado, y no por lectura de sus propios listados. El criterio queda construido para resolverse de todos modos —exige un canal oficial o corporativo O dos emisores de prensa—, y la razón es de calibración propia: de las seis alertas vencidas de la casa, dos cerraron sin evidencia por depender de un canal que no se pudo leer.<span class="quien">lo declaró el analista de contexto</span></li><li>EL SITIO DEL OPERADOR TELEFÓNICO NO ENTREGÓ TEXTO LEGIBLE. btcbahamas.com respondió sin contenido utilizable al cliente de este puesto el 23 de diciembre de 2026, y no se halló en él un listado de incidentes con fechas. Se lo designa igualmente como canal porque es el emisor natural del aviso de servicio y porque un resolutor humano puede abrirlo, pero se declara que este puesto no verificó su cadencia de publicación. Lo mismo vale para el listado de avisos de servicio del operador de cable: la dirección anterior, en rev.bs, redirige desde el 23 de diciembre de 2026 al boletín de cablebahamas.com, y la ruta de la categoría de avisos devolvió HTTP 404.<span class="quien">lo declaró el analista de contexto</span></li><li>NO SE LEYÓ EL TEXTO DE LAS OUTAGE REPORTING AND MITIGATION REGULATIONS ECS 07/2024 NI EL DE LA LICENCIA DEL OPERADOR. La existencia del deber de reportar interrupciones mayores al regulador y su exigibilidad se toman de los títulos y resúmenes de las publicaciones del propio regulador y de la cobertura de Eyewitness News sobre las multas del 16 de junio de 2026. No se estableció el plazo exacto de reporte ni si el regulador está obligado a publicar algo después de recibirlo: por eso el hecho anunciado mide la constancia pública y no el cumplimiento del deber, que no es observable.<span class="quien">lo declaró el analista de contexto</span></li><li>EL CALENDARIO DE LA CASA NO TIENE NINGÚN NODO PARA ESTE ESTADO, Y ESTA VEZ EL VACÍO ES CORRECTO Y NO UNA FALTA. Se verificó en calendario.json: no hay entradas de Bahamas. El propio expediente explica por qué —tradición parlamentaria británica, sin fechas fijas de sesiones, doce meses entre sesiones por el artículo 65(2) y disolución a los cinco años por el 66(3), con primera sesión de la legislatura en curso el 20 de mayo de 2026—, de modo que no hay elección ni vencimiento legislativo en la ventana. Se propone cargar igualmente dos nodos para BHS, porque los dos ordenan juicios sobre el eje informativo y hoy no están: (a) el cierre administrativo del regulador de servicios públicos y competencia del 21 de diciembre de 2026 al 4 de enero de 2027, leído en su portada, que es el nodo que decide esta alerta; (b) un tipo de nodo nuevo, cierre administrativo de organismo regulador, porque en el Caribe los feriados largos de fin de año suspenden la capacidad de respuesta institucional y cualquier alerta que dependa de que un organismo publique algo se resuelve por el feriado si ese nodo no está a la vista.<span class="quien">lo declaró el analista de contexto</span></li><li>NO SE ESTABLECIÓ SI HUBO EVENTO METEOROLÓGICO EN LA VENTANA. No se halló aviso del servicio meteorológico nacional ni cobertura de un frente severo sobre New Providence entre el 13 y el 16 de diciembre de 2026, y no se pudo abrir el archivo de avisos de met.gov.bs desde este puesto. La hipótesis meteorológica queda sin descartar ni confirmar; se la consigna porque el tiempo es la causa anotada en dos de las veintisiete interrupciones regionales del registro de la casa.<span class="quien">lo declaró el analista de contexto</span></li><li>NO SE ESTABLECIÓ EL ESTADO DE LOS ENLACES SUBMARINOS QUE SIRVEN A NEW PROVIDENCE. No se halló aviso de rotura, mantenimiento ni reparación de cable submarino internacional o interinsular en el período, y los antecedentes bahameños de rotura submarina que sí se establecieron —Bimini y Cat Cay— afectaron islas periféricas y no la isla capital. No se consultó ningún registro especializado de cables submarinos: queda dicho que no se hizo.<span class="quien">lo declaró el analista de contexto</span></li><li>EL APARTADO 5 DEL EXPEDIENTE NO ES PRENSA Y NO SE USÓ COMO TAL. Sus cinco entradas del 10 al 14 de diciembre de 2026 no tocan el eje: deuda pública, una competencia deportiva, un ataque informático contra organismos de otro Estado, el relevo de una embajada y un caso policial. Ninguna menciona conectividad. Eso no prueba que no hubiera corte, pero sí muestra que en los días del episodio la conversación pública del país estaba en otra parte, lo cual es consistente con una degradación que el usuario no percibió.<span class="quien">lo declaró el analista de contexto</span></li><li>SIN CALIBRACIÓN PROPIA SOBRE ESTE ESTADO. El apartado 6 del expediente sólo registra el borrador hermano del 17 de diciembre de 2026: la casa no tiene ninguna alerta vencida sobre Bahamas. La calibración disponible es global y escasa —seis alertas vencidas, tres cerradas no ocurrió, una ocurrió y dos sin evidencia—, con el dato de que la banda improbable acertó las dos veces que se usó y que las dos cerradas sin evidencia lo fueron por defecto de fuente y no de juicio.<span class="quien">lo declaró el analista de contexto</span></li><li>NO SE CONSULTÓ FUENTE EN IDIOMA DISTINTO DEL ESPAÑOL Y DEL INGLÉS. El hecho anunciado es un acto interno de un Estado anglófono y no lo exige. Queda dicho que no se hizo.<span class="quien">lo declaró el analista de contexto</span></li></ul><p class="corte">La información se cerró el <b>2026-12-23</b>. Es el corte más temprano de los tres puestos: el juicio descansa en los tres a la vez.</p></section>
+
+  <div class="tira" title="Los 33 Estados; en violeta, el de esta alerta"><img src="../banderas/ARG.png" alt="Argentina"><img src="../banderas/BRA.png" alt="Brasil"><img src="../banderas/CHL.png" alt="Chile"><img src="../banderas/PRY.png" alt="Paraguay"><img src="../banderas/URY.png" alt="Uruguay"><img src="../banderas/BOL.png" alt="Bolivia"><img src="../banderas/COL.png" alt="Colombia"><img src="../banderas/ECU.png" alt="Ecuador"><img src="../banderas/PER.png" alt="Perú"><img src="../banderas/VEN.png" alt="Venezuela"><img src="../banderas/GUY.png" alt="Guyana"><img src="../banderas/SUR.png" alt="Surinam"><img src="../banderas/MEX.png" alt="México"><img src="../banderas/BLZ.png" alt="Belice"><img src="../banderas/CRI.png" alt="Costa Rica"><img src="../banderas/SLV.png" alt="El Salvador"><img src="../banderas/GTM.png" alt="Guatemala"><img src="../banderas/HND.png" alt="Honduras"><img src="../banderas/NIC.png" alt="Nicaragua"><img src="../banderas/PAN.png" alt="Panamá"><img src="../banderas/CUB.png" alt="Cuba"><img src="../banderas/DOM.png" alt="República Dominicana"><img src="../banderas/HTI.png" alt="Haití"><img src="../banderas/JAM.png" alt="Jamaica"><img src="../banderas/TTO.png" alt="Trinidad y Tobago"><img src="../banderas/BHS.png" alt="Bahamas" class="viva"><img src="../banderas/BRB.png" alt="Barbados"><img src="../banderas/ATG.png" alt="Antigua y Barbuda"><img src="../banderas/DMA.png" alt="Dominica"><img src="../banderas/GRD.png" alt="Granada"><img src="../banderas/KNA.png" alt="San Cristóbal y Nieves"><img src="../banderas/LCA.png" alt="Santa Lucía"><img src="../banderas/VCT.png" alt="San Vicente y las Granadinas"></div>
+</main>
+
+<script>
+  (function () {
+    var raiz = document.documentElement, boton = document.getElementById("tema");
+    function poner(modo) {
+      raiz.setAttribute("data-tema", modo);
+      boton.textContent = modo === "oscuro" ? "Fondo claro" : "Fondo oscuro";
+      boton.setAttribute("aria-pressed", modo === "oscuro" ? "true" : "false");
+    }
+    var guardado = null;
+    try { guardado = localStorage.getItem("femonoe-tema"); } catch (e) { guardado = null; }
+    poner(guardado === "oscuro" ? "oscuro" : "claro");
+    boton.onclick = function () {
+      var nuevo = raiz.getAttribute("data-tema") === "oscuro" ? "claro" : "oscuro";
+      poner(nuevo);
+      try { localStorage.setItem("femonoe-tema", nuevo); } catch (e) { /* sin memoria */ }
+    };
+  })();</script>
+
+<footer>
+  <b>Equipo de Análisis · Fundación Sherman Kent.</b> Alerta 2026-12-15-BHS-I, página generada el 2027-01-02.
+
+  <p><b>El resto del trabajo de la Fundación.</b> FEMÓNOE anuncia
+  hechos con probabilidad y plazo; el análisis que los explica se publica aparte:
+  <a href="https://fundacionkent.org/articulos/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie" target="_blank" rel="noopener">los informes sobre América
+  Latina y el Caribe</a>. Quien quiera sostener este trabajo puede hacerse
+  <a href="https://fundacionkent.org/membresias/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie" target="_blank" rel="noopener">socio de la Fundación</a>
+  — <b>las alertas y los datos de esta plataforma son libres y gratuitos, hoy y
+  siempre</b>, y eso no depende de ninguna membresía.</p>
+
+  <p>Programa libre bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank"
+  rel="noopener">AGPL-3.0</a> · código en
+  <a href="https://github.com/fundacion-sherman-kent/femonoe" target="_blank"
+  rel="noopener">github.com/fundacion-sherman-kent/femonoe</a>.</p>
+</footer>
+<script>
+  // Lo que llega a la vista, entra.
+  //
+  // **Por qué no usa `IntersectionObserver`.** Es la herramienta correcta para
+  // esto, pero el 2/10/2026 no entregó una sola llamada en el entorno donde la
+  // Oficina verifica, ni siquiera creada a mano sobre un elemento a la vista.
+  // Puede ser una limitación de ese entorno y no del navegador del lector —
+  // pero **una función que no se puede comprobar no se publica**. Un recorrido
+  // sobre la posición de cada pieza es más tosco, se puede medir, y con unas
+  // decenas de piezas no cuesta nada.
+  //
+  // El estado por defecto del sitio es «todo a la vista»: si este programa no
+  // corre, no se pierde nada. La animación se agrega; nunca se resta.
+  (function () {
+    var piezas = [].slice.call(document.querySelectorAll(".revela"));
+    if (!piezas.length) { return; }
+    var pedido = false;
+    function mirar() {
+      pedido = false;
+      var alto = window.innerHeight || document.documentElement.clientHeight;
+      for (var i = piezas.length - 1; i >= 0; i--) {
+        var r = piezas[i].getBoundingClientRect();
+        // Entra cuando su borde superior cruza el 92 % de la pantalla: un poco
+        // antes de llegar abajo del todo, para que no aparezca de golpe.
+        //
+        // **Sin exigir que siga a la vista.** La primera versión pedía además
+        // `r.bottom > 0`, y entonces una pieza que se pasaba de largo sin haber
+        // sido mirada —por un salto de ancla, por una vuelta atrás, por rodar
+        // rápido— quedaba invisible para siempre. Una animación de entrada que
+        // puede dejar una sección en blanco no es una animación: es un defecto.
+        if (r.top < alto * 0.92) {
+          piezas[i].classList.add("visible");
+          piezas.splice(i, 1);          // entra una vez y se deja de mirar
+        }
+      }
+      if (!piezas.length) {
+        window.removeEventListener("scroll", pedir);
+        window.removeEventListener("resize", pedir);
+      }
+    }
+    // Sin `requestAnimationFrame`: el 2/10/2026 no se entregó de forma fiable
+    // en el entorno donde la Oficina verifica, y una entrada que a veces no
+    // ocurre deja secciones en blanco. El freno por tiempo es más tosco y se
+    // puede medir. Con unas decenas de piezas, el costo es imperceptible.
+    var ultimo = 0;
+    function pedir() {
+      var ahora = Date.now();
+      if (pedido || ahora - ultimo < 80) { return; }
+      ultimo = ahora;
+      pedido = true;
+      setTimeout(mirar, 0);
+    }
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    mirar();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Medicion. Es la MISMA etiqueta de la Fundacion que ya usa SIWA: una sola
+     propiedad y un solo flujo para las tres plataformas, que se separan despues
+     por nombre de host. Si la propiedad cambia, se cambia SOLO esta linea.
+     * anonymize_ip: la IP del visitante se recorta antes de guardarse.
+     * linker.domains nombra los CUATRO dominios de la casa. Sin eso, un salto
+       entre plataformas crea un usuario nuevo y una sesion nueva, y el dato de
+       que las plataformas se alimentan entre si no se podria demostrar.
+     * El evento de entrada NO se dispara aca. La casa lo crea del lado de
+       Analytics, como `siwa_entrada`, a partir de page_view y la direccion.
+     * PENDIENTE DE LA DIRECCION: esto instala cookies de medicion; corresponde
+       el aviso de privacidad y el consentimiento (Ley 25.326). -->
+<script>
+  window.FEMONOE_GA = "G-L9ZDDH81GB";
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L9ZDDH81GB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', window.FEMONOE_GA, {
+    anonymize_ip: true,
+    linker: { domains: ['fundacionkent.org', 'siwa.fundacionkent.org',
+                        'femonoe.fundacionkent.org', 'ysyry.fundacionkent.org'] }
+  });
+  // LIMPIA LA DIRECCION DESPUES DE QUE ANALYTICS LA LEYO.
+  //
+  // El enlace de la casa es `https://femonoe.fundacionkent.org/` y nada mas.
+  // Lo largo lo agrega Google: cuando alguien llega desde otro dominio de la
+  // Fundacion, el *linker* de Analytics pega un parametro `_gl` de unos cien
+  // caracteres. Quien copia la direccion de la barra comparte ESO, y un enlace
+  // asi parece roto o rastreador y se comparte menos.
+  //
+  // `gtag('config')` ya consumio el parametro arriba, de forma sincronica, asi
+  // que sacarlo de la barra no rompe la medicion entre dominios: la sesion ya
+  // quedo unida. Se saca SOLO `_gl`; los `utm_` se dejan, porque son la unica
+  // manera de saber que campana trajo a alguien.
+  try {
+    var u = new URL(window.location.href);
+    if (u.searchParams.has('_gl')) {
+      u.searchParams.delete('_gl');
+      history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+    }
+  } catch (e) { /* una barra rara no justifica romper la pagina */ }
+</script>
+<title>Haití · seguridad · FEMÓNOE</title>
+<meta name="description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<!-- Cómo se ve el enlace al compartirse. La tarjeta la genera
+     `herramientas/tarjeta_redes.py` con la paleta del manual: no es un PNG
+     suelto que alguien dibujó una vez. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FEMÓNOE · Fundación Sherman Kent">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Haití · seguridad · FEMÓNOE">
+<meta property="og:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<link rel="canonical" href="https://femonoe.fundacionkent.org/alerta/2026-10-02-HTI-S.html">
+<meta property="og:url" content="https://femonoe.fundacionkent.org/alerta/2026-10-02-HTI-S.html">
+<meta property="og:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png?v=b9ab0bce">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FEMÓNOE · alerta temprana para América Latina y el Caribe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Haití · seguridad · FEMÓNOE">
+<meta name="twitter:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<meta name="twitter:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png?v=b9ab0bce">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../estilos.css?v=d2be2979">
+</head>
+<body>
+
+<div class="franja">
+  <div class="marca">
+    <a href="https://fundacionkent.org/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=tablero" target="_blank" rel="noopener"
+       title="Ir a la web de la Fundación Sherman Kent">
+      <img class="logo claro" src="../marca/fusk-lockup-color.svg" alt="Fundación Sherman Kent">
+      <img class="logo oscuro" src="../marca/fusk-lockup-blanco.svg" alt="Fundación Sherman Kent"></a>
+    <div class="sep"></div>
+    <a class="nombre" href="../index.html" title="Volver a la portada de FEMÓNOE">
+      <img class="icono" src="../marca/femonoe-marca.svg" alt="">
+      <div><h1>FEMÓNOE</h1><small>Alerta temprana · América Latina y el Caribe</small></div>
+    </a>
+  </div>
+  <nav class="franja-nav"><a href="../index.html">Los 33 Estados</a>
+    <a href="../horizonte.html">El horizonte</a>
+    <a href="../metodo.html">Método</a>
+    <a href="https://fundacionkent.org/articulos/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=franja" target="_blank" rel="noopener">Análisis de la región ↗</a></nav>
+  <div class="franja-derecha">
+    <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
+  </div>
+</div>
+
+<main class="dictamen">
+  <a class="volver" href="../index.html">&larr; Los 33 Estados</a>
+  <div class="sello"><span>Haití</span> · <span>seguridad</span> ·
+    <b>descartada</b> · <span>2026-10-02</span></div>
+  <div class="descarte" role="note"><b>Esta alerta no se publicó: fue descartada antes de salir.</b> La descartó <b>la dirección</b> el 2 de octubre de 2026. Queda en el registro porque el disenso que la frenó es parte del método, no un borrador que convenga borrar.<p>El sustento daba por ocurrido un acto del 28 de septiembre que no ocurrió: el documento citado era un pedido para que el órgano decidiera, no la decisión. Además, dentro del plazo vencían tres fechas del propio calendario, de modo que el hecho anunciado era casi seguro y no un pronóstico. Haití sigue bajo vigilancia.</p></div>
+  <h2>El Conseil Électoral Provisoire de Haití, o el Poder Ejecutivo, publicaría entre el 3 y el 20 de octubre de 2026 al menos un acto que corra, reprograme o enmiende un plazo del calendario electoral 2026-2027 o del decreto electoral.</h2>
+  <div class="kent" role="img" aria-label="Probabilidad: probable"><small>menos probable</small><span class="paso" title="casi con certeza no"></span><span class="paso" title="muy improbable"></span><span class="paso" title="improbable"></span><span class="paso" title="posibilidades parejas"></span><span class="paso aqui" title="probable">probable</span><span class="paso" title="muy probable"></span><span class="paso" title="casi con certeza"></span><small>más probable</small></div>
+  <p class="resumen">Confianza baja · plazo 18 días · vence el 2026-10-20 · <b>fuente única</b></p>
+
+  
+
+  <div class="cuerpo">
+    <div><p>El proceso electoral haitiano avanza bajo condiciones que el propio órgano declara insuficientes. El Conseil Électoral Provisoire informó el 21 de septiembre que operan 1.285 centros de inscripción y que hay <b>más de 628.755 electores inscriptos, «más del 10 % del electorado potencial»</b>, a menos de tres meses de los comicios del 13 de diciembre. La fuerza internacional de seguridad está en torno al 30 % de sus 5.550 efectivos autorizados.</p><p>El órgano viene enmendando su propio calendario: prorrogó la inscripción de candidaturas el 2 y el 17 de septiembre, y el 28 de septiembre se registró una nueva enmienda al decreto electoral. Anunciar que volverá a hacerlo en las próximas tres semanas es anunciar la continuación de una conducta acreditada, no un giro.</p><p>La Oficina publica <b>este</b> hecho y no el otro que trajo el panel. El analista de indicadores propuso anunciar que el contador de hechos de violencia acumularía 140 registros en catorce días, con una tasa base medida de entre 66 % y 75 %. No se publica por una razón del propio instrumento: el colector declara que un «hecho» es <b>una nota de prensa codificada y no un hecho verificado en el terreno</b>, de modo que dos medios que cubren lo mismo producen dos registros. Anunciar que ese contador sigue contando no dice nada sobre Haití.</p><p>La banda es la más baja de las dos del panel y la confianza es baja, no por prudencia decorativa sino por un vacío duro: <b>no hay segunda familia de fuentes</b>. ACLED devuelve cero para Haití en las últimas cincuenta y cuatro semanas, y esos ceros no acreditan ausencia de violencia: acreditan que la fuente dejó de entregar.</p></div>
+    <figure style="margin:0"><div class="serie"><div class="eje-y"><span>55</span><span class="unidad">hechos</span><span>0</span></div><div class="trama"><svg class="chispa" viewBox="0 0 250 48" role="img" preserveAspectRatio="none" aria-label="Los últimos 31 días de la serie"><line x1="5" y1="38.9" x2="245" y2="38.9" stroke="var(--acero)" stroke-width="1" stroke-dasharray="3 3"/><polyline class="trazo" points="5.0,29.9 13.0,27.1 21.0,30.6 29.0,39.5 37.0,37.5 45.0,36.1 53.0,38.2 61.0,29.2 69.0,36.1 77.0,39.5 85.0,40.9 93.0,41.6 101.0,37.5 109.0,31.3 117.0,38.2 125.0,39.5 133.0,34.7 141.0,43.0 149.0,27.1 157.0,5.0 165.0,29.2 173.0,31.9 181.0,40.9 189.0,29.2 197.0,36.8 205.0,40.2 213.0,20.9 221.0,24.3 229.0,35.4 237.0,35.4 245.0,27.8" fill="none" stroke="var(--violeta)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="344" style="--largo:344"/><circle class="punta" cx="245.0" cy="27.8" r="3.2" fill="var(--violeta)"/></svg><span class="rot-mediana" style="--y:89.1%">mediana 6</span></div><div class="eje-x"><span>3 sep</span><span>2 oct</span></div></div><figcaption title="serie: eventos_violencia">hechos de violencia registrados, 30 días. La línea punteada es la mediana de Haití en ese tramo.</figcaption></figure>
+  </div>
+
+  
+
+  <p class="criterio"><b>Criterio de resolución, fijado al nacer la alerta.</b>
+    Se cierra ACERTADA si entre el 3 y el 2026-10-20 inclusive, hora de Puerto Príncipe, el sitio oficial del Conseil Électoral Provisoire —cephaiti.ht, secciones de notas de prensa y resoluciones— o Le Moniteur publican un acto del órgano electoral o del Ejecutivo que corra, reprograme o enmiende cualquier plazo del calendario electoral 2026-2027 o del decreto electoral. <b>Un acto que se limite a reiterar plazos ya vigentes no cuenta.</b> Se cierra NO OCURRIDA si al 2026-10-20 a las 23.59 no consta tal publicación. Si el sitio del órgano deja de estar accesible más de siete días del período y Le Moniteur tampoco publica, se cierra NO RESOLUBLE y no se estima el resultado. Fecha de corte de la recolección: 2 de octubre de 2026.</p>
+
+  
+
+  <div class="disenso dos-lineas"><p class="voz"><b>El décimo hombre</b> sostiene que el acto anunciado no es un pronóstico sino un hecho de ocurrencia casi cierta —tres plazos del propio calendario electoral vencen dentro de la… · <b>criterio defectuoso</b></p><p class="voz"><b>La Oficina responde</b> La Oficina concede el veredicto y agrega algo que el dictamen no tenía por qué decir: <b>el primer hallazgo no es un error de criterio, es un hecho…</b></p></div><section class="anexo" id="anexo-disenso"><h3>Anexo · El dictamen del décimo hombre</h3><p class="nota">Lo que sigue es la posición de otro analista, no la de la Fundación. Se publica entera, y la Oficina le contesta objeción por objeción.</p><p class="procedencia">Información cerrada al 2026-10-02.</p><h4>Tesis contraria</h4><p>El décimo hombre sostiene que el acto anunciado no es un pronóstico sino un hecho de ocurrencia casi cierta —tres plazos del propio calendario electoral vencen dentro de la ventana del 3 al 20 de octubre—, apoyado en un fundamento cuya premisa principal no existe y resuelto por un criterio que ya produjo un falso positivo en manos de la casa, de modo que lo que corresponde revisar no es la banda sino el hecho elegido y su criterio de resolución.</p><h4>Veredicto</h4><p>criterio defectuoso</p><h4>Objeciones</h4><ul><li><dl><dt>Sobre</dt><dd><p>punto 1 · lo que la Oficina declaró a impugnar: pronóstico u obviedad con banda</p></dd><dt>Objeción</dt><dd><p>Es obviedad, y con una premisa que no se sostiene. La enmienda del calendario no ocurrió tres veces en un mes: ocurrió dos, y las dos sobre el mismo objeto procesal —la inscripción de candidaturas—. La tercera, fechada el 28 de septiembre, no es un acto publicado sino un pedido de un observatorio civil para que se publique el proyecto de enmienda. Y la obviedad es mayor que la que la Oficina admite: dentro de la ventana vencen tres plazos del propio calendario —9 de octubre, cierre de inscripción de candidaturas; 13 de octubre, cierre del registro de electores; 14 de octubre, publicación de la lista definitiva de candidaturas—, con el registro de electores en torno al 17 % de la meta declarada por el órgano. Anunciar «al menos un acto que corra algún plazo» sobre una ventana que contiene tres plazos es anunciar una cuasi certeza con la banda de un pronóstico. En su lugar debería anunciarse un objeto único, fechado y falsable: que el cierre del registro de electores del 13 de octubre se corra, o que el 13 de diciembre de 2026 deje de ser la fecha oficial de la primera vuelta antes del 20 de octubre.</p></dd><dt>Evidencia</dt><dd><p>rezonodwes.com, 28/9/2026, pieza del observatorio citada en el expediente, leída el 2/10/2026: «l'OCID exhorte le CEP et le gouvernement à poursuivre les consultations entamées et à publier le projet d'amendement» —exhortación a publicar el proyecto, no registro de una enmienda publicada—. Enmiendas verificadas: cephaiti.ht, nota del 2/9/2026, período de inscripción del 20/8 al 2/10 llevado al 14/10, con lista preliminar el 29/9 y lista definitiva el 14/10; juno7.ht, 17/9/2026, inscripción en línea y depósito de piezas al 9/10, con reafirmación de que el 13/12/2026 permanece fijo. El decreto electoral del 2/6/2026 (Le Moniteur, año 181, n.º especial 27) y el calendario del 27/7/2026 son actos constitutivos, no enmiendas. Cierre del registro de electores el 13/10/2026: juno7.ht, 7/9/2026, que declara el operativo del 20/7 al 13/10 y la meta de 4 millones. Todo leído en vivo el 2/10/2026.</p></dd><dt>Efecto sobre la banda</dt><dd><p>al alza, no a la baja: la banda honesta del hecho tal como está escrito sería «muy probable» o «casi con certeza», lo que agrava el problema en lugar de resolverlo.</p></dd></dl></li><li><dl><dt>Sobre</dt><dd><p>punto 2 · la elección de hecho entre las dos lecturas ciegas</p></dd><dt>Objeción</dt><dd><p>El descarte es correcto en su razón y equivocado en su conclusión. Es cierto que el contador de hechos cuenta notas de prensa codificadas y no hechos del terreno, y que un juicio sobre ese contador no es un juicio sobre Haití. Pero lo que la Oficina entregó a cambio es peor en lo que la casa dice medir: cambió un hecho con tasa base medida de cuatro maneras y criterio probado hacia atrás sobre 29 bloques no solapados, por un hecho sin ninguna tasa base medida —el recuento de «al menos cuatro intervenciones formales» que oficia de fundamento no sobrevive a la verificación— y sin prueba del criterio. Sí, la Oficina se quedó con el hecho más fácil de acertar y, además, con el único de los dos que no se puede puntuar. La conclusión correcta del panel era que ninguno de los dos hechos era publicable como alerta: uno mide el instrumento y no el país, el otro mide una cuasi certeza.</p></dd><dt>Evidencia</dt><dd><p>Lectura ciega de indicadores, campos tasa_base y prueba_del_criterio: 264 de 397 ventanas móviles (66 %), 19 de 29 bloques no solapados (66 %), 71 % en 180 días, 80 de 107 condicionado al estado vigente (75 %), más prueba del criterio con distancias mínimas al umbral de 14 y 21 registros. Lectura ciega de contexto: ningún campo de tasa base; el recuento de intervenciones formales queda refutado en la objeción 1. El expediente publicado no contiene campo tasa_base ni prueba_del_criterio para el hecho que se publica.</p></dd></dl></li><li><dl><dt>Sobre</dt><dd><p>punto 3 · si el criterio es mecánico de verdad</p></dd><dt>Objeción</dt><dd><p>No lo es, y no por conjetura: aplicado a los treinta días previos por los propios analistas de la casa, el criterio produjo un falso positivo —contó como enmienda registrada un pedido de publicación de un proyecto—. Si no discrimina el pasado reciente con los actos a la vista, no va a discriminar la ventana. La cláusula de exclusión «un acto que se limite a reiterar plazos ya vigentes no cuenta» es inaplicable mientras no se resuelva algo que el propio expediente declara sin resolver: si el 9 y el 14 de octubre son el mismo plazo o dos. Sin eso, una nota que diga «el plazo es el 9 de octubre» es indistinguible de una reiteración, de una corrección y de una enmienda, y la decisión queda en quien resuelva. Tercero, y más grave, la asimetría: ACERTADA se cierra con un hallazgo, NO OCURRIDA exige probar ausencia de publicación en dos canales, y uno de los dos la casa no lo puede leer. Un criterio cuya rama negativa no tiene instrumento no es mecánico: es un criterio que tiende a resolver ACERTADA.</p></dd><dt>Evidencia</dt><dd><p>Expediente, nota del 2/9 (14 de octubre) contra juno7.ht del 17/9 (9 de octubre), con la discrepancia declarada sin establecer en la propia calificación de fuente. Campo vacios de la lectura de contexto: «No se localizó el arrêté de convocatoria del pueblo a los comicios para el 13 de diciembre de 2026 ni su publicación en Le Moniteur». Búsqueda del 2/10/2026 sobre el diario oficial: publicación bisemanal, digitalización pública acotada a 1904-2004 y textos de 2026 accesibles sólo por repositorios de terceros; no se halló edición en línea libre y corriente de 2026 que permita establecer ausencia de publicación.</p></dd></dl></li><li><dl><dt>Sobre</dt><dd><p>punto 4 · la cifra del padrón y su denominador</p></dd><dt>Objeción</dt><dd><p>No hay discrepancia entre las dos cifras: son dos fechas de una misma serie, las dos trazables a datos del órgano electoral. Lo que está mal son los dos denominadores. El piso de tres millones no aparece en ninguna fuente consultada: la meta declarada es de cuatro millones, y el electorado potencial es del orden de seis millones. De ahí se siguen dos correcciones al fundamento: no es «el décimo de lo previsto» sino alrededor de un sexto de la meta declarada, y el «más del 10 %» del propio órgano se mide contra el electorado potencial y no contra su meta. Las dos cifras y los dos denominadores tienen que quedar atribuidos a quien los dice y con su fecha antes de sostener cualquier juicio.</p></dd><dt>Evidencia</dt><dd><p>Serie coherente, toda referida a datos del órgano: 506.953 al 6/9/2026 (juno7.ht, 7/9/2026, que declara la meta de 4 millones y el operativo del 20/7 al 13/10); 628.755 al 21/9/2026 (cephaiti.ht, nota «État d'avancement du processus électoral à date», leída en vivo el 2/10/2026: «plus de 10 % de l'électorat potentiel», con tasas departamentales del 16 %, 15 % y 14,5 % medidas sobre población en edad de votar); 664.583 al 24/9/2026 (rezonodwes.com, 24/9/2026, que consigna «más de seis millones» de electorado potencial y 8.063 inscripciones diarias promedio en las dos semanas previas); 675.528 al 25/9/2026 (observatorio civil vía rezonodwes.com, 28/9/2026). Referencia del denominador: 6.189.253 inscriptos en el padrón de noviembre de 2016 (rezonodwes.com, agosto de 2026). 675.528 sobre 4.000.000 es 16,9 %.</p></dd></dl></li><li><dl><dt>Sobre</dt><dd><p>punto 5 · la legitimidad de la vía nueva, sin señal del detector</p></dd><dt>Objeción</dt><dd><p>Abrir una alerta desde el horizonte es admisible en principio; lo que pasó acá no lo es. El dato que la motivó estaba inflado, la Oficina lo corrigió, y la alerta sobrevivió a la corrección sin mover la banda: eso prueba que el dato no era lo que sostenía el número. Y el fundamento que se publica no menciona los tres plazos que vencen dentro de la ventana, que son el verdadero motor del hecho anunciado. Es decir que la vía del horizonte funcionó, en este caso, como permiso para anunciar lo que parecía probable y buscar después con qué apoyarlo. La puerta no se cierra, pero se le pone el mismo requisito que a las demás: una alerta nacida del horizonte y no de un desvío debe traer tasa base medida sobre el objeto que anuncia —esta no la trae— o nacer como nota de vigilancia y no como alerta.</p></dd><dt>Evidencia</dt><dd><p>Expediente, señal H-1: «+100 % entre los últimos 90 días y los 90 previos», contra la lectura ciega de indicadores, que mide el mismo tramo en +33 % sobre la mediana de los 410 días y advierte que el cociente descansa sobre el denominador más bajo de la serie. El campo senal declara fuente_unica true y «no la disparó el detector». El fundamento publicado no contiene ninguna de las tres fechas de vencimiento de la ventana —9, 13 y 14 de octubre—, verificadas en cephaiti.ht (2/9/2026) y juno7.ht (7/9 y 17/9/2026).</p></dd></dl></li></ul><h4>Qué haría falta para convencerlo</h4><p>Dos cosas concretas, y ninguna es una fuente más. Primera: una tasa base medida sobre el objeto que se anuncia —el recuento de ventanas de dieciocho días del ciclo electoral 2026 en las que se publicó un acto que corrió un plazo, sobre el total de ventanas, con el registro de actos cerrado y verificado uno por uno en cephaiti.ht y en el diario oficial— que caiga dentro del 60 al 80 % y no por encima. Segunda: un instrumento declarado capaz de establecer la ausencia de publicación en el diario oficial dentro de la ventana, con el que la rama NO OCURRIDA pase a ser verificable. Con esas dos cosas el hecho pasaría de obviedad a pronóstico y el criterio sería mecánico, y el décimo hombre retiraría la objeción de criterio. Lo que no cambiaría su posición es más evidencia de que el órgano electoral está en dificultades: eso ya está acreditado y es justamente lo que vuelve trivial al hecho anunciado.</p><h4>Si se publica igual</h4><p>Seis salvedades. Una: que la banda queda, para este puesto, subestimada y no sobreestimada, y que la alerta debe declarar en su cara que anuncia un hecho de ocurrencia cuasi cierta y de bajo valor informativo. Dos: que la cláusula de la enmienda del 28 de septiembre salga del fundamento o se reatribuya como lo que es —un pedido de un observatorio civil para que se publique un proyecto de enmienda—, porque hoy el fundamento afirma como acto publicado algo que la fuente no dice. Tres: que los tres plazos que vencen dentro de la ventana —9, 13 y 14 de octubre— se nombren en el fundamento con su fuente, porque son el motor real del hecho anunciado y su omisión deja al lector sin lo que más pesa. Cuatro: que las dos cifras de padrón vayan atribuidas con su fecha, que el piso de tres millones se reemplace por la meta declarada de cuatro millones con fuente, y que el electorado potencial del orden de seis millones se declare como el denominador del «más del 10 %» del propio órgano. Cinco: que el criterio diga quién resuelve la cláusula de exclusión y con qué instrumento se establecerá la ausencia de publicación en el diario oficial; de no haberlo, que la rama NO OCURRIDA se declare indisponible y la alerta se cierre NO RESOLUBLE por defecto, en lugar de resolverse ACERTADA por asimetría. Seis: que el rótulo agregue que la alerta nació de un dato corregido y que la corrección no movió la banda. Fecha de corte de la verificación de este puesto: 2 de octubre de 2026.</p><h4>La respuesta de la Oficina</h4><p>La Oficina concede el veredicto y agrega algo que el dictamen no tenía por qué decir: <b>el primer hallazgo no es un error de criterio, es un hecho fabricado.</b>
+
+<b>Objeción 1, concedida, y es la que pesa.</b> El fundamento que la Oficina escribió dice que «el 28 de septiembre se registró una nueva enmienda al decreto electoral». Leída la pieza en vivo el 2/10, no registra ninguna enmienda: es el Observatorio Ciudadano para la Institucionalización de la Democracia <b>pidiéndole</b> al órgano electoral y al Gobierno que las próximas decisiones sobre la enmienda del decreto «refuercen y no fragilicen» la confianza en el proceso. El titular —«Nouvel amendement du Décret électoral»— anuncia el tema, no el acto. La Oficina leyó el titular y lo consignó como hecho.
+
+Eso infringe la orden vigente de la dirección: no alcanza con que la afirmación final sea verdadera, <b>tampoco se fabrica el sustento de una afirmación</b>. Acá se fabricó, y sostenía el juicio entero: las enmiendas acreditadas son dos, del 2 y del 17 de septiembre, y las dos sobre el mismo objeto —la inscripción de candidaturas—. Un patrón de tres actos en un mes no existe; hay dos sobre una misma cosa.
+
+<b>Objeción 2, concedida, y corrige la banda en la dirección contraria a la que la Oficina suponía.</b> Dentro de la ventana del 3 al 20 de octubre vencen tres plazos del propio calendario: el cierre de inscripción de candidaturas el 9, el cierre del registro de electores el 13 y la lista definitiva de candidaturas el 14. El primero figura entre las fuentes que la Oficina tenía a la vista y no lo puso en el fundamento. Con tres plazos venciendo, anunciar que el órgano publicará un acto sobre alguno de ellos no es «probable»: es casi seguro, y sería una obviedad con banda.
+
+<b>Objeción 3, concedida y agradecida.</b> No había discrepancia en el padrón: 506.953 el 6/9, 628.755 el 21/9, 664.583 el 24/9 y 675.528 el 25/9 son una sola serie creciente. Lo que estaba mal eran los denominadores. La meta declarada es de cuatro millones y el electorado potencial del orden de seis. No es «el décimo de lo previsto» sino alrededor del 17 % de la meta. La verificación de la Oficina acertó el dato y erró el marco.
+
+<b>Objeción 4, concedida.</b> El criterio no es mecánico: probado sobre los treinta días previos dio un falso positivo, y la rama NO OCURRIDA no tiene instrumento, porque no hay edición en línea libre del diario oficial para 2026.
+
+<b>Y la conclusión que el dictamen saca, que la Oficina hace suya.</b> El descarte del hecho de indicadores era correcto en su razón y equivocado en su conclusión. La Oficina se quedó con el hecho <b>más fácil de acertar</b> y, además, con el único de los dos que <b>no se puede puntuar</b>: el de indicadores traía cuatro mediciones de tasa base y la prueba del criterio sobre veintinueve bloques; el que la Oficina publicó no trae ninguna. La conclusión correcta del panel era que <b>ninguno de los dos era publicable</b>, y la Oficina eligió en vez de decirlo.
+
+La alerta no se sostiene. <b>No se publica.</b></p><p class="firma-anexo">Décimo hombre · posición propia, no habla por la Fundación</p></section>
+
+  <section class="vacios"><h2>Lo que no se pudo cerrar</h2><p class="referencia">Un juicio sin sus brechas declaradas no se publica. Éstas son las de esta alerta, con el puesto que las declaró — no es lo mismo que el vacío lo diga quien sostiene el juicio o quien lo impugna.</p><ul><li>No se pudo establecer si el alza del indicador corresponde a más violencia en el terreno o a más cobertura de prensa del mismo terreno: la serie cuenta notas codificadas y no hechos verificados, y no existe en los datos de la casa una segunda familia viva que permita separar una cosa de la otra. No se pudo medir la letalidad: la serie de muertes de ACLED para Haití tiene valores sólo hasta el 15 de septiembre de 2025 y devuelve cero desde entonces; no hay en datos/series ninguna otra serie de víctimas. No se pudo medir la geografía del alza —si se concentra en el área metropolitana o si se expandió—, porque la serie es nacional y no tiene capa subnacional. No se pudo medir el componente de protesta como variable independiente: la serie eventos_protesta de Haití tiene mediana cero y 265 de 410 días en cero, de modo que no admite umbral defendible, y se dejó deliberadamente fuera del hecho anunciado. No se pudo consultar expediente: esta alerta no tiene archivo de expediente armado —existen 2026-10-02-HTI-S.json y 2026-10-02-HTI-S.md, y no un 2026-10-02-HTI-S-expediente.md como sí lo tiene la alerta de Perú—, de modo que no se leyó prensa nacional ni antecedente del Estado, y la fecha electoral del 13 de diciembre de 2026 se tomó del propio archivo de la alerta, que la declara confirmada contra ElectionGuide, sin verificación independiente desde este puesto. No se pudo establecer el efecto del calendario electoral sobre el indicador, porque la serie no cubre ninguna elección haitiana anterior: sin un antecedente en la propia serie no hay tasa base electoral que medir, y se declara que no alcanza. Lo que elevaría la confianza de baja a media es concreto: una segunda familia viva, de cobertura diaria o semanal, sobre Haití en el eje seguridad —la reapertura de la serie de ACLED, o un recuento de incidentes de la misión internacional desplegada en el país— que cubra la misma ventana del 3 al 16 de octubre de 2026 y permita cotejar la dirección del movimiento.<span class="quien">lo declaró el analista de indicadores</span></li><li>No se estableció el estado del financiamiento electoral: ninguna fuente consultada da el presupuesto del escrutinio, la brecha pendiente ni los aportes internacionales comprometidos, y es una de las dos condiciones que el propio órgano electoral puso a su calendario. No se localizó el arrêté de convocatoria del pueblo a los comicios para el 13 de diciembre de 2026 ni su publicación en Le Moniteur, de modo que no se pudo determinar si el acto ejecutivo que habilita el escrutinio ya existe. No se leyó en primario el informe flash de BINUH del 6 de agosto de 2026 ni el informe trimestral siguiente: las cifras de víctimas entran referidas por terceros. No se consultó prensa en criollo haitiano ni radio local, exigencia de la casa para Haití, de modo que falta la lectura del terreno en la lengua de uso. No consta posición pública de la OEA ni de la CARICOM sobre la viabilidad de la fecha dentro de los últimos quince días; sólo se registró, vía resultado de búsqueda y sin abrir la pieza, una declaración del Secretario General de la OEA sobre la inhabilitación de candidaturas vinculadas a grupos criminales, que por eso no se cita como fuente. Queda sin resolver la discrepancia entre el 9 y el 14 de octubre como cierre de la inscripción de candidatos, y tampoco se estableció la fecha de cierre del registro de electores en fuente oficial. Queda sin medir cuánto del alza de 6 a 12 hechos diarios responde a un aumento real y cuánto al sesgo de cobertura que advierte la lección L-06 de la casa: la serie es de familia única y de construcción por filtro de palabras, por lo que su magnitud no sostiene juicio. Lo que elevaría esta confianza a alta: una segunda familia de medición independiente del recuento de hechos, el estado del financiamiento en fuente oficial, y el padrón de cierre publicado por el órgano electoral.<span class="quien">lo declaró el analista de contexto</span></li></ul><p class="corte">La información se cerró el <b>2026-10-02</b>. Es el corte más temprano de los tres puestos: el juicio descansa en los tres a la vez.</p></section>
+
+  <div class="tira" title="Los 33 Estados; en violeta, el de esta alerta"><img src="../banderas/ARG.png" alt="Argentina"><img src="../banderas/BRA.png" alt="Brasil"><img src="../banderas/CHL.png" alt="Chile"><img src="../banderas/PRY.png" alt="Paraguay"><img src="../banderas/URY.png" alt="Uruguay"><img src="../banderas/BOL.png" alt="Bolivia"><img src="../banderas/COL.png" alt="Colombia"><img src="../banderas/ECU.png" alt="Ecuador"><img src="../banderas/PER.png" alt="Perú"><img src="../banderas/VEN.png" alt="Venezuela"><img src="../banderas/GUY.png" alt="Guyana"><img src="../banderas/SUR.png" alt="Surinam"><img src="../banderas/MEX.png" alt="México"><img src="../banderas/BLZ.png" alt="Belice"><img src="../banderas/CRI.png" alt="Costa Rica"><img src="../banderas/SLV.png" alt="El Salvador"><img src="../banderas/GTM.png" alt="Guatemala"><img src="../banderas/HND.png" alt="Honduras"><img src="../banderas/NIC.png" alt="Nicaragua"><img src="../banderas/PAN.png" alt="Panamá"><img src="../banderas/CUB.png" alt="Cuba"><img src="../banderas/DOM.png" alt="República Dominicana"><img src="../banderas/HTI.png" alt="Haití" class="viva"><img src="../banderas/JAM.png" alt="Jamaica"><img src="../banderas/TTO.png" alt="Trinidad y Tobago"><img src="../banderas/BHS.png" alt="Bahamas"><img src="../banderas/BRB.png" alt="Barbados"><img src="../banderas/ATG.png" alt="Antigua y Barbuda"><img src="../banderas/DMA.png" alt="Dominica"><img src="../banderas/GRD.png" alt="Granada"><img src="../banderas/KNA.png" alt="San Cristóbal y Nieves"><img src="../banderas/LCA.png" alt="Santa Lucía"><img src="../banderas/VCT.png" alt="San Vicente y las Granadinas"></div>
+</main>
+
+<script>
+  (function () {
+    var raiz = document.documentElement, boton = document.getElementById("tema");
+    function poner(modo) {
+      raiz.setAttribute("data-tema", modo);
+      boton.textContent = modo === "oscuro" ? "Fondo claro" : "Fondo oscuro";
+      boton.setAttribute("aria-pressed", modo === "oscuro" ? "true" : "false");
+    }
+    var guardado = null;
+    try { guardado = localStorage.getItem("femonoe-tema"); } catch (e) { guardado = null; }
+    poner(guardado === "oscuro" ? "oscuro" : "claro");
+    boton.onclick = function () {
+      var nuevo = raiz.getAttribute("data-tema") === "oscuro" ? "claro" : "oscuro";
+      poner(nuevo);
+      try { localStorage.setItem("femonoe-tema", nuevo); } catch (e) { /* sin memoria */ }
+    };
+  })();</script>
+
+<footer>
+  <b>Equipo de Análisis · Fundación Sherman Kent.</b> Alerta 2026-10-02-HTI-S, página generada el 2027-01-02.
+
+  <p><b>El resto del trabajo de la Fundación.</b> FEMÓNOE anuncia
+  hechos con probabilidad y plazo; el análisis que los explica se publica aparte:
+  <a href="https://fundacionkent.org/articulos/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie" target="_blank" rel="noopener">los informes sobre América
+  Latina y el Caribe</a>. Quien quiera sostener este trabajo puede hacerse
+  <a href="https://fundacionkent.org/membresias/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie" target="_blank" rel="noopener">socio de la Fundación</a>
+  — <b>las alertas y los datos de esta plataforma son libres y gratuitos, hoy y
+  siempre</b>, y eso no depende de ninguna membresía.</p>
+
+  <p>Programa libre bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank"
+  rel="noopener">AGPL-3.0</a> · código en
+  <a href="https://github.com/fundacion-sherman-kent/femonoe" target="_blank"
+  rel="noopener">github.com/fundacion-sherman-kent/femonoe</a>.</p>
+</footer>
+<script>
+  // Lo que llega a la vista, entra.
+  //
+  // **Por qué no usa `IntersectionObserver`.** Es la herramienta correcta para
+  // esto, pero el 2/10/2026 no entregó una sola llamada en el entorno donde la
+  // Oficina verifica, ni siquiera creada a mano sobre un elemento a la vista.
+  // Puede ser una limitación de ese entorno y no del navegador del lector —
+  // pero **una función que no se puede comprobar no se publica**. Un recorrido
+  // sobre la posición de cada pieza es más tosco, se puede medir, y con unas
+  // decenas de piezas no cuesta nada.
+  //
+  // El estado por defecto del sitio es «todo a la vista»: si este programa no
+  // corre, no se pierde nada. La animación se agrega; nunca se resta.
+  (function () {
+    var piezas = [].slice.call(document.querySelectorAll(".revela"));
+    if (!piezas.length) { return; }
+    var pedido = false;
+    function mirar() {
+      pedido = false;
+      var alto = window.innerHeight || document.documentElement.clientHeight;
+      for (var i = piezas.length - 1; i >= 0; i--) {
+        var r = piezas[i].getBoundingClientRect();
+        // Entra cuando su borde superior cruza el 92 % de la pantalla: un poco
+        // antes de llegar abajo del todo, para que no aparezca de golpe.
+        //
+        // **Sin exigir que siga a la vista.** La primera versión pedía además
+        // `r.bottom > 0`, y entonces una pieza que se pasaba de largo sin haber
+        // sido mirada —por un salto de ancla, por una vuelta atrás, por rodar
+        // rápido— quedaba invisible para siempre. Una animación de entrada que
+        // puede dejar una sección en blanco no es una animación: es un defecto.
+        if (r.top < alto * 0.92) {
+          piezas[i].classList.add("visible");
+          piezas.splice(i, 1);          // entra una vez y se deja de mirar
+        }
+      }
+      if (!piezas.length) {
+        window.removeEventListener("scroll", pedir);
+        window.removeEventListener("resize", pedir);
+      }
+    }
+    // Sin `requestAnimationFrame`: el 2/10/2026 no se entregó de forma fiable
+    // en el entorno donde la Oficina verifica, y una entrada que a veces no
+    // ocurre deja secciones en blanco. El freno por tiempo es más tosco y se
+    // puede medir. Con unas decenas de piezas, el costo es imperceptible.
+    var ultimo = 0;
+    function pedir() {
+      var ahora = Date.now();
+      if (pedido || ahora - ultimo < 80) { return; }
+      ultimo = ahora;
+      pedido = true;
+      setTimeout(mirar, 0);
+    }
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    mirar();
+  })();
+</script>
+</body>
+</html>

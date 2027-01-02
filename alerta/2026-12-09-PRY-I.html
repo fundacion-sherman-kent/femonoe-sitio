@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Medicion. Es la MISMA etiqueta de la Fundacion que ya usa SIWA: una sola
+     propiedad y un solo flujo para las tres plataformas, que se separan despues
+     por nombre de host. Si la propiedad cambia, se cambia SOLO esta linea.
+     * anonymize_ip: la IP del visitante se recorta antes de guardarse.
+     * linker.domains nombra los CUATRO dominios de la casa. Sin eso, un salto
+       entre plataformas crea un usuario nuevo y una sesion nueva, y el dato de
+       que las plataformas se alimentan entre si no se podria demostrar.
+     * El evento de entrada NO se dispara aca. La casa lo crea del lado de
+       Analytics, como `siwa_entrada`, a partir de page_view y la direccion.
+     * PENDIENTE DE LA DIRECCION: esto instala cookies de medicion; corresponde
+       el aviso de privacidad y el consentimiento (Ley 25.326). -->
+<script>
+  window.FEMONOE_GA = "G-L9ZDDH81GB";
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L9ZDDH81GB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', window.FEMONOE_GA, {
+    anonymize_ip: true,
+    linker: { domains: ['fundacionkent.org', 'siwa.fundacionkent.org',
+                        'femonoe.fundacionkent.org', 'ysyry.fundacionkent.org'] }
+  });
+  // LIMPIA LA DIRECCION DESPUES DE QUE ANALYTICS LA LEYO.
+  //
+  // El enlace de la casa es `https://femonoe.fundacionkent.org/` y nada mas.
+  // Lo largo lo agrega Google: cuando alguien llega desde otro dominio de la
+  // Fundacion, el *linker* de Analytics pega un parametro `_gl` de unos cien
+  // caracteres. Quien copia la direccion de la barra comparte ESO, y un enlace
+  // asi parece roto o rastreador y se comparte menos.
+  //
+  // `gtag('config')` ya consumio el parametro arriba, de forma sincronica, asi
+  // que sacarlo de la barra no rompe la medicion entre dominios: la sesion ya
+  // quedo unida. Se saca SOLO `_gl`; los `utm_` se dejan, porque son la unica
+  // manera de saber que campana trajo a alguien.
+  try {
+    var u = new URL(window.location.href);
+    if (u.searchParams.has('_gl')) {
+      u.searchParams.delete('_gl');
+      history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+    }
+  } catch (e) { /* una barra rara no justifica romper la pagina */ }
+</script>
+<title>Paraguay · entorno informativo · FEMÓNOE</title>
+<meta name="description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<!-- Cómo se ve el enlace al compartirse. La tarjeta la genera
+     `herramientas/tarjeta_redes.py` con la paleta del manual: no es un PNG
+     suelto que alguien dibujó una vez. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FEMÓNOE · Fundación Sherman Kent">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Paraguay · entorno informativo · FEMÓNOE">
+<meta property="og:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<link rel="canonical" href="https://femonoe.fundacionkent.org/alerta/2026-12-09-PRY-I.html">
+<meta property="og:url" content="https://femonoe.fundacionkent.org/alerta/2026-12-09-PRY-I.html">
+<meta property="og:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png?v=b9ab0bce">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FEMÓNOE · alerta temprana para América Latina y el Caribe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Paraguay · entorno informativo · FEMÓNOE">
+<meta name="twitter:description" content="Una alerta de FEMÓNOE, con su probabilidad declarada, su plazo, el dictamen del décimo hombre y el criterio fijado al nacer.">
+<meta name="twitter:image" content="https://femonoe.fundacionkent.org/marca/femonoe-compartir.png?v=b9ab0bce">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../estilos.css?v=d2be2979">
+</head>
+<body>
+
+<div class="franja">
+  <div class="marca">
+    <a href="https://fundacionkent.org/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=tablero" target="_blank" rel="noopener"
+       title="Ir a la web de la Fundación Sherman Kent">
+      <img class="logo claro" src="../marca/fusk-lockup-color.svg" alt="Fundación Sherman Kent">
+      <img class="logo oscuro" src="../marca/fusk-lockup-blanco.svg" alt="Fundación Sherman Kent"></a>
+    <div class="sep"></div>
+    <a class="nombre" href="../index.html" title="Volver a la portada de FEMÓNOE">
+      <img class="icono" src="../marca/femonoe-marca.svg" alt="">
+      <div><h1>FEMÓNOE</h1><small>Alerta temprana · América Latina y el Caribe</small></div>
+    </a>
+  </div>
+  <nav class="franja-nav"><a href="../index.html">Los 33 Estados</a>
+    <a href="../horizonte.html">El horizonte</a>
+    <a href="../metodo.html">Método</a>
+    <a href="https://fundacionkent.org/articulos/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=franja" target="_blank" rel="noopener">Análisis de la región ↗</a></nav>
+  <div class="franja-derecha">
+    <button type="button" id="tema" class="tema" aria-pressed="false">Fondo oscuro</button>
+  </div>
+</div>
+
+<main class="dictamen">
+  <a class="volver" href="../index.html">&larr; Los 33 Estados</a>
+  <div class="sello"><span>Paraguay</span> · <span>entorno informativo</span> ·
+    <b>descartada</b> · <span>2026-12-09</span></div>
+  <div class="descarte" role="note"><b>Esta alerta no se publicó: fue descartada antes de salir.</b> La descartó <b>la dirección</b> el 30 de diciembre de 2026. Queda en el registro porque el disenso que la frenó es parte del método, no un borrador que convenga borrar.<p>Los dos analistas ciegos, sin verse, dijeron lo mismo: no es publicable como pronóstico. Los veintiún días se habían agotado antes de que el panel corriera, así que escribir el juicio habría sido adivinar con el diario del lunes. Correr la ventana hacia adelante habría despegado el criterio del hecho que lo disparó.</p></div>
+  <h2>Sin juicio: el panel no propuso ningún hecho.</h2>
+  
+  <p class="resumen">Confianza sin fijar · plazo — días</p>
+
+  
+
+  <div class="cuerpo">
+    <div><p class="pendiente">Esta alerta no tiene fundamento publicado porque el juicio no se escribió. El motivo está arriba.</p></div>
+    <figure style="margin:0"></figure>
+  </div>
+
+  
+
+  <p class="criterio"><b>Criterio de resolución, fijado al nacer la alerta.</b>
+    <i class="pendiente">No se fijó: el juicio no se escribió, así que no hay criterio que publicar.</i></p>
+
+  
+
+  <p class="disenso falta">Sin dictamen del décimo hombre: esta alerta no puede publicarse.</p>
+
+  <section class="vacios"><h2>Lo que no se pudo cerrar</h2><p class="referencia">Un juicio sin sus brechas declaradas no se publica. Éstas son las de esta alerta, con el puesto que las declaró — no es lo mismo que el vacío lo diga quien sostiene el juicio o quien lo impugna.</p><ul><li>ME CONTAMINÉ Y LO ACOTO. Mi corte de información es el 30 de diciembre de 2026 y el juicio tenía que anticipar lo que pasaría entre el 10 y el 30 de diciembre. Separé lo que era conocible el 9 de diciembre -serie hasta ese día, anotación de causa de las 12.07 UTC del 9 de diciembre, 0 de 16 cruces previos- de lo que sé por el atraso, y la banda descansa sólo en lo primero. Pero no puedo demostrar que la lectura del resto no me influyó, y esa es una contaminación que no se repara declarándola: se repara corriendo el panel a tiempo.<span class="quien">lo declaró el analista de indicadores</span></li><li>NINGÚN ACTO OFICIAL DE ESTE JUICIO SE LEYÓ EN EL REGISTRO. El 30 de diciembre de 2026 no respondieron https://www.gacetaoficial.gov.py/ ni https://www.gacetaoficial.gov.py/index.php/pagina-principal -sin datos a los treinta segundos, dos intentos-, https://gacetaoficial.gov.py/ devolvió HTTP 526 y https://www.bacn.gov.py/leyes-paraguayas/ devolvió HTTP 522. Los dos decretos y la disposición del regulador que cito llegan por prensa -prensa especializada del sector del 10 y del 15 de diciembre de 2026 y ABC Color del 23 de diciembre de 2026-, no leídos en primario: dato de segunda mano, credibilidad descendida por la regla 10. Hay además discrepancia de numeración entre medios sobre cuál decreto amplió la emergencia, y no la pude conciliar. Por eso el criterio nombra la Gaceta y obliga a que la abra quien resuelva.<span class="quien">lo declaró el analista de indicadores</span></li><li>NO CONSULTÉ EL ÍNDICE DE RESOLUCIONES DEL REGULADOR DE TELECOMUNICACIONES, https://www.conatel.gov.py/index.php/resoluciones . La casa lo leyó el 23 de diciembre de 2026 y devolvió 'ningún resultado'; una fuente que no muestra nada resolvería por su propio atraso y no por el hecho, así que quedó fuera del criterio. No lo reintenté hoy y lo digo: es una verificación que falta.<span class="quien">lo declaró el analista de indicadores</span></li><li>LA TASA BASE DEL HECHO NO SE PUDO MEDIR, Y NO LA RELLENO. Hay 31 cruces de esta regla en 16.038 días-país, pero de 30 de ellos la casa no tiene registro de qué pasó en los 21 días siguientes; el único con registro propio es 2026-10-03-HTI-I, que la dirección descartó el 5 de octubre de 2026. El 0 de 31 de la prueba mide que el criterio no se cumplió, no que el hecho no ocurrió. Con tres casos en el Paraguay y uno de ellos sin seguimiento, no hay tasa base de este Estado: se declara insuficiente.<span class="quien">lo declaró el analista de indicadores</span></li><li>DETECTOR CIEGO. La serie cloudflare_deliberados -la única que registraría una restricción atribuida a decisión de gobierno- no dio un solo positivo en 16.038 días-país de la región. Un contador que nunca dio positivo no puede falsificar nada y su cero no prueba que no hubo medida deliberada. En el Paraguay, la familia de voluntarios no registra bloqueo confirmado desde el 29 de enero de 2026, y el 9 de diciembre corrieron 162 mediciones contra una mediana de 952 en noviembre y diciembre, el volumen más bajo del mes: la anomalía baja de ese día es tan compatible con pocas sondas como con una red limpia. Lo atenúa, sin cancelarlo, que el 10 de diciembre corrieran 7.471 mediciones -el volumen más alto del mes- con 191 anomalías y cero confirmados. Una ausencia no es un cero.<span class="quien">lo declaró el analista de indicadores</span></li><li>EL EXPEDIENTE LLEGÓ CON LA SERIE EN BLANCO. El apartado 2, 'La serie, ya medida', está vacío: el robot no cargó ningún estadístico, ni mediana, ni forma, ni recuento. Toda la línea de base de este juicio la reconstruí a mano desde datos/series/ioda_criticas.csv, ioda_sostenidas.csv, cloudflare_cortes.csv, cloudflare_deliberados.csv, ooni_*.csv y redes_informativo.csv. Es un hueco del armador, no del dato, y conviene arreglarlo: el expediente existe justamente para no recalcular.<span class="quien">lo declaró el analista de indicadores</span></li><li>NO SE PUEDE AUDITAR CUÁL DE LAS TRES CRÍTICAS DURÓ. El colector guarda como evento sólo las críticas -lo verifiqué en datos/eventos/ioda_corte.json: los tres registros del 9 de diciembre son 'alerta crítica', ninguno de recuperación-, así que el emparejamiento por medición no se puede reconstruir desde el archivo propio. Y por diseño una crítica sin recuperación emparejada cuenta como sostenida: 'sostenida' significa también 'sin emparejar', y las dos cosas no son lo mismo. No consulté la interfaz de IODA en vivo, https://ioda.inetintel.cc.gatech.edu/ .<span class="quien">lo declaró el analista de indicadores</span></li><li>EL CALENDARIO DE LA CASA NO VE EL 8 DE DICIEMBRE. El expediente dice 'sin fechas institucionales en más o menos 60 días', y eso describe el archivo, no al país: el 8 de diciembre es feriado nacional en el Paraguay y la mayor concentración anual de personas del país. Dos de las tres críticas caen a las 21.30 y 22.00 del 8 de diciembre en hora local (UTC-3), de modo que el día UTC de la señal y el día local del hecho no son el mismo. No leí el acto oficial que fija ese feriado; lo sostengo por los mensajes del propio expediente, que el 7 de diciembre hablan de peregrinantes y de distribución de agua. El calendario de la casa hay que corregirlo.<span class="quien">lo declaró el analista de indicadores</span></li><li>DOS ALERTAS PARA UN SOLO EPISODIO. Hay otra alerta del Paraguay por esta misma señal el 12 de diciembre de 2026, también en borrador, y la serie muestra críticas el 9, el 10, el 12 y el 15. Son dos lecturas de una misma degradación continua y no dos episodios con fecha propia. Dejo dicho que corresponde tratarlas como un único episodio o no tratar ninguna, pero no resolverlas por separado como si cada día fuera un suceso.<span class="quien">lo declaró el analista de indicadores</span></li><li>PRENSA NO LEÍDA DÍA POR DÍA. No recorrí la prensa paraguaya del 10 al 29 de diciembre de 2026: leí la portada de ABC Color del 30 de diciembre -sin nota de restricción de telecomunicaciones; lo más cercano es una disputa societaria entre socios de un prestador-, tres notas fechadas (10, 15 y 23 de diciembre) y dos búsquedas de prensa. No hallado no es no ocurrido.<span class="quien">lo declaró el analista de indicadores</span></li><li>NO ESTABLECÍ EL EFECTO SOBRE MEDIOS. Si la tormenta y los cortes de energía dejaron sin servicio a emisoras o a redacciones no se pudo establecer, y es justamente lo que el eje de entorno informativo tendría que mirar en un episodio climático. El apartado de mensajes del expediente no es prensa y no sostiene un hecho.<span class="quien">lo declaró el analista de indicadores</span></li><li>SEÑAL NUEVA EL MISMO DÍA DE ESTE JUICIO, SIN EVALUAR. El 30 de diciembre de 2026 el Paraguay registra 2 críticas -ping-slash24 y bgp a las 20.30 y 20.45 UTC, 17.30 y 17.45 local-, sin alerta sostenida, de modo que NO cruza el umbral y no abre alerta. Coincide con notas de cortes de energía por un nuevo temporal en Alto Paraná fechadas hoy. Lo dejo anotado, no lo juzgo: no es mi encargo y no hay disparador.<span class="quien">lo declaró el analista de indicadores</span></li><li>ANTECEDENTE PROPIO QUE ESTE ARCHIVO REEMPLAZA. Antes de escribir encontré en el repositorio un archivo de indicadores de esta misma alerta fechado el 23 de diciembre de 2026, del mismo puesto de analista y con otro juego de claves. Lo leí -es experiencia de la casa y no material del analista de contexto, así que no rompe el panel ciego- y lo declaro. Coincido con su conclusión de fondo: la señal no sostiene alerta publicable. Difiero en la salida, y la diferencia importa: aquel archivo abrió una ventana nueva, del 23 de diciembre al 13 de enero, para poder emitir igual. Este analista sostiene que eso es fijar el criterio al vencer, que es lo que la casa prohíbe, y que la salida correcta es cerrarla vencida al nacer. Si la Oficina quiere un pronóstico sobre el entorno informativo del Paraguay, tiene que nacer de un disparador propio, con fecha propia, como la propia casa ya escribió al descartar la alerta de El Salvador.<span class="quien">lo declaró el analista de indicadores</span></li><li>FALLA DEL CALENDARIO, Y VA PRIMERO. El apartado 3 del expediente afirma que no hay fechas institucionales en más menos sesenta días, y es falso: dentro de la ventana el Poder Ejecutivo dictó los Decretos N.º 7320 y N.º 7321 el 9/12/2026 —emergencia por treinta días—, el Congreso Nacional entró en receso el 21/12/2026 cerrando la vía legislativa hasta el 1.º de marzo de 2027, y el 23/12/2026 se dictó el Decreto N.º 7387 de catástrofe climática en todo el territorio por ciento veinte días. El archivo calendario.json tiene 103 entradas y sólo dos de Paraguay, ambas de 2027 —cierre y apertura del período ordinario—, las dos con confirmado false y confirmación buscada y no hallada, revisadas el 30/12/2026, y las dos generadas por regla; y la nota de esas mismas entradas declara que el receso del 21/12 al 1.º de marzo no se carga como nodo porque no es apertura ni cierre de período. Eso es exactamente al revés: una vía que se cierra es lo que el calendario tiene que avisar. Se proponen para carga el receso parlamentario del 21 de diciembre al 28 de febrero como nodo de cierre de vía, y los tres decretos con su plazo.<span class="quien">lo declaró el analista de contexto</span></li><li>NODO DE CONTEXTO FALTANTE, Y SE PROPONE. datos/contexto.json no tiene una sola entrada de Paraguay: de sus veinte entradas, diecinueve son de GDACS del 3/7/2026 y la vigésima es un sismo de México del 30/11/2026. Falta el nodo que explica esta alerta entera —crecida de los ríos Paraguay y Paraná, temporal del 8 y 9 de diciembre de 2026, emergencia por treinta días y catástrofe climática nacional por ciento veinte días desde el 23/12/2026—.<span class="quien">lo declaró el analista de contexto</span></li><li>FALLAS DEL EXPEDIENTE, no del país, y es la segunda vez en este Estado: la alerta gemela del 12/12/2026 arrastra el mismo defecto. El apartado 2, la serie ya medida, llegó VACÍO, y el apartado 4 de prensa no existe en el archivo: hubo que recalcular la serie desde datos/series/ y salir a leer prensa en vivo, que es justo lo que el expediente existe para evitar. El apartado 5 llegó dominado por temática extranjera —ciberataques en Australia y Portugal, periodistas en Rusia, Egipto, México y Colombia— y no aportó un solo hecho paraguayo sobre el corte.<span class="quien">lo declaró el analista de contexto</span></li><li>LA GACETA OFICIAL NO RESPONDIÓ. https://www.gacetaoficial.gov.py/ y https://www.gacetaoficial.gov.py/index/detalle_publicacion/ no devolvieron dato en dos intentos el 30/12/2026, con espera agotada a los treinta segundos. No se pudo establecer qué ediciones corrieron en diciembre de 2026 ni si las resoluciones del Directorio del regulador se publican allí. Es el vacío de mayor consecuencia para el criterio y la razón de que el canal (3) se nombre pero no pueda ser el único.<span class="quien">lo declaró el analista de contexto</span></li><li>EL REGISTRO DE RESOLUCIONES DEL ÓRGANO NO SIRVE COMO REGISTRO. https://www.conatel.gov.py/resoluciones-2026/ exhibía el 30/12/2026 cinco entradas, todas de alcance general —Plan Nacional de Atribución de Frecuencias, plan estratégico institucional, cargos y aranceles, compromisos sociales en renovaciones y modificación del artículo 40 de las normas complementarias del Decreto N.º 6728/17—, ninguna con fecha, cuando la numeración del año llega al menos a 2816/2026. Está probado que no registra resoluciones singulares: la Resolución de Directorio N.º 2816/2026 no figura allí. No hay, al alcance de este puesto, registro público fechado de las resoluciones singulares de este órgano.<span class="quien">lo declaró el analista de contexto</span></li><li>DATO DESCARTADO POR VERIFICACIÓN, y se asienta para que no vuelva a entrar. Un resultado de buscador presentó como fechada el 23/12/2026 una nota de Última Hora sobre la Resolución 1735, que obliga a las televisoras satelitales a emitir la señal de TV Cámara. Abierta la nota, está fechada el 29 de octubre de 2018. De haberse usado habría fundado un rezago de setenta y dos días entre el acto y su difusión que no está establecido. No se usa, y el criterio no descansa en ella.<span class="quien">lo declaró el analista de contexto</span></li><li>LOS CORTES DE HOY NO TIENEN COBERTURA. La serie de la casa registra para el 30 de diciembre de 2026 dos alertas críticas y cuatro alertas de corte en Paraguay, y la búsqueda de prensa de ese mismo día no devolvió una sola nota del episodio. No se establece qué lo produjo. Entra como dato de serie sin confirmar, no sostiene nada en este juicio y se deja consignado para la alerta que nazca con esa señal.<span class="quien">lo declaró el analista de contexto</span></li><li>EL EPISODIO DE CONTRASTE MÁS VALIOSO NO EXISTE EN PRENSA. Los días 12 y 13 de enero de 2026 la serie marca 10 y 19 alertas críticas, el pico de toda la serie paraguaya, y la búsqueda del 30/12/2026 no halló ni una nota del corte ni de respuesta institucional alguna. No se pudo establecer si ocurrió en el mundo o es un artefacto del colector. Eso inhabilita la ventana de contraste principal de la prueba del criterio y debería auditarse contra el colector de IODA.<span class="quien">lo declaró el analista de contexto</span></li><li>NO SE LEYÓ EL TEXTO ÍNTEGRO DE NINGÚN DECRETO. Los Decretos N.º 7320 y N.º 7321 del 9/12/2026 llegan por la nota de Presidencia de la República de ese día, y el Decreto N.º 7387 del 23/12/2026 por prensa nacional e internacional. La nota oficial no dice desde qué fecha corren los treinta días del 7320, de modo que su vencimiento —alrededor del 8 de enero de 2027— es inferencia y no dato. Tampoco se estableció si el 7387 desplaza al 7320 o convive con él: la prensa dice que no deja sin efecto las emergencias vigentes, y eso no se leyó en el texto.<span class="quien">lo declaró el analista de contexto</span></li><li>NO SE LEYÓ EL ORDEN DEL DÍA NI EL ACTA DEL DIRECTORIO, que el órgano no publica. No puede descartarse que una resolución de la materia haya sido dictada dentro de la ventana sin figurar todavía en ningún canal. No hallado no es no ocurrido, y por eso el criterio tiene rama SIN EVIDENCIA.<span class="quien">lo declaró el analista de contexto</span></li><li>TRIANGULACIÓN, cómo queda. Fuente del actor: canal de noticias del regulador y listado de resoluciones, leídos el 30/12/2026, y nota de Presidencia de la República del 9/12/2026. Prensa nacional de emisores distintos: ABC Color (12 y 29/12/2026), La Nación (14/12/2026), Diario HOY (23/12/2026), RDN (12 y 28/12/2026), Revista Plus (9 y 28/12/2026) y 5Días. Fuente de terceros: prensa especializada regional del sector, DPL News y TeleSemana. Falta fuente en lengua distinta del español y organismo internacional; no se consultaron porque el hecho anunciado es un acto interno de un solo Estado, y queda dicho que no se hizo. Las cifras de fallecidos del temporal discrepan entre once y doce al 9/12/2026 y entre veinticuatro y veintiséis al 23/12/2026 según el emisor; la discrepancia no alcanza al hecho anunciado, que es un acto institucional y no un recuento de víctimas.<span class="quien">lo declaró el analista de contexto</span></li><li>EL CONTAGIO DEL DIARIO DEL LUNES, declarado también acá y no sólo en el fundamento. Este puesto no puede saber qué habría escrito el 9 de diciembre de 2026. Toda banda de esta ficha está escrita con veintiún días de hechos a la vista y no debe computarse en la calibración por banda de la casa. Se deja además constancia de que en este archivo existía una versión anterior de este mismo puesto, con fecha de corte 23/12/2026, que se leyó y se reemplaza: aquélla conservaba siete días de ventana y por eso era pronóstico; ésta no conserva ninguno.<span class="quien">lo declaró el analista de contexto</span></li><li>PANEL CIEGO, cumplido y declarado: no se abrió alertas/2026-12-09-PRY-I-indicadores.json ni borrador alguno del otro analista. Lo único que se leyó de otra alerta es 2026-12-01-PAN-S-contexto.json y su resultado, que es panel cerrado y estándar de la casa.<span class="quien">lo declaró el analista de contexto</span></li></ul></section>
+
+  <div class="tira" title="Los 33 Estados; en violeta, el de esta alerta"><img src="../banderas/ARG.png" alt="Argentina"><img src="../banderas/BRA.png" alt="Brasil"><img src="../banderas/CHL.png" alt="Chile"><img src="../banderas/PRY.png" alt="Paraguay" class="viva"><img src="../banderas/URY.png" alt="Uruguay"><img src="../banderas/BOL.png" alt="Bolivia"><img src="../banderas/COL.png" alt="Colombia"><img src="../banderas/ECU.png" alt="Ecuador"><img src="../banderas/PER.png" alt="Perú"><img src="../banderas/VEN.png" alt="Venezuela"><img src="../banderas/GUY.png" alt="Guyana"><img src="../banderas/SUR.png" alt="Surinam"><img src="../banderas/MEX.png" alt="México"><img src="../banderas/BLZ.png" alt="Belice"><img src="../banderas/CRI.png" alt="Costa Rica"><img src="../banderas/SLV.png" alt="El Salvador"><img src="../banderas/GTM.png" alt="Guatemala"><img src="../banderas/HND.png" alt="Honduras"><img src="../banderas/NIC.png" alt="Nicaragua"><img src="../banderas/PAN.png" alt="Panamá"><img src="../banderas/CUB.png" alt="Cuba"><img src="../banderas/DOM.png" alt="República Dominicana"><img src="../banderas/HTI.png" alt="Haití"><img src="../banderas/JAM.png" alt="Jamaica"><img src="../banderas/TTO.png" alt="Trinidad y Tobago"><img src="../banderas/BHS.png" alt="Bahamas"><img src="../banderas/BRB.png" alt="Barbados"><img src="../banderas/ATG.png" alt="Antigua y Barbuda"><img src="../banderas/DMA.png" alt="Dominica"><img src="../banderas/GRD.png" alt="Granada"><img src="../banderas/KNA.png" alt="San Cristóbal y Nieves"><img src="../banderas/LCA.png" alt="Santa Lucía"><img src="../banderas/VCT.png" alt="San Vicente y las Granadinas"></div>
+</main>
+
+<script>
+  (function () {
+    var raiz = document.documentElement, boton = document.getElementById("tema");
+    function poner(modo) {
+      raiz.setAttribute("data-tema", modo);
+      boton.textContent = modo === "oscuro" ? "Fondo claro" : "Fondo oscuro";
+      boton.setAttribute("aria-pressed", modo === "oscuro" ? "true" : "false");
+    }
+    var guardado = null;
+    try { guardado = localStorage.getItem("femonoe-tema"); } catch (e) { guardado = null; }
+    poner(guardado === "oscuro" ? "oscuro" : "claro");
+    boton.onclick = function () {
+      var nuevo = raiz.getAttribute("data-tema") === "oscuro" ? "claro" : "oscuro";
+      poner(nuevo);
+      try { localStorage.setItem("femonoe-tema", nuevo); } catch (e) { /* sin memoria */ }
+    };
+  })();</script>
+
+<footer>
+  <b>Equipo de Análisis · Fundación Sherman Kent.</b> Alerta 2026-12-09-PRY-I, página generada el 2027-01-02.
+
+  <p><b>El resto del trabajo de la Fundación.</b> FEMÓNOE anuncia
+  hechos con probabilidad y plazo; el análisis que los explica se publica aparte:
+  <a href="https://fundacionkent.org/articulos/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie" target="_blank" rel="noopener">los informes sobre América
+  Latina y el Caribe</a>. Quien quiera sostener este trabajo puede hacerse
+  <a href="https://fundacionkent.org/membresias/?utm_source=femonoe&amp;utm_medium=referral&amp;utm_campaign=pie" target="_blank" rel="noopener">socio de la Fundación</a>
+  — <b>las alertas y los datos de esta plataforma son libres y gratuitos, hoy y
+  siempre</b>, y eso no depende de ninguna membresía.</p>
+
+  <p>Programa libre bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank"
+  rel="noopener">AGPL-3.0</a> · código en
+  <a href="https://github.com/fundacion-sherman-kent/femonoe" target="_blank"
+  rel="noopener">github.com/fundacion-sherman-kent/femonoe</a>.</p>
+</footer>
+<script>
+  // Lo que llega a la vista, entra.
+  //
+  // **Por qué no usa `IntersectionObserver`.** Es la herramienta correcta para
+  // esto, pero el 2/10/2026 no entregó una sola llamada en el entorno donde la
+  // Oficina verifica, ni siquiera creada a mano sobre un elemento a la vista.
+  // Puede ser una limitación de ese entorno y no del navegador del lector —
+  // pero **una función que no se puede comprobar no se publica**. Un recorrido
+  // sobre la posición de cada pieza es más tosco, se puede medir, y con unas
+  // decenas de piezas no cuesta nada.
+  //
+  // El estado por defecto del sitio es «todo a la vista»: si este programa no
+  // corre, no se pierde nada. La animación se agrega; nunca se resta.
+  (function () {
+    var piezas = [].slice.call(document.querySelectorAll(".revela"));
+    if (!piezas.length) { return; }
+    var pedido = false;
+    function mirar() {
+      pedido = false;
+      var alto = window.innerHeight || document.documentElement.clientHeight;
+      for (var i = piezas.length - 1; i >= 0; i--) {
+        var r = piezas[i].getBoundingClientRect();
+        // Entra cuando su borde superior cruza el 92 % de la pantalla: un poco
+        // antes de llegar abajo del todo, para que no aparezca de golpe.
+        //
+        // **Sin exigir que siga a la vista.** La primera versión pedía además
+        // `r.bottom > 0`, y entonces una pieza que se pasaba de largo sin haber
+        // sido mirada —por un salto de ancla, por una vuelta atrás, por rodar
+        // rápido— quedaba invisible para siempre. Una animación de entrada que
+        // puede dejar una sección en blanco no es una animación: es un defecto.
+        if (r.top < alto * 0.92) {
+          piezas[i].classList.add("visible");
+          piezas.splice(i, 1);          // entra una vez y se deja de mirar
+        }
+      }
+      if (!piezas.length) {
+        window.removeEventListener("scroll", pedir);
+        window.removeEventListener("resize", pedir);
+      }
+    }
+    // Sin `requestAnimationFrame`: el 2/10/2026 no se entregó de forma fiable
+    // en el entorno donde la Oficina verifica, y una entrada que a veces no
+    // ocurre deja secciones en blanco. El freno por tiempo es más tosco y se
+    // puede medir. Con unas decenas de piezas, el costo es imperceptible.
+    var ultimo = 0;
+    function pedir() {
+      var ahora = Date.now();
+      if (pedido || ahora - ultimo < 80) { return; }
+      ultimo = ahora;
+      pedido = true;
+      setTimeout(mirar, 0);
+    }
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    mirar();
+  })();
+</script>
+</body>
+</html>
